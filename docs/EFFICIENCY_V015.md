@@ -1,6 +1,6 @@
 # v0.15 calibration and inference efficiency | runner handoff
 
-**Prepared only. No measured v0.15 results.** Run the [dedicated notebook](../notebooks/colab_efficiency_v015.ipynb) once. The historical seven-stage suite is unnecessary.
+**Completed (2026-12-19).** See [measured results and conclusions](COLAB_RESULTS_V015_2026-12-19.md) and [colab_2026-12-19_v015_summary.json](../results/colab_2026-12-19_v015_summary.json). `primary_point_targets_met: true` (coarse `top2` `+0.93 pp` accuracy and `33.98%` savings vs `triple`; native `64×64` `terramind+mobilenet` reached `0.9796` Acc/F1). Run the [dedicated notebook](../notebooks/colab_efficiency_v015.ipynb) once only for fresh authorized reproduction. The historical seven-stage suite is unnecessary.
 
 ## Before starting
 

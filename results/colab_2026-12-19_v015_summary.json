@@ -1,0 +1,96 @@
+{
+  "date": "2026-12-19",
+  "version": "0.15.0",
+  "gpu": "NVIDIA L4",
+  "runtime": {
+    "terratorch": "1.2.5",
+    "torchgeo": "0.8.1",
+    "timm": "1.0.15",
+    "torch": "2.14.1+cu130"
+  },
+  "billing": {
+    "units_per_hour_quoted": 2.73,
+    "start_balance": 526.81,
+    "end_balance": 526.37,
+    "session_units_observed": 0.44,
+    "active_sessions_remaining": 0,
+    "elapsed_benchmark_seconds": 75.72783983600004,
+    "actual_whole_session_invoice": "unknown"
+  },
+  "schema": "openaerialai/efficiency/1",
+  "seed": 20261221,
+  "excluded_spatial_test": 540,
+  "previous_spatial_digest": "3bf679ab5c0ac3d3a7ecc63fb6d5e4ce588a54a80ea1d8705ac071a75e3c36b0",
+  "primary_point_targets_met": true,
+  "labels": ["Forest", "HerbaceousVegetation", "SeaLake"],
+  "per_class": {"train": 300, "head_validation": 60, "calibration": 40, "router_train": 80, "router_dev": 30, "test": 180},
+  "split_sha256": {
+    "16": {
+      "train": "8df2297fd696d20c1b2c01049553f6533550e9ca4cb7bc41faa8a60d4154e054",
+      "head_validation": "9689b966f381718ee5a70026da7f81caabf563d54efc05d9f0b52d1e596daa36",
+      "calibration": "b2d133767f134d4440473b8d8567cd143d7e4d58ac79e21bf44e309ef1798c41",
+      "router_train": "16b4c9dbdfa659cb766f4a2b1030ebe4ec0bf2c7678e73824fca916b359b7471",
+      "router_dev": "3f39180707a2e13c12bae9073b4b35f3ffc947e2484c010225fed2da3b44939b",
+      "test": "5f183906800707e4d240259a5bc3a0ba64a654fdb84a9753ace05b78dd6c2bbd"
+    },
+    "64": {
+      "train": "5c8391ab1e28c58db9e99f11dcc138cd0a088bed4896829b45161bdbaab0f181",
+      "head_validation": "52bc3efe324d9555b00e09fd0ffd31f1619444966921fed6b37bee5929ee8949",
+      "calibration": "1a1c947c8cbc00cba5e974139c15bac95f4e379992a252b14eef839f12653360",
+      "router_train": "9d7dc1a971fa882f490172d73b3a97fe07a6237f20939bbaaeca3d0b823109d7",
+      "router_dev": "122fa3b642774cd9e57778952f5c9d5295528218c5d5807b0df5672b33396ab2",
+      "test": "69a2058c8faa4f2692881736a1e6b1dad33205295ed3d8da54ae80ddbbc4dd7a"
+    }
+  },
+  "selected_caps": {
+    "16": {"dinov2": 32, "terramind": 32, "mobilenet": 32},
+    "64": {"dinov2": 32, "terramind": 32, "mobilenet": 32}
+  },
+  "temperatures": {
+    "16": {"dinov2": 0.45, "terramind": 0.3, "mobilenet": 0.35},
+    "64": {"dinov2": 0.45, "terramind": 0.3, "mobilenet": 0.35}
+  },
+  "gate_epochs": {
+    "16": {"1": 40, "2": 12},
+    "64": {"1": 10, "2": 40}
+  },
+  "resolutions": {
+    "16": {
+      "methods": {
+        "dinov2": {"accuracy": 0.9148148148148149, "macro_f1": 0.9154831247080052, "cross_entropy": 0.2395358383655548, "brier_multiclass": 0.12953391671180725, "ece_10_bins": 0.03243545978157609, "calls": {"dinov2": 540, "terramind": 0, "mobilenet": 0}, "seconds": [0.2618881399999964, 0.2574497299999621, 0.263318770000069, 0.2612243389999094, 0.26093328699994345], "median_seconds": 0.2612243389999094, "ms_per_sample": 0.4837487759257581, "estimated_units_per_1000": 0.0003668428217436999, "savings_pct": 71.08663332457641, "confusion_matrix": [[167, 1, 12], [16, 160, 4], [12, 1, 167]]},
+        "terramind": {"accuracy": 0.9055555555555556, "macro_f1": 0.9058043059844355, "cross_entropy": 0.21876485645771027, "brier_multiclass": 0.12304485589265823, "ece_10_bins": 0.03395676977104611, "calls": {"dinov2": 0, "terramind": 540, "mobilenet": 0}, "seconds": [0.2292181029999938, 0.2277782980000893, 0.22437039500005085, 0.22378640499994162, 0.2219858020000629], "median_seconds": 0.22437039500005085, "ms_per_sample": 0.4155007314815756, "estimated_units_per_1000": 0.00031508805470686153, "savings_pct": 75.1657769464263, "confusion_matrix": [[170, 0, 10], [5, 174, 1], [34, 1, 145]]},
+        "mobilenet": {"accuracy": 0.9425925925925925, "macro_f1": 0.9426567752443337, "cross_entropy": 0.192047581076622, "brier_multiclass": 0.08975816518068314, "ece_10_bins": 0.0242858918176757, "calls": {"dinov2": 0, "terramind": 0, "mobilenet": 540}, "seconds": [0.4139138120000325, 0.41049753199990846, 0.4160254209999721, 0.4144431940000004, 0.4097126650000291], "median_seconds": 0.4139138120000325, "ms_per_sample": 0.7665070592593195, "estimated_units_per_1000": 0.0005812678532716506, "savings_pct": 54.186344717352554, "confusion_matrix": [[167, 1, 12], [2, 177, 1], [14, 1, 165]]},
+        "dinov2+terramind": {"accuracy": 0.9481481481481482, "macro_f1": 0.9484175989699893, "cross_entropy": 0.18503032624721527, "brier_multiclass": 0.09462658315896988, "ece_10_bins": 0.04738466231911271, "calls": {"dinov2": 540, "terramind": 540, "mobilenet": 0}, "seconds": [0.4913051830000086, 0.48722014499992383, 0.483168083999999, 0.4858890599999768, 0.4840939939999771], "median_seconds": 0.4858890599999768, "ms_per_sample": 0.8997945555555126, "estimated_units_per_1000": 0.000682344204629597, "savings_pct": 46.219833078566644, "confusion_matrix": [[171, 1, 8], [8, 169, 3], [8, 0, 172]]},
+        "dinov2+mobilenet": {"accuracy": 0.95, "macro_f1": 0.9501215362177929, "cross_entropy": 0.16346777975559235, "brier_multiclass": 0.0848785862326622, "ece_10_bins": 0.027596538927819995, "calls": {"dinov2": 540, "terramind": 0, "mobilenet": 540}, "seconds": [0.6808225830000083, 0.6834613419999869, 0.6842202870000165, 0.6872586190000902, 0.6739289079999935], "median_seconds": 0.6834613419999869, "ms_per_sample": 1.2656691518518275, "estimated_units_per_1000": 0.0009597991068209692, "savings_pct": 24.35173358892274, "confusion_matrix": [[168, 1, 11], [3, 175, 2], [9, 1, 170]]},
+        "terramind+mobilenet": {"accuracy": 0.9574074074074074, "macro_f1": 0.957507111138396, "cross_entropy": 0.15615242719650269, "brier_multiclass": 0.07806888222694397, "ece_10_bins": 0.05152365410769427, "calls": {"dinov2": 0, "terramind": 540, "mobilenet": 540}, "seconds": [0.6511072269998976, 0.6444536239999934, 0.6349807070000679, 0.6426190079999969, 0.6394456210000499], "median_seconds": 0.6426190079999969, "ms_per_sample": 1.1900351999999943, "estimated_units_per_1000": 0.0009024433599999957, "savings_pct": 28.872328351810584, "confusion_matrix": [[171, 0, 9], [3, 177, 0], [10, 1, 169]]},
+        "triple": {"accuracy": 0.9574074074074074, "macro_f1": 0.9575774393641234, "cross_entropy": 0.15602880716323853, "brier_multiclass": 0.07643992453813553, "ece_10_bins": 0.04765746080213123, "calls": {"dinov2": 540, "terramind": 540, "mobilenet": 540}, "seconds": [0.916250251000065, 0.9034725770000023, 0.9028059949999943, 0.9042615619999879, 0.9000912879999987], "median_seconds": 0.9034725770000023, "ms_per_sample": 1.673097364814819, "estimated_units_per_1000": 0.0012687655016512377, "savings_pct": 0.0, "confusion_matrix": [[172, 0, 8], [5, 173, 2], [7, 1, 172]]},
+        "top1": {"accuracy": 0.9481481481481482, "macro_f1": 0.9481449329042911, "cross_entropy": 0.17506204545497894, "brier_multiclass": 0.08068592846393585, "ece_10_bins": 0.01580302566289902, "calls": {"dinov2": 9, "terramind": 54, "mobilenet": 477}, "seconds": [0.4155184609999196, 0.40298786100004236, 0.40491601799999444, 0.4049617760000501, 0.4041109500000175], "median_seconds": 0.40491601799999444, "ms_per_sample": 0.7498444777777675, "estimated_units_per_1000": 0.000568632062314807, "savings_pct": 55.182256959638366, "confusion_matrix": [[166, 1, 13], [2, 177, 1], [9, 2, 169]]},
+        "top2": {"accuracy": 0.9666666666666667, "macro_f1": 0.9667404728785215, "cross_entropy": 0.15061098337173462, "brier_multiclass": 0.07463271170854568, "ece_10_bins": 0.05739735971998286, "calls": {"dinov2": 156, "terramind": 540, "mobilenet": 384}, "seconds": [0.6077669999999671, 0.5926051929999403, 0.5964533290000418, 0.5957242509999787, 0.6000138439999319], "median_seconds": 0.5964533290000418, "ms_per_sample": 1.1045432018519292, "estimated_units_per_1000": 0.0008376119280710463, "savings_pct": 33.982132475943395, "confusion_matrix": [[170, 0, 10], [3, 177, 0], [5, 0, 175]]}
+      }
+    },
+    "64": {
+      "methods": {
+        "dinov2": {"accuracy": 0.9574074074074074, "macro_f1": 0.9574010102156846, "cross_entropy": 0.1269148588180542, "brier_multiclass": 0.06531126797199249, "ece_10_bins": 0.013412220279375713, "calls": {"dinov2": 540, "terramind": 0, "mobilenet": 0}, "seconds": [0.27012651400002596, 0.2719062680000661, 0.27435421100005897, 0.27085367199993016, 0.26997601100003976], "median_seconds": 0.27085367199993016, "ms_per_sample": 0.5015808740739447, "estimated_units_per_1000": 0.0003803654961727414, "savings_pct": 70.6722795499231, "confusion_matrix": [[168, 1, 11], [8, 170, 2], [1, 0, 179]]},
+        "terramind": {"accuracy": 0.975925925925926, "macro_f1": 0.9758738880363849, "cross_entropy": 0.10647835582494736, "brier_multiclass": 0.044673167169094086, "ece_10_bins": 0.02788983561374523, "calls": {"dinov2": 0, "terramind": 540, "mobilenet": 0}, "seconds": [0.24103116200001296, 0.2351464880000549, 0.2353274979999469, 0.2383322540000563, 0.23726997200003552], "median_seconds": 0.23726997200003552, "ms_per_sample": 0.4393888370371028, "estimated_units_per_1000": 0.000333203201419803, "savings_pct": 74.30868350931419, "confusion_matrix": [[179, 0, 1], [6, 170, 4], [2, 0, 178]]},
+        "mobilenet": {"accuracy": 0.9703703703703703, "macro_f1": 0.9703469596495432, "cross_entropy": 0.11256272345781326, "brier_multiclass": 0.05065622180700302, "ece_10_bins": 0.0203997861455988, "calls": {"dinov2": 0, "terramind": 0, "mobilenet": 540}, "seconds": [0.41452855700003965, 0.4232579600000008, 0.4269413389999954, 0.43236256199998024, 0.4221023369999557], "median_seconds": 0.4232579600000008, "ms_per_sample": 0.7838110370370386, "estimated_units_per_1000": 0.0005943900364197542, "savings_pct": 54.17012057657076, "confusion_matrix": [[173, 2, 5], [5, 173, 2], [1, 1, 178]]},
+        "dinov2+terramind": {"accuracy": 0.9740740740740741, "macro_f1": 0.9740712864000535, "cross_entropy": 0.09633403271436691, "brier_multiclass": 0.044148944318294525, "ece_10_bins": 0.02018697918565185, "calls": {"dinov2": 540, "terramind": 540, "mobilenet": 0}, "seconds": [0.5040676749999875, 0.5076246209999908, 0.5235066519999236, 0.5105864789999259, 0.5540113770000517], "median_seconds": 0.5105864789999259, "ms_per_sample": 0.9455305166665295, "estimated_units_per_1000": 0.0007170273084721183, "savings_pct": 44.71429015109404, "confusion_matrix": [[176, 0, 4], [7, 171, 2], [1, 0, 179]]},
+        "dinov2+mobilenet": {"accuracy": 0.9722222222222222, "macro_f1": 0.9722484640795283, "cross_entropy": 0.08956984430551529, "brier_multiclass": 0.04505223035812378, "ece_10_bins": 0.009939695729149711, "calls": {"dinov2": 540, "terramind": 0, "mobilenet": 540}, "seconds": [0.6912944970000581, 0.7005912019999414, 0.6980966950000038, 0.7004076560000385, 0.7040216859999191], "median_seconds": 0.7004076560000385, "ms_per_sample": 1.297051214814886, "estimated_units_per_1000": 0.000983597171234622, "savings_pct": 24.160673973554083, "confusion_matrix": [[174, 0, 6], [5, 173, 2], [1, 1, 178]]},
+        "terramind+mobilenet": {"accuracy": 0.9796296296296296, "macro_f1": 0.9796486077384953, "cross_entropy": 0.0736343041062355, "brier_multiclass": 0.033919356763362885, "ece_10_bins": 0.021678915619850157, "calls": {"dinov2": 0, "terramind": 540, "mobilenet": 540}, "seconds": [0.6650008279999611, 0.6620302689999562, 0.6690215779999562, 0.6644214649999185, 0.6657250570000315], "median_seconds": 0.6650008279999611, "ms_per_sample": 1.2314830148147426, "estimated_units_per_1000": 0.0009338746195678466, "savings_pct": 27.994484111488973, "confusion_matrix": [[176, 0, 4], [3, 175, 2], [1, 1, 178]]},
+        "triple": {"accuracy": 0.9777777777777777, "macro_f1": 0.977767085550398, "cross_entropy": 0.07897515594959259, "brier_multiclass": 0.036871276795864105, "ece_10_bins": 0.023528243435753715, "calls": {"dinov2": 540, "terramind": 540, "mobilenet": 540}, "seconds": [0.9208214120000093, 0.9361618460000045, 0.9192615270000033, 0.9235415089999606, 0.9393305289999034], "median_seconds": 0.9235415089999606, "ms_per_sample": 1.7102620537036306, "estimated_units_per_1000": 0.0012969487240585865, "savings_pct": 0.0, "confusion_matrix": [[177, 0, 3], [5, 172, 3], [1, 0, 179]]},
+        "top1": {"accuracy": 0.9703703703703703, "macro_f1": 0.9703469596495432, "cross_entropy": 0.1129961684346199, "brier_multiclass": 0.050008174031972885, "ece_10_bins": 0.01772328880098131, "calls": {"dinov2": 24, "terramind": 47, "mobilenet": 469}, "seconds": [0.4120447079999394, 0.41674217900003896, 0.41112096500000916, 0.4048777840000639, 0.42032005999999456], "median_seconds": 0.4120447079999394, "ms_per_sample": 0.7630457555554434, "estimated_units_per_1000": 0.0005786430312962112, "savings_pct": 55.384278455863424, "confusion_matrix": [[173, 2, 5], [5, 173, 2], [1, 1, 178]]},
+        "top2": {"accuracy": 0.9777777777777777, "macro_f1": 0.9777944749616138, "cross_entropy": 0.08322148025035858, "brier_multiclass": 0.03868618607521057, "ece_10_bins": 0.019474484136811007, "calls": {"dinov2": 78, "terramind": 539, "mobilenet": 463}, "seconds": [0.6484639909999714, 0.6381534370000281, 0.6427002370000992, 0.633197862999964, 0.6607786700000133], "median_seconds": 0.6427002370000992, "ms_per_sample": 1.1901856240742577, "estimated_units_per_1000": 0.0009025574315896454, "savings_pct": 30.40916615691319, "confusion_matrix": [[176, 0, 4], [6, 173, 1], [1, 0, 179]]}
+      }
+    }
+  },
+  "native_vs_coarse": {
+    "dinov2": {"candidate_only": 32, "reference_only": 9, "accuracy_pp": 4.2592592592592595, "exact_p": 0.000430857042374555},
+    "terramind": {"candidate_only": 44, "reference_only": 6, "accuracy_pp": 7.037037037037037, "exact_p": 3.243740565039843e-08},
+    "mobilenet": {"candidate_only": 22, "reference_only": 7, "accuracy_pp": 2.7777777777777777, "exact_p": 0.008130058646202087},
+    "dinov2+terramind": {"candidate_only": 17, "reference_only": 3, "accuracy_pp": 2.5925925925925926, "exact_p": 0.0025768280029296875},
+    "dinov2+mobilenet": {"candidate_only": 18, "reference_only": 6, "accuracy_pp": 2.2222222222222223, "exact_p": 0.022655844688415527},
+    "terramind+mobilenet": {"candidate_only": 16, "reference_only": 4, "accuracy_pp": 2.2222222222222223, "exact_p": 0.01181793212890625},
+    "triple": {"candidate_only": 13, "reference_only": 2, "accuracy_pp": 2.037037037037037, "exact_p": 0.00738525390625},
+    "top1": {"candidate_only": 18, "reference_only": 6, "accuracy_pp": 2.2222222222222223, "exact_p": 0.022655844688415527},
+    "top2": {"candidate_only": 11, "reference_only": 5, "accuracy_pp": 1.1111111111111112, "exact_p": 0.210113525390625}
+  }
+}

@@ -10,7 +10,7 @@ Research on scene-level environmental land cover in the EuroSAT RGB classes Fore
 
 The [initial pilots](COLAB_RESULTS_2026-12-19.md) used an exploratory internal split. In the [v0.14 follow-up](COLAB_RESULTS_V014_2026-12-19.md), the fixed triple gained 1.33 accuracy points over DINOv2 on a separate 900-example sample holdout (paired exact p = 0.148). The calibrated triple achieved 0.941 accuracy and macro F1 on 540 balanced EuroSATSpatial examples. Top-2 achieved 0.933 accuracy there. Fewer expert calls alone do not establish lower cost.
 
-The [v0.15 paired study](EFFICIENCY_V015.md) is prepared and unexecuted. Its native-resolution arm is restricted to the same archive, three labels and aggregate reporting. No measured v0.15 claim is available.
+The [v0.15 paired study](COLAB_RESULTS_V015_2026-12-19.md) completed on NVIDIA L4 (`540` fresh `EuroSATSpatial` examples excluding the prior `540` v0.14 test tensors; `primary_point_targets_met: true`). Coarse `16×16` `top2` reached `0.9667` accuracy with `33.98%` lower median pass time/estimated units than `triple` (`0.9574`). At native `64×64`, `terramind` jumped `+7.04` pp (`0.9056 → 0.9759`, `p = 3.24e-8`), `terramind+mobilenet` reached `0.9796` accuracy/macro F1 (`CE = 0.0736`, `27.99%` faster than `triple`), and `top2` tied `triple` (`0.9778`) with `30.41%` savings. All six heads selected 32 epochs and interior extended temperatures (`0.30–0.45`).
 
 ## Limitations and access
 

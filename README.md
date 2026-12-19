@@ -7,6 +7,7 @@ Research-stage, open-source-oriented software for environmental Earth observatio
 > **Measured Colab results (2026-12-19):**
 > - **v0.11.0 (initial runs):** [docs/COLAB_RESULTS_2026-12-19.md](docs/COLAB_RESULTS_2026-12-19.md) and [results/colab_2026-12-19_summary.json](results/colab_2026-12-19_summary.json) (scratch CNN, DINOv2, TerraMind, MobileNetV3, fixed dual/triple `0.928` Macro F1, uncalibrated router `0.862`).
 > - **v0.14.0 (confirmatory, calibration/routing & EuroSATSpatial):** [docs/COLAB_RESULTS_V014_2026-12-19.md](docs/COLAB_RESULTS_V014_2026-12-19.md) and [results/colab_2026-12-19_v014_summary.json](results/colab_2026-12-19_v014_summary.json) (`calibrated_triple` `0.941` Macro F1 on `EuroSATSpatial`, `calibrated_top2` ties `fixed_triple` at `0.916` with 33% fewer calls).
+> - **v0.15.0 (paired `16×16` vs `64×64` efficiency & calibration):** [docs/COLAB_RESULTS_V015_2026-12-19.md](docs/COLAB_RESULTS_V015_2026-12-19.md) and [results/colab_2026-12-19_v015_summary.json](results/colab_2026-12-19_v015_summary.json) (`primary_point_targets_met: true`; `64×64` `terramind+mobilenet` **`0.9796`** Acc/F1, `64×64` `terramind` **`0.9759`** fastest single expert).
 
 The [v0.15 handoff](docs/EFFICIENCY_V015.md) and [dedicated notebook](notebooks/colab_efficiency_v015.ipynb)
 cover temperature scaling, head training budgets, paired 16×16 and 64×64 inputs,
