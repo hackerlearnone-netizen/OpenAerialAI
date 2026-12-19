@@ -4,6 +4,8 @@ Research-stage, open-source-oriented software for environmental Earth observatio
 
 ## Status — 0.11.0
 
+> **Measured Colab results (2026-12-19):** See [docs/COLAB_RESULTS_2026-12-19.md](docs/COLAB_RESULTS_2026-12-19.md) and [results/colab_2026-12-19_summary.json](results/colab_2026-12-19_summary.json) for executed unit tests, CPU smoke test, scratch CNN baseline, DINOv2-Small, TerraMind-1.0-tiny, MobileNetV3-Small, fixed dual/triple ensembles (`0.928` Macro F1), and the learned top-1 router (`0.862` Macro F1, routing collapse analysis).
+
 - [x] Research and initial architecture
 - [x] Dataset source review registry (no data approved for downloading or training yet)
 - [x] Offline experimental budget and authorization planning

@@ -1,0 +1,127 @@
+{
+  "date": "2026-12-19",
+  "gpu": "NVIDIA L4",
+  "runtime_verified": {
+    "openaerialai": "0.11.0",
+    "terratorch": "1.2.5",
+    "torchgeo": "0.8.1",
+    "timm": "1.0.15"
+  },
+  "compute_units": {
+    "start_before_gpu": 527.81,
+    "after_cnn_v04": 527.74,
+    "after_dinov2_v06": 527.74,
+    "after_failed_torchgeo_010": 527.53,
+    "after_fiveway_v011": 527.25,
+    "after_router_v011": 526.97,
+    "active_sessions_remaining": 0
+  },
+  "archive": {
+    "source": "https://zenodo.org/records/7711810",
+    "filename": "EuroSAT_RGB.zip",
+    "bytes": 94658721,
+    "md5": "f46e308c4d50d4bf32fedad2d3d62f3b"
+  },
+  "splits": {
+    "seed": 204,
+    "source_image_size": 16,
+    "labels": ["Forest", "HerbaceousVegetation", "SeaLake"],
+    "test_count": 180,
+    "validation_split_sha256": "55fcb964b7dcfade7b27531f6b7c2329b9c73f438297f020775aa7108c919e20",
+    "test_split_sha256": "434d29765fcf7b43f3af270e50e8a8c2fe0cacb901818f2d05dc5da3dc1f3c35"
+  },
+  "synthetic_cpu_smoke_test": {
+    "experiment_id": "synthetic-environmental-reference-v1",
+    "local_elapsed_seconds": 0.1347,
+    "colab_elapsed_seconds": 0.1027,
+    "completed_epochs": 40,
+    "validation_accuracy": 1.0,
+    "test_accuracy": 0.9916666666666667,
+    "test_macro_f1": 0.991665364379851,
+    "test_cross_entropy": 0.6335385319794683
+  },
+  "unit_tests": {
+    "v0_4_0_local": {"passed": 22, "seconds": 0.219},
+    "v0_4_0_colab": {"passed": 22, "seconds": 0.108},
+    "v0_6_0_local": {"passed": 24, "seconds": 0.084},
+    "v0_8_0_local": {"passed": 33, "seconds": 21.429},
+    "v0_11_0_local": {"passed": 36, "seconds": 18.453}
+  },
+  "real_imagery_test": {
+    "cnn_scratch_v04": {
+      "accuracy": 0.5388888888888889,
+      "macro_f1": 0.44332989414956625,
+      "cross_entropy": 0.8748095803790622,
+      "per_class_f1": {"Forest": 0.03278688524590164, "HerbaceousVegetation": 0.7972027972027972, "SeaLake": 0.5},
+      "confusion_matrix": [[1, 5, 54], [0, 57, 3], [0, 21, 39]],
+      "elapsed_seconds": 13.641
+    },
+    "dinov2_small": {
+      "trainable_parameters": 1155,
+      "accuracy": 0.9055555555555556,
+      "macro_f1": 0.9069968891523231,
+      "cross_entropy": 0.45228987799750436,
+      "per_class_f1": {"Forest": 0.8682170542635659, "HerbaceousVegetation": 0.9217391304347826, "SeaLake": 0.9310344827586207},
+      "confusion_matrix": [[56, 2, 2], [7, 53, 0], [6, 0, 54]],
+      "train_elapsed_seconds": 4.712,
+      "test_pass_seconds": 0.243,
+      "weight_sha256": "ae1e99fcefd534ed978cdeb8326f08030c96e28b7a81ffcbc98a857c84d14be1",
+      "head_sha256": "4e0ed9a9bfa32390baf141ec83fd1cb779baf0bbe5de74509db2f40e933370de"
+    },
+    "terramind_tiny": {
+      "trainable_parameters": 579,
+      "accuracy": 0.9,
+      "macro_f1": 0.8993608367676922,
+      "cross_entropy": 0.6821460300021701,
+      "per_class_f1": {"Forest": 0.8925619834710744, "HerbaceousVegetation": 0.9508196721311475, "SeaLake": 0.8547008547008547},
+      "confusion_matrix": [[54, 1, 5], [0, 58, 2], [7, 3, 50]],
+      "train_elapsed_seconds": 2.797,
+      "test_pass_seconds": 0.346,
+      "weight_sha256": "e56ea9ebcd4451078b9ca4893d5cd8a89bbee376ae16829c3e7fbbbc76de0eba",
+      "head_sha256": "b30019a70232fc7b6042425b515607f278e598e43fed4a51ef407ad9db45fda7"
+    },
+    "mobilenetv3_small": {
+      "trainable_parameters": 3075,
+      "accuracy": 0.8666666666666667,
+      "macro_f1": 0.8677263567507469,
+      "cross_entropy": 0.41675902472601994,
+      "per_class_f1": {"Forest": 0.8130081300813008, "HerbaceousVegetation": 0.9401709401709402, "SeaLake": 0.85},
+      "confusion_matrix": [[50, 1, 9], [5, 55, 0], [8, 1, 51]],
+      "train_elapsed_seconds": 2.513,
+      "test_pass_seconds": 0.215,
+      "weight_sha256": "46d2c063b18125884c48937afa4c49e18128869e52e8db96df48bf0a4d7ff697",
+      "head_sha256": "96ac72f138746087a53ec9d53754c69c6c4b854f539c4723f229470adfc94285"
+    },
+    "fixed_dual": {
+      "weights": [0.5, 0.5],
+      "experts": ["dinov2", "terramind"],
+      "accuracy": 0.9166666666666666,
+      "macro_f1": 0.9168098206949882,
+      "cross_entropy": 0.5536139594184027,
+      "per_class_f1": {"Forest": 0.896, "HerbaceousVegetation": 0.9421487603305785, "SeaLake": 0.9122807017543859},
+      "confusion_matrix": [[56, 2, 2], [3, 57, 0], [6, 2, 52]]
+    },
+    "fixed_triple": {
+      "weights": [0.3333333333333333, 0.3333333333333333, 0.3333333333333333],
+      "experts": ["dinov2", "terramind", "mobilenet"],
+      "accuracy": 0.9277777777777778,
+      "macro_f1": 0.9279995428003018,
+      "cross_entropy": 0.49879820081922743,
+      "per_class_f1": {"Forest": 0.9032258064516129, "HerbaceousVegetation": 0.9747899159663865, "SeaLake": 0.905982905982906},
+      "confusion_matrix": [[56, 0, 4], [2, 58, 0], [6, 1, 53]],
+      "cpu_fusion_both_seconds": 0.002338
+    },
+    "learned_top1_router": {
+      "trainable_parameters": 21,
+      "selected_epoch": 20,
+      "accuracy": 0.8611111111111112,
+      "macro_f1": 0.8623195625093159,
+      "cross_entropy": 0.4216507805718316,
+      "per_class_f1": {"Forest": 0.8064516129032258, "HerbaceousVegetation": 0.9401709401709402, "SeaLake": 0.8403361344537815},
+      "confusion_matrix": [[50, 1, 9], [5, 55, 0], [9, 1, 50]],
+      "aggregate_test_expert_counts": {"dinov2": 16, "terramind": 0, "mobilenet": 164},
+      "sparse_test_pass_seconds": 0.366,
+      "prior_dense_test_expert_pass_total": 0.815
+    }
+  }
+}
