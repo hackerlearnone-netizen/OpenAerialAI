@@ -2,7 +2,7 @@
 
 Research-stage, open-source-oriented software for environmental Earth observation. The initial scope is **coarse, non-identifying environmental analysis** of documented, authorized satellite-derived reflectance summaries (vegetation, soil, water and land cover). It is not a trained general-purpose image interpretation model, and it is not intended for surveillance, individual localization, targeting, or operational decision-making.
 
-## Status — 0.12.0
+## Status — 0.13.0
 
 > **Measured Colab results (2026-12-19):** See [docs/COLAB_RESULTS_2026-12-19.md](docs/COLAB_RESULTS_2026-12-19.md) and [results/colab_2026-12-19_summary.json](results/colab_2026-12-19_summary.json) for executed unit tests, CPU smoke test, scratch CNN baseline, DINOv2-Small, TerraMind-1.0-tiny, MobileNetV3-Small, fixed dual/triple ensembles (`0.928` Macro F1), and the learned top-1 router (`0.862` Macro F1, routing collapse analysis).
 
@@ -55,6 +55,15 @@ unchanged heads and fixed mixtures, plus a paired comparison of the triple
 against DINOv2. It requires separate explicit approval and accepts no
 arbitrary imagery. The prior 180-example test is exploratory.
 
+## Calibration and learned routing (prepared, unexecuted)
+
+The [calibration/router study](docs/CALIBRATION_ROUTER.md) adds
+separately approved temperature scaling and two small correctness-
+supervised gates (top-1 and top-2). It compares them against the fixed
+triple on a new 900-example sample-disjoint test, excluding the original
+splits and the reserved v0.12 holdout. All backbones/heads remain frozen
+and the fixed coarse natural-cover scope is unchanged.
+
 ## First training
 
 The [first training proposal](docs/FIRST_TRAINING.md) is a deliberately small **CPU-only smoke test**: train a classifier on fixed artificial aggregate reflectance examples, evaluate held-out synthetic examples, and return a JSON checkpoint and metrics. No external datasets, raw imagery, GPU, or pretrained weights are used. Passing the smoke test would demonstrate only that the pipeline operates, not real-world remote-sensing accuracy.
@@ -101,7 +110,7 @@ The comparison proposal also documents the multi-expert research question.
 
 The [ensemble proposal](docs/ENVIRONMENT_ENSEMBLE.md) and
 [Colab notebook](notebooks/colab_environment_ensemble.ipynb) compare a
-preregistered 50/50 soft vote against each completed 0.12.0 expert, on the
+preregistered 50/50 soft vote against each completed 0.13.0 expert, on the
 same ordered coarse test split with 0 new trainable parameters. The two
 experts are loaded and evaluated sequentially. Only aggregate results are
 saved. No new training, router or arbitrary-image inference is included.

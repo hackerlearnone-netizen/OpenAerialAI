@@ -1,6 +1,6 @@
 # First Modal training — approval pending
 
-Version 0.12.0 retains all code for a small, attached, synthetic-only CPU
+Version 0.13.0 retains all code for a small, attached, synthetic-only CPU
 training experiment. It validates the software path rather than trying to
 establish scientific accuracy or train a general-purpose vision model.
 

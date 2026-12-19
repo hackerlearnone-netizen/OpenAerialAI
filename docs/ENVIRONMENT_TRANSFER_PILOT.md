@@ -84,7 +84,7 @@ retrying.
 
 For the approved operator only: open
 [the inert notebook](../notebooks/colab_environment_transfer.ipynb) and
-supply the trusted 0.12.0 repository source, the exact EuroSAT_RGB.zip, and a
+supply the trusted 0.13.0 repository source, the exact EuroSAT_RGB.zip, and a
 private dedicated directory containing ONLY the official model.safetensors.
 The exact published SHA-256 is
 ae1e99fcefd534ed978cdeb8326f08030c96e28b7a81ffcbc98a857c84d14be1.
@@ -109,6 +109,6 @@ comparison run is scheduled.
 Status: proposal and source only; no package setup, download, test, or
 training performed.
 
-Version 0.12.0 adds a separately approval-gated [TerraMind-Tiny comparison](ENVIRONMENT_MODEL_COMPARISON.md); no candidate ranking has been measured.
+Version 0.13.0 adds a separately approval-gated [TerraMind-Tiny comparison](ENVIRONMENT_MODEL_COMPARISON.md); no candidate ranking has been measured.
 
-The best head checkpoint and exact ordered coarse test split now have SHA-256 identity fields in the completed 0.12.0 report, for the [separate ensemble evaluation](ENVIRONMENT_ENSEMBLE.md). Save the completed run directory; neither a new training nor an ensemble is automatically started.
+The best head checkpoint and exact ordered coarse test split now have SHA-256 identity fields in the completed 0.13.0 report, for the [separate ensemble evaluation](ENVIRONMENT_ENSEMBLE.md). Save the completed run directory; neither a new training nor an ensemble is automatically started.
