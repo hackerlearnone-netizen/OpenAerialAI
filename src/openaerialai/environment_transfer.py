@@ -15,6 +15,7 @@ from uuid import uuid4
 
 from . import environment_gpu_plan as data
 from . import environment_transfer_plan as cfg
+from .environment_artifacts import head_sha256, test_split_sha256
 from .environment_gpu import (
     _archive_identity, _deadline_guard, _metrics, _read_splits, _write_json_atomic,
 )
@@ -207,6 +208,8 @@ def run_environment_transfer_pilot(
             "counts": {name: dict(Counter(data.LABELS[int(i)] for i in y.tolist()))
                        for name, (_, y) in splits.items()},
             "best_epoch": best_epoch, "completed_epochs": len(history), "test": test,
+            "best_head_sha256": head_sha256(output / "best_head.pt", deadline),
+            "test_split_sha256": test_split_sha256(*splits["test"], torch),
             "elapsed_seconds": round(monotonic() - started, 3),
             "limitation": "Internal random hold-out of one dataset, exact-byte deduplication only; input remains coarse 16x16; transfer utility and geographic generalization are unproven.",
             "license_note": "Review DINOv2 Apache-2.0, EuroSAT and Copernicus terms before distributing derived artifacts.",

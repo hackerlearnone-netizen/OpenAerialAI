@@ -83,8 +83,13 @@ def compare_completed_reports(
     terramind_compute_units: float | None = None,
 ) -> dict:
     """Compare completed reports after actual approved runs; units are owner readings."""
-    a = _validate(_read(dinov2_report), dino)
-    b = _validate(_read(terramind_report), terra)
+    raw_a, raw_b = _read(dinov2_report), _read(terramind_report)
+    a = _validate(raw_a, dino)
+    b = _validate(raw_b, terra)
+    split_a, split_b = raw_a.get("test_split_sha256"), raw_b.get("test_split_sha256")
+    if split_a is not None or split_b is not None:
+        if not isinstance(split_a, str) or len(split_a) != 64 or split_a != split_b:
+            raise ValueError("The completed runs do not report the same ordered test split.")
     a["reported_colab_units"] = None if dinov2_compute_units is None else _number(
         dinov2_compute_units, "DINOv2 compute units"
     )
@@ -103,6 +108,7 @@ def compare_completed_reports(
             if a["reported_colab_units"] is not None and b["reported_colab_units"] is not None else None,
         },
         "same_reported_gpu": same_gpu,
+        "matching_test_split_digest": split_a == split_b if split_a is not None else None,
         "limitations": [
             "Single small random hold-out, not a geographic independent benchmark.",
             "Same source information and head schedule; backbones, feature widths and tokenization differ.",

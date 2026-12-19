@@ -2,7 +2,7 @@
 
 Research-stage, open-source-oriented software for environmental Earth observation. The initial scope is **coarse, non-identifying environmental analysis** of documented, authorized satellite-derived reflectance summaries (vegetation, soil, water and land cover). It is not a trained general-purpose image interpretation model, and it is not intended for surveillance, individual localization, targeting, or operational decision-making.
 
-## Status — 0.6.0
+## Status — 0.7.0
 
 - [x] Research and initial architecture
 - [x] Dataset source review registry (no data approved for downloading or training yet)
@@ -13,6 +13,7 @@ Research-stage, open-source-oriented software for environmental Earth observatio
 - [x] Fixed real-imagery environmental GPU pilot source and Colab notebook (unexecuted)
 - [x] Frozen DINOv2-Small transfer comparison source and inert Colab notebook (unexecuted)
 - [x] TerraMind-Tiny comparison, pinned local-weight pipeline and report comparator (unexecuted)
+- [x] Fixed two-expert ensemble evaluation and inert notebook (unexecuted)
 - [x] Test cases written, not executed
 - [ ] User approval for local installation and tests
 - [ ] User approval for the first CPU experiment in the chosen environment
@@ -21,6 +22,7 @@ Research-stage, open-source-oriented software for environmental Earth observatio
 - [ ] Approval and execution of the small environmental GPU pilot
 - [ ] Model rights review and separate approval/execution of the transfer comparison
 - [ ] Separate TerraMind approval and completed DINOv2/TerraMind comparison
+- [ ] Separately approved ensemble evaluation against both completed experts
 - [ ] Trained and independently evaluated real-imagery environmental model
 
 ## First training
@@ -64,6 +66,17 @@ TerraMind-1.0-tiny, a 579-parameter head and a separate 300-second soft time
 allowance. The optional report comparator reads completed aggregate metrics
 only; no model has been measured. Each run needs its own explicit approval.
 The comparison proposal also documents the multi-expert research question.
+
+## Fixed ensemble evaluation
+
+The [ensemble proposal](docs/ENVIRONMENT_ENSEMBLE.md) and
+[Colab notebook](notebooks/colab_environment_ensemble.ipynb) compare a
+preregistered 50/50 soft vote against each completed 0.7.0 expert, on the
+same ordered coarse test split with 0 new trainable parameters. The two
+experts are loaded and evaluated sequentially. Only aggregate results are
+saved. No new training, router or arbitrary-image inference is included.
+Both independent pilots and the separate ensemble evaluation require
+explicit approval.
 
 ## Repository
 

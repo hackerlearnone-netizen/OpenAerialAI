@@ -102,7 +102,7 @@ are hypotheses, not published benchmark configurations.
   is not billing. Manually recorded provider usage is not authenticated
   by the comparison code.
 
-## Multi-expert research direction, not yet a training implementation
+## Multi-expert research direction
 
 An ensemble is not automatically a sparse mixture-of-experts (MoE).
 A full end-to-end MoE adds training complexity, routing and cost; executing
@@ -113,6 +113,6 @@ cover. A single efficient specialist is preferable if its quality is
 comparable. Any subsequent ensemble study should use separate validation
 and genuinely independent testing, actual measured resource usage and
 an explicit proposal before execution. Do not infer the potential gain
-from aggregate accuracy alone or claim a new general model. No router,
-joint model, inference service or additional training job is included in
-this release.
+from aggregate accuracy alone or claim a new general model. The [fixed ensemble evaluation](ENVIRONMENT_ENSEMBLE.md) in version 0.7.0 is an evaluation-only, preregistered equal-weight comparison. No router, joint model, inference service or new training job is included.
+
+Version 0.7.0 expert reports additionally record the best-head and ordered test-split SHA-256 identities for the subsequent separately approved ensemble evaluation. Preserve both local run directories.
