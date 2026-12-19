@@ -11,6 +11,7 @@ from time import monotonic
 from typing import Any
 from uuid import uuid4
 
+from .environment_runtime import require_terra_runtime
 from . import environment_gpu_plan as data
 from . import environment_threeway_plan as cfg
 from . import environment_transfer_plan as dino_cfg
@@ -57,9 +58,10 @@ def run_environment_threeway_evaluation(
 
     if Version(str(torch.__version__).split("+")[0]) < Version("2.6.0"):
         raise RuntimeError("Require reviewed PyTorch 2.6+ for weights-only local loading.")
-    terra_version, timm_version = version("terratorch"), version("timm")
-    if terra_version != terra_cfg.TERRATORCH_VERSION or timm_version != mobile_cfg.TIMM_VERSION:
-        raise RuntimeError("Require reviewed TerraTorch and timm versions; stop for review.")
+    terra_runtime = require_terra_runtime()
+    terra_version, torchgeo_version, timm_version = (
+        terra_runtime["terratorch"], terra_runtime["torchgeo"], terra_runtime["timm"],
+    )
     transformers_version = version("transformers")
     if not torch.cuda.is_available():
         raise RuntimeError("Select one approved L4 or A100 runtime; no CPU fallback.")
@@ -72,7 +74,7 @@ def run_environment_threeway_evaluation(
     _write_json_atomic(output / "proposal.json", {
         "proposal": cfg.proposal(), "approval_reference": approval_reference,
         "gpu": gpu, "torch_version": str(torch.__version__),
-        "pillow_version": pillow_version, "terratorch_version": terra_version,
+        "pillow_version": pillow_version, "terratorch_version": terra_version, "torchgeo_version": torchgeo_version,
         "timm_version": timm_version, "transformers_version": transformers_version,
         "cuda_version": torch.version.cuda,
     })

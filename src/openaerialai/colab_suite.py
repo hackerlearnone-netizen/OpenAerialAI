@@ -12,6 +12,7 @@ from typing import Any
 import gc
 import re
 
+from .environment_runtime import require_terra_runtime
 from . import colab_suite_plan as cfg
 from . import first_experiment as synthetic_cfg
 from . import environment_gpu_plan as cnn_cfg
@@ -45,13 +46,10 @@ def _ready_runtime_and_inputs(archive: Path, dino_weights: Path, terra_weights: 
     from PIL import __version__ as pillow_version
     from transformers import Dinov2Config, Dinov2Model  # API availability, no model loaded
     from safetensors.torch import load_file
-    from terratorch.registry import BACKBONE_REGISTRY
-    import timm
-
+    import torchvision  # Validate the inherited CUDA/PyTorch companion import.
     if Version(str(torch.__version__).split("+")[0]) < Version("2.6.0"):
         raise RuntimeError("Use a reviewed PyTorch 2.6+ runtime.")
-    if version("terratorch") != terra_cfg.TERRATORCH_VERSION or timm.__version__ != mobile_cfg.TIMM_VERSION:
-        raise RuntimeError("Use the reviewed TerraTorch 1.2.5 / timm 1.0.15 environment.")
+    terra_runtime = require_terra_runtime()
     if not torch.cuda.is_available():
         raise RuntimeError("Choose one reviewed Colab L4 or A100 GPU runtime.")
     gpu = torch.cuda.get_device_name(0)
@@ -63,7 +61,9 @@ def _ready_runtime_and_inputs(archive: Path, dino_weights: Path, terra_weights: 
     return torch, {
         "gpu": gpu, "torch_version": str(torch.__version__), "cuda_version": torch.version.cuda,
         "pillow_version": pillow_version, "transformers_version": version("transformers"),
-        "terratorch_version": version("terratorch"), "timm_version": timm.__version__,
+        "torchvision_version": str(torchvision.__version__),
+        "terratorch_version": terra_runtime["terratorch"], "torchgeo_version": terra_runtime["torchgeo"],
+        "timm_version": terra_runtime["timm"],
     }
 
 

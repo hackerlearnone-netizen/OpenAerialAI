@@ -14,6 +14,7 @@ SUITE_ID = "openaerialai-fixed-colab-environment-suite-v1"
 APPROVAL = "APPROVE_ONE_FIXED_COLAB_SUITE"
 REUSE_APPROVAL = "APPROVE_VERIFIED_SAME_SUITE_ARTIFACT_REUSE"
 PREFLIGHT_SECONDS = 120
+NOTEBOOK_SETUP_SECONDS = 900
 STAGES = (
     ("synthetic", synthetic.APPROVAL_PHRASE, synthetic.ALGORITHM_SECONDS),
     ("cnn", cnn.APPROVAL, cnn.MAX_SECONDS),
@@ -35,6 +36,8 @@ def proposal() -> dict[str, Any]:
         "stage_soft_seconds_total": STAGE_SECONDS,
         "preflight_soft_seconds": PREFLIGHT_SECONDS,
         "overall_soft_seconds": MAX_SECONDS,
+        "optional_notebook_setup_seconds": NOTEBOOK_SETUP_SECONDS,
+        "notebook_total_planned_seconds": NOTEBOOK_SETUP_SECONDS + MAX_SECONDS,
         "supported_gpu": list(cnn.SUPPORTED_GPU),
         "standalone_dual_omitted": "five-way already computes the exact fixed dual vote",
         "requires_separate_stage_approvals": True,

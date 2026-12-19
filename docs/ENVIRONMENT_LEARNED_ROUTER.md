@@ -39,7 +39,7 @@ remain possible within a route-grouped evaluation.
 ## Preregistered fitting plan
 
 The three expert heads are first selected on validation loss using
-their separate completed 0.10.0 experiments. The router is then fitted
+their separate completed 0.11.0 experiments. The router is then fitted
 only on the same existing validation split, with fixed 40 examples per
 class for gate fitting (120 in total) and 20 per class for gate
 development (60 in total). The exact ordered validation and test
@@ -97,7 +97,7 @@ does not guarantee equivalent load, batching, dependency versions or cost.
 
 ## Approvals and artifacts
 
-1. Complete the three independently approved 0.10.0 expert runs with
+1. Complete the three independently approved 0.11.0 expert runs with
    the new validation and test identity fields. Save their trusted
    report.json, status.txt and best_head.pt. Older reports missing
    the validation digest are not accepted for learned routing.
@@ -114,7 +114,7 @@ does not guarantee equivalent load, batching, dependency versions or cost.
    official weight directories, all three completed expert directories,
    reference directory and trusted repository source. Use reviewed
    Python 3.11+, PyTorch CUDA 2.6+, Pillow, Transformers, safetensors,
-   TerraTorch 1.2.5, timm 1.0.15 and compatible dependencies already
+   TerraTorch 1.2.5 with TorchGeo 0.8.1, timm 1.0.15 and compatible dependencies already
    present. Environment installation is a separately approved step.
    No network fetch, package setup, mount or retry is automatic.
 
@@ -136,3 +136,5 @@ terms and underlying Copernicus notice before training or sharing
 derived materials; see NOTICE and the prior source proposals. No
 weights are included. No runtime compatibility, accuracy, measured
 cost or speed advantage has been verified.
+
+For the reported TorchGeo 0.10.1 import failure and the fixed candidate dependency set, see [unified Colab setup](COLAB_SUITE.md). The standalone notebook does not install or download anything.

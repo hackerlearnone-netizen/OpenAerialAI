@@ -103,7 +103,7 @@ recreated ordered test digest. Hashes do not authenticate untrusted
 artifacts. Prefer the same runtime type, check actual Colab units, and
 do not use any unknown checkpoint. Code requires a reviewed environment
 with compatible PyTorch 2.6+ (for local weights-only checkpoint loading),
-Pillow, Transformers, safetensors, TerraTorch 1.2.5 and timm 1.0.15
+Pillow, Transformers, safetensors, TerraTorch 1.2.5 with TorchGeo 0.8.1 and timm 1.0.15
 already installed. TerraTorch 1.2.5 declares timm>=1.0.15
 (https://github.com/torchgeo/terratorch/blob/v1.2.5/pyproject.toml);
 joint runtime compatibility remains unverified. No installation,
@@ -116,4 +116,6 @@ test scores. A stronger expert or trainable mixture would require a
 separate validation plan and new independent authorized environmental
 data; it is not implemented here.
 
-Version 0.10.0 adds a separately approval-gated [learned top-1 router experiment](ENVIRONMENT_LEARNED_ROUTER.md). Its gate learns only on validation, with exact validation and test split identity fields now recorded in each expert report. The five-way comparison remains fixed and unchanged as the dense reference.
+Version 0.11.0 adds a separately approval-gated [learned top-1 router experiment](ENVIRONMENT_LEARNED_ROUTER.md). Its gate learns only on validation, with exact validation and test split identity fields now recorded in each expert report. The five-way comparison remains fixed and unchanged as the dense reference.
+
+For the reported TorchGeo 0.10.1 import failure and the fixed candidate dependency set, see [unified Colab setup](COLAB_SUITE.md). The standalone notebook does not install or download anything.

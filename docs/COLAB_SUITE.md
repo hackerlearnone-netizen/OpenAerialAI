@@ -1,14 +1,54 @@
-# Unified fixed Colab suite — v0.10.0
+# Unified fixed Colab suite — v0.11.0
 
-**All code is prepared, unexecuted.** One private Colab notebook sequences
-the existing narrow environmental research studies; it does not initiate
-anything outside Colab. A notebook being available is not approval to run.
+**Prepared, not executed by the developer.** The unified notebook now
+includes a separately approval-gated setup phase; the existing local
+stage runners and standalone notebooks remain local-input-only.
+Open [the notebook](../notebooks/colab_all_experiments.ipynb) in Colab,
+choose one L4 or A100 runtime, read the proposals and applicable source
+terms, and enter the approval/budget settings only after actual approval
+of the entire exact workload. Then use Runtime > Run all. No manual
+upload of the repo, dataset or three backbone files is needed.
+
+## Dependency incident and candidate correction
+
+The operator reported a completed DINOv2 experiment on v0.8.0 but a
+TerraMind failure: TerraTorch 1.2.5 resolved TorchGeo 0.10.1; its factory
+imports `torchgeo.trainers.utils`, which was removed in TorchGeo 0.10.
+The tagged TerraTorch source does not constrain TorchGeo's version.
+TorchGeo 0.8.1 includes the required `extract_backbone` and
+`load_state_dict` functions and supports Python >=3.11. We explicitly pin
+0.8.1 (rather than an open-ended range) throughout the fixed TerraMind
+path, including dual/five-way/router and the unified preflight. This
+addresses the specific known version incompatibility but does not
+establish that the complete environment will work.
+
+Evidence reviewed (source only; no installed packages):
+- https://github.com/torchgeo/terratorch/blob/v1.2.5/pyproject.toml
+- https://github.com/torchgeo/terratorch/blob/v1.2.5/terratorch/models/timm_model_factory.py
+- https://github.com/torchgeo/torchgeo/blob/v0.8.1/torchgeo/trainers/utils.py
+- https://github.com/torchgeo/torchgeo/blob/v0.8.1/pyproject.toml
+- https://pypi.org/project/torchgeo/0.8.1/
+- https://pypi.org/project/terratorch/1.2.5/
+
+Candidate package set in the verified source pyproject.toml:
+TerraTorch 1.2.5, TorchGeo 0.8.1, timm 1.0.15, Transformers 4.57.6,
+safetensors 0.6.2, Lightning 2.6.0, segmentation-models-pytorch 0.5.0,
+Pillow >=10 and packaging >=23. The pinned core is not a fully locked
+or hash-pinned transitive package graph. Colab-provided CUDA PyTorch
+(>=2.6) and torchvision versions are constrained to their existing
+values, not deliberately upgraded or replaced. A fresh venv inherits
+system site-packages, installs the candidate set in isolation from the
+notebook kernel, and the child interpreter checks CUDA, versions and
+the previously failing imports before any training or model downloads.
+The resolved package inventory is recorded locally. No module monkeypatch
+or bypass of a version/API check is used.
 
 ## Sequence and planned limits
 
-| Stage | Purpose | Soft application allowance |
+| Stage | Purpose | Planned application allowance |
 |---|---|---:|
-| Preflight | Dependencies, GPU type, exact input identities | 120 s |
+| Setup | Source identity, isolated packages and imports, fixed verified downloads | 900 s |
+| Suite preflight | Recheck local inputs, dependencies and GPU | 120 s |
 | synthetic | Fictional aggregate CPU smoke test | 60 s |
 | cnn | Tiny real-imagery CNN trained from scratch | 240 s |
 | dinov2 | Frozen DINOv2 head | 300 s |
@@ -16,103 +56,72 @@ anything outside Colab. A notebook being available is not approval to run.
 | mobilenet | Frozen MobileNetV3 head | 300 s |
 | fiveway | Three individual experts, fixed dual and fixed triple | 360 s |
 | router | Learned top-1 nonspatial scene-level gate | 420 s |
-| **Total** | | **2,100 s (35 min)** |
+| **Total** | | **3,000 s (50 min)** |
 
-The 33-minute sum of stage allowances plus 2-minute preflight is a
-soft application budget. It excludes provider allocation, any separately
-approved preparation, manual uploads and post-run artifact retrieval.
-The code will not start another stage if its full allowance no longer
-fits within the suite deadline; individual stages have their own
-cooperative checks. It cannot guarantee interruption during a blocking
-operation or enforce a Colab billing cap. Record actual Colab usage in
-the provider dashboard. This is a one-session convenience path:
-the CPU smoke test does CPU calculations even though a GPU is allocated,
-which can waste some compute units. The separate CPU notebook remains
-available if preferred, but do not use it to run this same stage twice
-without separate permission.
+Setup gets a separate 15-minute allowance and the original suite retains
+its 35-minute allowance. Timeouts and cooperative checks stop the
+application; they are neither hard session shutdown nor Colab billing
+limits. Allocation, setup, idle time and retrieval may consume provider
+units. The CPU smoke test uses CPU calculations in the allocated GPU
+session, so it may consume GPU session units. The fixed dual and offline
+two-report comparison are already covered by the five-way output; no
+redundant launches. No automatic alternative provider, retry or resume.
 
-The five-way report already includes the original two-expert fixed
-ensemble and the offline two-report comparison is redundant, so they
-are not separately executed. The suite includes all distinct Colab
-experiments, not alternative CPU launches on Modal/Kaggle or the offline
-unit tests. No higher-resolution, arbitrary imagery, or operational task
-is introduced.
+## Fixed source and downloads
 
-## Inputs and runtime
+The repo is public. The notebook downloads a ZIP of its main branch,
+then extracts only the exact expected Python source members and
+pyproject.toml, verifying each against an embedded SHA-256 manifest. If
+the branch changes, the notebook fails closed on a changed or absent
+member rather than silently using newer source. Use the matching
+notebook version. No arbitrary ZIP extraction, credentials or remote
+model code execution. The following original public files are downloaded
+with bounded size and time and exact checksums:
 
-Read the [source-specific terms](ENVIRONMENT_GPU_PILOT.md) and the
+- EuroSAT RGB: https://zenodo.org/records/7711810 (author MD5).
+- DINOv2: https://huggingface.co/facebook/dinov2-small (SHA-256).
+- TerraMind Tiny: https://huggingface.co/ibm-esa-geospatial/TerraMind-1.0-tiny
+  (exact reviewed checkpoint revision and SHA-256).
+- MobileNetV3 Small: https://huggingface.co/timm/mobilenetv3_small_100.lamb_in1k
+  (SHA-256).
+
+See the [source-specific terms](ENVIRONMENT_GPU_PILOT.md),
 [DINOv2](ENVIRONMENT_TRANSFER_PILOT.md),
 [TerraMind](ENVIRONMENT_MODEL_COMPARISON.md) and
-[MobileNetV3](ENVIRONMENT_ADDITIONAL_EXPERTS.md) model proposals before
-training. Supply the trusted repository ZIP, exact author-published
-EuroSAT_RGB.zip, and three dedicated private directories, containing
-only their respective pinned official model files:
-- DINOv2: model.safetensors, 88.2 MB.
-- TerraMind: TerraMind_v1_tiny.pt, 212 MB.
-- MobileNetV3: model.safetensors, 10.2 MB (separate directory).
+[MobileNetV3](ENVIRONMENT_ADDITIONAL_EXPERTS.md) proposals. The local
+runners recheck file identity and exact experiment metadata. Only
+preexisting fixed loaders are used; output remains aggregate, and
+the coarse natural-cover dataset, resolution and split are unchanged.
+Hugging Face offline flags and disabled telemetry are used in the child
+process; these are not a network sandbox.
 
-The model/archive checksums are validated before importing the ML runtime
-and again at each applicable stage. The runtime must already be reviewed
-and contain compatible Python 3.11+, PyTorch CUDA 2.6+, Pillow, Transformers,
-safetensors, TerraTorch 1.2.5, timm 1.0.15 and their dependencies. A
-compatible L4 or A100 must be allocated. The preflight checks imports,
-versions and device name but does not load a model, run a sample, or
-validate actual checkpoint compatibility. If setup is required, obtain
-separate authorization before installing anything; no automatic setup or
-network access. The joint environment has never been exercised.
+## Approval gates and outputs
 
-## Approval gates
+The unified notebook requires affirmative approval covering the exact
+one setup, each of the seven specifically identified stages, verified
+same-suite artifact reuse, source/model rights and dependency review.
+It also requires a short non-sensitive actual approval reference and
+positive available/estimated compute-unit amounts with estimate <=
+available balance. A single explicit consolidated approval for those
+individually specified actions is mapped into the existing independent
+stage gates. All settings are empty or false by default (numeric
+amounts zero). The standalone local-input runners retain their
+independent approvals. See [execution controls](EXECUTION_APPROVAL.md).
 
-- Specific approval of this one suite.
-- Separate actual approval of every stage listed in the notebook setting
-  map, with one short non-sensitive reference per stage.
-- Review of the exact dataset, underlying Copernicus notice and model
-  terms/provenance.
-- Specific permission for the suite to reuse its own newly generated
-  trusted local artifacts after automated identity checks. Standalone
-  evaluators still require independent artifact review. No external run
-  paths may be supplied to the suite.
-- Check available Colab units and the expected cost of the complete suite
-  in the actual GPU environment; record positive, owner-approved estimated
-  units no greater than the current balance. These values are not a live
-  meter or guaranteed cap.
+One local private work directory is printed before setup. It contains
+setup.json, verified inputs, the environment inventory and fresh suite
+result directories with atomic manifest.json, stage reports, checkpoints
+and summary.json. The final comparison covers seven real environmental
+rows plus a separate synthetic result, the test/validation identities,
+aggregate routing counts and measured application timings. The code
+stops on the first failure; local results are retained, not automatically
+uploaded or deleted. /content is temporary. Retrieve permitted reports
+before manually disconnecting/deleting the runtime; check actual
+provider usage separately. No enforcement of provider-side spending limits.
 
-See [the approval procedure](EXECUTION_APPROVAL.md).
-The [notebook](../notebooks/colab_all_experiments.ipynb) lists the exact
-phrases; all approval settings are blank/false/None. Enter values only
-after explicit authorization. Before any stage, all prerequisites must
-pass. After those actual approvals, the single execution cell orchestrates
-the sequence without prompting. It stops on the first failure; it does
-not automatically rerun, resume or switch GPU. For review after an
-interruption, read the manifest and completed stage directories, and
-seek new permission before any additional execution.
-
-## Artifacts
-
-A fresh suite directory is created beneath the chosen local output root,
-with an atomic manifest.json recording the state and elapsed time of
-each stage and its returned directory name. Stage reports and own
-checkpoints remain in their respective newly created directories.
-If the runtime is interrupted, the manifest may retain the last running
-stage, not a final status. The suite prints the directory before starting
-work. No previous directory is overwritten. Default /content is temporary;
-choose only an already deliberately mounted private persistent output
-location if needed, or retrieve artifacts with the operator's permission.
-Do not publish data, checkpoints, or storage links automatically.
-
-After all seven stages complete, summary.json compares the CNN baseline,
-three single experts, dual, triple and learned top-1 on the exact same
-coarse 180-sample test split. It also includes the distinct fictional CPU
-smoke-test result, router timings, aggregate expert route counts and
-expert sample-call comparison (not actual latency or monetary savings).
-The manifest records the overall per-stage timings.
-The validation and test identities are checked across the real-image
-reports. No matching result means no summary and no false completion.
-No per-image features, routes, images or predictions are saved.
-No task-level win or independent geographic generalization is claimed.
-
-## Static review
-
-See [the code review notes](STATIC_REVIEW.md). This is a research
-implementation only: no test, installation, dataset/weight download,
-inference, training, or cloud execution has been performed.
+No new experiment was added and no higher-resolution or arbitrary-image
+interface is provided. The earlier operator results are evidence only
+for the earlier run, not a measured outcome of v0.11.0. Full joint
+dependency, checkpoint and CUDA compatibility remain unverified. No
+notebook, installation, model/data download, tests or training were
+executed in preparing this release.

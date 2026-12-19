@@ -20,6 +20,7 @@ from .environment_gpu import (
     _archive_identity, _deadline_guard, _read_splits, _write_json_atomic,
 )
 from .environment_training_common import fit_fixed_head, evaluate_head
+from .environment_runtime import require_terra_runtime
 
 
 def _weight_identity(folder: Path, deadline: float) -> str:
@@ -121,9 +122,8 @@ def run_environment_terramind_pilot(
 
     if Version(str(torch.__version__).split('+')[0]) < Version('2.6.0'):
         raise RuntimeError('Require a reviewed PyTorch 2.6+ runtime for weights-only loading.')
-    terratorch_version = version('terratorch')
-    if terratorch_version != cfg.TERRATORCH_VERSION:
-        raise RuntimeError(f'Require reviewed TerraTorch {cfg.TERRATORCH_VERSION}; found {terratorch_version}.')
+    terra_runtime = require_terra_runtime()
+    terratorch_version, torchgeo_version = terra_runtime["terratorch"], terra_runtime["torchgeo"]
 
     if not torch.cuda.is_available():
         raise RuntimeError("Select a reviewed L4 or A100 runtime. No CPU fallback.")
@@ -136,7 +136,7 @@ def run_environment_terramind_pilot(
     _write_json_atomic(output / "proposal.json", {
         "proposal": cfg.proposal(), "approval_reference": approval_reference,
         "gpu": gpu, "torch_version": str(torch.__version__),
-        "pillow_version": pillow_version, "terratorch_version": terratorch_version,
+        "pillow_version": pillow_version, "terratorch_version": terratorch_version, "torchgeo_version": torchgeo_version,
         "cuda_version": torch.version.cuda,
     })
     try:
@@ -167,7 +167,7 @@ def run_environment_terramind_pilot(
             "source": data.ARCHIVE_RECORD, "archive_md5": archive_hash,
             "backbone": cfg.MODEL_ID, "backbone_sha256": model_hash,
             "backbone_frozen": True, "source_image_size": data.IMAGE_SIZE,
-            "modality": "RGB", "terratorch_version": terratorch_version,
+            "modality": "RGB", "terratorch_version": terratorch_version, "torchgeo_version": torchgeo_version,
             "encoder_input_size": cfg.ENCODER_INPUT_SIZE,
             "trainable_parameters": sum(p.numel() for p in head.parameters()),
             "seed": data.SEED, "labels": list(data.LABELS),

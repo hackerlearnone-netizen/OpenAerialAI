@@ -12,6 +12,7 @@ from time import monotonic
 from typing import Any
 from uuid import uuid4
 
+from .environment_runtime import require_terra_runtime
 from . import environment_gpu_plan as data
 from . import environment_transfer_plan as dino_cfg
 from . import environment_terramind_plan as terra_cfg
@@ -30,12 +31,12 @@ def _completed_report(run_dir: Path, expert_cfg: Any, deadline: float) -> dict:
     if (not status.is_file() or status.stat().st_size > 1024
             or status.read_text(encoding="utf-8").strip()
             != "Pilot complete; review metrics and compute usage."):
-        raise ValueError("Use only a completed, trusted local 0.10.0 expert run.")
+        raise ValueError("Use only a completed, trusted local 0.11.0 expert run.")
     report = _read(run_dir / "report.json")
     _validate(report, expert_cfg)
     for name in ("best_head_sha256", "test_split_sha256"):
         if not isinstance(report.get(name), str) or not re.fullmatch(r"[0-9a-f]{64}", report[name]):
-            raise ValueError("Expected completed 0.10.0 report identity fields.")
+            raise ValueError("Expected completed 0.11.0 report identity fields.")
     epoch = report.get("best_epoch")
     if type(epoch) is not int or not 1 <= epoch <= expert_cfg.HEAD_EPOCHS:
         raise ValueError("Invalid selected validation epoch.")
@@ -131,9 +132,8 @@ def run_environment_ensemble_evaluation(
 
     if Version(str(torch.__version__).split("+")[0]) < Version("2.6.0"):
         raise RuntimeError("Require reviewed PyTorch 2.6+ for local weights-only loading.")
-    terra_version = version("terratorch")
-    if terra_version != terra_cfg.TERRATORCH_VERSION:
-        raise RuntimeError("Require the reviewed TerraTorch version used by the expert.")
+    terra_runtime = require_terra_runtime()
+    terra_version, torchgeo_version = terra_runtime["terratorch"], terra_runtime["torchgeo"]
     transformers_version = version("transformers")
     if not torch.cuda.is_available():
         raise RuntimeError("Select one approved L4 or A100 runtime; no CPU fallback.")
@@ -146,7 +146,7 @@ def run_environment_ensemble_evaluation(
     _write_json_atomic(output / "proposal.json", {
         "proposal": cfg.proposal(), "approval_reference": approval_reference,
         "gpu": gpu, "torch_version": str(torch.__version__),
-        "pillow_version": pillow_version, "terratorch_version": terra_version,
+        "pillow_version": pillow_version, "terratorch_version": terra_version, "torchgeo_version": torchgeo_version,
         "transformers_version": transformers_version, "cuda_version": torch.version.cuda,
     })
     try:

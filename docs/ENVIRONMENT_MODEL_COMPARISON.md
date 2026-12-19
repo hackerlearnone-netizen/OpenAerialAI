@@ -26,7 +26,7 @@ The original tiny CNN remains a separately approved from-scratch reference.
 | RGB preprocessing | Published DINOv2 normalization | TerraMind RGB training statistics |
 | Scene pooling | CLS token | Mean of final-layer tokens |
 | Maximum soft time | 300 seconds | 300 seconds |
-| Model integration | Transformers | TerraTorch 1.2.5 |
+| Model integration | Transformers | TerraTorch 1.2.5 with TorchGeo 0.8.1 |
 | GPU | Single Colab L4/A100 | Same type preferred |
 
 Both use the same fixed archive checksum, class list, random seed,
@@ -76,7 +76,7 @@ including applicable notices, must be reviewed before use or distribution.
 Original project source remains Apache-2.0.
 
 Colab requires Python 3.11+, a reviewed PyTorch CUDA 2.6+ environment,
-Pillow and the pinned TerraTorch 1.2.5 plus dependencies. They may not be
+Pillow and the pinned TerraTorch 1.2.5, TorchGeo 0.8.1, timm 1.0.15 plus dependencies. They may not be
 present in Colab. The optional package extra is declared for a future
 separately approved environment setup; never install automatically.
 The DINOv2 path remains separately usable in its own reviewed runtime.
@@ -113,6 +113,8 @@ cover. A single efficient specialist is preferable if its quality is
 comparable. Any subsequent ensemble study should use separate validation
 and genuinely independent testing, actual measured resource usage and
 an explicit proposal before execution. Do not infer the potential gain
-from aggregate accuracy alone or claim a new general model. The [fixed ensemble evaluation](ENVIRONMENT_ENSEMBLE.md) in version 0.10.0 is an evaluation-only, preregistered equal-weight comparison. No router, joint model, inference service or new training job is included.
+from aggregate accuracy alone or claim a new general model. The [fixed ensemble evaluation](ENVIRONMENT_ENSEMBLE.md) in version 0.11.0 is an evaluation-only, preregistered equal-weight comparison. No router, joint model, inference service or new training job is included.
 
-Version 0.10.0 expert reports additionally record the best-head and ordered test-split SHA-256 identities for the subsequent separately approved ensemble evaluation. Preserve both local run directories.
+Version 0.11.0 expert reports additionally record the best-head and ordered test-split SHA-256 identities for the subsequent separately approved ensemble evaluation. Preserve both local run directories.
+
+For the reported TorchGeo 0.10.1 import failure and the fixed candidate dependency set, see [unified Colab setup](COLAB_SUITE.md). The standalone notebook does not install or download anything.

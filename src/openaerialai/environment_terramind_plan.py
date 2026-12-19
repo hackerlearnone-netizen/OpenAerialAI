@@ -7,6 +7,7 @@ APPROVAL = "APPROVE_ONE_ENVIRONMENT_TERRAMIND_PILOT"
 MODEL_REVIEW = "TERRAMIND_TINY_TERMS_AND_WEIGHTS_REVIEWED"
 MODEL_ID = "ibm-esa-geospatial/TerraMind-1.0-tiny"
 TERRATORCH_VERSION = "1.2.5"
+TORCHGEO_VERSION = "0.8.1"
 MODEL_URL = "https://huggingface.co/ibm-esa-geospatial/TerraMind-1.0-tiny/blob/3e763e7a7daa25e73bbe01616bc1ba91ed02a217/TerraMind_v1_tiny.pt"
 MODEL_SHA256 = "e56ea9ebcd4451078b9ca4893d5cd8a89bbee376ae16829c3e7fbbbc76de0eba"
 MODEL_FILENAME = "TerraMind_v1_tiny.pt"
@@ -30,6 +31,7 @@ def proposal() -> dict[str, Any]:
         "backbone_frozen": True,
         "input_modality": "RGB",
         "terratorch_version_required": TERRATORCH_VERSION,
+        "torchgeo_version_required": TORCHGEO_VERSION,
         "encoder_input_size": [ENCODER_INPUT_SIZE, ENCODER_INPUT_SIZE],
         "encoder_batch_size": ENCODER_BATCH_SIZE,
         "feature_width": FEATURE_SIZE,
