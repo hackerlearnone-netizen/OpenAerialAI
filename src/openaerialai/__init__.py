@@ -1,3 +1,3 @@
 """Offline, research-stage environmental Earth-observation utilities."""
 
-__version__ = "0.9.0"
+__version__ = "0.10.0"

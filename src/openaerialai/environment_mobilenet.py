@@ -17,8 +17,9 @@ from . import environment_gpu_plan as data
 from . import environment_mobilenet_plan as cfg
 from .environment_artifacts import head_sha256, test_split_sha256, validation_split_sha256
 from .environment_gpu import (
-    _archive_identity, _deadline_guard, _metrics, _read_splits, _write_json_atomic,
+    _archive_identity, _deadline_guard, _read_splits, _write_json_atomic,
 )
+from .environment_training_common import fit_fixed_head, evaluate_head
 
 
 def _weight_identity(folder: Path, deadline: float) -> str:
@@ -88,35 +89,6 @@ def _encode_fixed_split(encoder: Any, x: Any, torch: Any, device: Any, deadline:
     return features
 
 
-def _evaluate_head(head: Any, x: Any, y: Any, torch: Any, device: Any,
-                   loss_fn: Any, deadline: float) -> dict[str, Any]:
-    head.eval()
-    confusion = [[0] * len(data.LABELS) for _ in data.LABELS]
-    total_loss = 0.0
-    with torch.no_grad():
-        for start in range(0, len(y), data.BATCH_SIZE):
-            _deadline_guard(deadline)
-            yb = y[start:start + data.BATCH_SIZE].to(device)
-            logits = head(x[start:start + data.BATCH_SIZE].to(device))
-            total_loss += float(loss_fn(logits, yb).item()) * len(yb)
-            for target, prediction in zip(yb.cpu().tolist(), logits.argmax(1).cpu().tolist()):
-                confusion[target][prediction] += 1
-    return _metrics(confusion, total_loss, len(y))
-
-
-def _save_head(torch: Any, output: Path, name: str, head_state: dict, epoch: int) -> None:
-    # Only the three-class linear head; no pretrained model or embeddings.
-    path = output / name
-    tmp = path.with_suffix(".pt.tmp")
-    torch.save({
-        "experiment_id": cfg.EXPERIMENT_ID, "epoch": epoch,
-        "backbone": cfg.MODEL_ID, "backbone_sha256": cfg.MODEL_SHA256,
-        "labels": list(data.LABELS), "source_image_size": data.IMAGE_SIZE,
-        "model_state": head_state,
-    }, tmp)
-    tmp.replace(path)
-
-
 def run_environment_mobilenet_pilot(
     *, archive_path: str | Path, weight_folder: str | Path, approval: str,
     source_review: str, model_review: str, approval_reference: str,
@@ -164,40 +136,15 @@ def run_environment_mobilenet_pilot(
         x_train = _encode_fixed_split(encoder, splits["train"][0], torch, device, deadline)
         x_val = _encode_fixed_split(encoder, splits["validation"][0], torch, device, deadline)
         y_train, y_val = splits["train"][1], splits["validation"][1]
-        head = nn.Linear(cfg.FEATURE_SIZE, len(data.LABELS)).to(device)
+        head, best_epoch, history = fit_fixed_head(
+            plan=cfg, x_train=x_train, y_train=y_train, x_val=x_val, y_val=y_val,
+            torch=torch, device=device, shuffle=shuffle, output=output, deadline=deadline,
+        )
+        del x_train, x_val, y_train, y_val
         loss_fn = nn.CrossEntropyLoss()
-        optimizer = torch.optim.AdamW(head.parameters(), lr=cfg.HEAD_LR)
-        history = []
-        best_state, best_loss, best_epoch = None, float("inf"), 0
-        for epoch in range(1, cfg.HEAD_EPOCHS + 1):
-            _deadline_guard(deadline)
-            head.train()
-            order = torch.randperm(len(y_train), generator=shuffle)
-            total_loss = 0.0
-            for start in range(0, len(order), data.BATCH_SIZE):
-                _deadline_guard(deadline)
-                idx = order[start:start + data.BATCH_SIZE]
-                xb, yb = x_train[idx].to(device), y_train[idx].to(device)
-                optimizer.zero_grad()
-                loss = loss_fn(head(xb), yb)
-                loss.backward()
-                optimizer.step()
-                total_loss += float(loss.item()) * len(yb)
-            val = _evaluate_head(head, x_val, y_val, torch, device, loss_fn, deadline)
-            history.append({"epoch": epoch, "train_cross_entropy": total_loss / len(y_train), "validation": val})
-            state = {k: v.detach().cpu().clone() for k, v in head.state_dict().items()}
-            _save_head(torch, output, "last_head.pt", state, epoch)
-            if val["cross_entropy"] < best_loss:
-                best_loss, best_epoch, best_state = val["cross_entropy"], epoch, state
-                _save_head(torch, output, "best_head.pt", state, epoch)
-            _write_json_atomic(output / "history.json", history)
-            print(f"Head epoch {epoch}/{cfg.HEAD_EPOCHS}; validation F1={val['macro_f1']:.3f}")
-        if best_state is None:
-            raise RuntimeError("No complete checkpoint. Do not retry automatically.")
-        head.load_state_dict(best_state)
         # Touch test representations only after validation-based selection is complete.
         x_test = _encode_fixed_split(encoder, splits["test"][0], torch, device, deadline)
-        test = _evaluate_head(head, x_test, splits["test"][1], torch, device, loss_fn, deadline)
+        test = evaluate_head(head, x_test, splits["test"][1], torch, device, loss_fn, deadline)
         _write_json_atomic(output / "report.json", {
             "schema": "openaerialai/environment-transfer-report/1",
             "experiment_id": cfg.EXPERIMENT_ID, "gpu": gpu,

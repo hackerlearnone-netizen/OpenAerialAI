@@ -6,6 +6,7 @@ images, train, use an accelerator, submit jobs, or select a deployable model.
 from pathlib import Path
 from math import isfinite
 import json
+import re
 from typing import Any
 
 from . import environment_gpu_plan as data
@@ -88,7 +89,7 @@ def compare_completed_reports(
     b = _validate(raw_b, terra)
     split_a, split_b = raw_a.get("test_split_sha256"), raw_b.get("test_split_sha256")
     if split_a is not None or split_b is not None:
-        if not isinstance(split_a, str) or len(split_a) != 64 or split_a != split_b:
+        if not isinstance(split_a, str) or not re.fullmatch(r"[0-9a-f]{64}", split_a) or split_a != split_b:
             raise ValueError("The completed runs do not report the same ordered test split.")
     a["reported_colab_units"] = None if dinov2_compute_units is None else _number(
         dinov2_compute_units, "DINOv2 compute units"

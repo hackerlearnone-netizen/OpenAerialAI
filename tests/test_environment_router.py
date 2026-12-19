@@ -10,7 +10,7 @@ from openaerialai import environment_mobilenet_plan as mobile
 from openaerialai import environment_threeway_plan as reference
 from openaerialai import environment_router_plan as plan
 from openaerialai.environment_router import _gate_features, _gate_split_indices, _fit_gate
-from openaerialai.environment_artifacts import test_split_sha256, validation_split_sha256
+from openaerialai.environment_artifacts import test_split_sha256 as _test_split_sha256, validation_split_sha256
 
 
 class EnvironmentRouterTests(unittest.TestCase):
@@ -56,7 +56,7 @@ class EnvironmentRouterTests(unittest.TestCase):
         self.assertEqual(len(di), 60)
         self.assertFalse(set(ti.tolist()) & set(di.tolist()))
         self.assertEqual(len(set(ti.tolist()) | set(di.tolist())), n)
-        self.assertNotEqual(test_split_sha256(x, y, torch), validation_split_sha256(x, y, torch))
+        self.assertNotEqual(_test_split_sha256(x, y, torch), validation_split_sha256(x, y, torch))
         # Fictional categorical log-probabilities, not pretrained model outputs.
         fake = [torch.full((n, 3), 1 / 3).log() for _ in range(3)]
         gate, center, scale, epoch, history = _fit_gate(x, y, fake, torch, monotonic() + 30)

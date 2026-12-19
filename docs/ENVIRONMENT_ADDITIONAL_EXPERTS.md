@@ -116,4 +116,4 @@ test scores. A stronger expert or trainable mixture would require a
 separate validation plan and new independent authorized environmental
 data; it is not implemented here.
 
-Version 0.9.0 adds a separately approval-gated [learned top-1 router experiment](ENVIRONMENT_LEARNED_ROUTER.md). Its gate learns only on validation, with exact validation and test split identity fields now recorded in each expert report. The five-way comparison remains fixed and unchanged as the dense reference.
+Version 0.10.0 adds a separately approval-gated [learned top-1 router experiment](ENVIRONMENT_LEARNED_ROUTER.md). Its gate learns only on validation, with exact validation and test split identity fields now recorded in each expert report. The five-way comparison remains fixed and unchanged as the dense reference.

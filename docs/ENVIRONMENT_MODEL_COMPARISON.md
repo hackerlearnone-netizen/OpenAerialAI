@@ -113,6 +113,6 @@ cover. A single efficient specialist is preferable if its quality is
 comparable. Any subsequent ensemble study should use separate validation
 and genuinely independent testing, actual measured resource usage and
 an explicit proposal before execution. Do not infer the potential gain
-from aggregate accuracy alone or claim a new general model. The [fixed ensemble evaluation](ENVIRONMENT_ENSEMBLE.md) in version 0.9.0 is an evaluation-only, preregistered equal-weight comparison. No router, joint model, inference service or new training job is included.
+from aggregate accuracy alone or claim a new general model. The [fixed ensemble evaluation](ENVIRONMENT_ENSEMBLE.md) in version 0.10.0 is an evaluation-only, preregistered equal-weight comparison. No router, joint model, inference service or new training job is included.
 
-Version 0.9.0 expert reports additionally record the best-head and ordered test-split SHA-256 identities for the subsequent separately approved ensemble evaluation. Preserve both local run directories.
+Version 0.10.0 expert reports additionally record the best-head and ordered test-split SHA-256 identities for the subsequent separately approved ensemble evaluation. Preserve both local run directories.

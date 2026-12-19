@@ -2,7 +2,7 @@
 
 Research-stage, open-source-oriented software for environmental Earth observation. The initial scope is **coarse, non-identifying environmental analysis** of documented, authorized satellite-derived reflectance summaries (vegetation, soil, water and land cover). It is not a trained general-purpose image interpretation model, and it is not intended for surveillance, individual localization, targeting, or operational decision-making.
 
-## Status — 0.9.0
+## Status — 0.10.0
 
 - [x] Research and initial architecture
 - [x] Dataset source review registry (no data approved for downloading or training yet)
@@ -16,6 +16,7 @@ Research-stage, open-source-oriented software for environmental Earth observatio
 - [x] Fixed two-expert ensemble evaluation and inert notebook (unexecuted)
 - [x] Lightweight MobileNetV3 candidate and fixed five-way comparison (unexecuted)
 - [x] Fixed learned top-1 environmental router and comparison notebook (unexecuted)
+- [x] Unified fixed Colab suite and static code review (unexecuted)
 - [x] Test cases written, not executed
 - [ ] User approval for local installation and tests
 - [ ] User approval for the first CPU experiment in the chosen environment
@@ -27,7 +28,18 @@ Research-stage, open-source-oriented software for environmental Earth observatio
 - [ ] Separately approved ensemble evaluation against both completed experts
 - [ ] Separately approved MobileNetV3 and five-way evaluation
 - [ ] Separately approved learned-router pilot after all prerequisite reports
+- [ ] Actual reviewed runtime and separately approved suite execution
 - [ ] Trained and independently evaluated real-imagery environmental model
+
+## One Colab notebook (recommended for the approved full study)
+
+The [unified notebook](notebooks/colab_all_experiments.ipynb) sequences
+the seven distinct research stages with one setup and a final aggregate
+comparison. It requires actual owner approval of the suite, each specific
+stage, verified same-suite artifact reuse, source/model rights, and
+reviewed Colab units. See [the fixed plan](docs/COLAB_SUITE.md) and
+[static review](docs/STATIC_REVIEW.md). All approvals are blank by default;
+failures stop the sequence, no automatic installation/retry/resume.
 
 ## First training
 
@@ -75,7 +87,7 @@ The comparison proposal also documents the multi-expert research question.
 
 The [ensemble proposal](docs/ENVIRONMENT_ENSEMBLE.md) and
 [Colab notebook](notebooks/colab_environment_ensemble.ipynb) compare a
-preregistered 50/50 soft vote against each completed 0.9.0 expert, on the
+preregistered 50/50 soft vote against each completed 0.10.0 expert, on the
 same ordered coarse test split with 0 new trainable parameters. The two
 experts are loaded and evaluated sequentially. Only aggregate results are
 saved. No new training, router or arbitrary-image inference is included.

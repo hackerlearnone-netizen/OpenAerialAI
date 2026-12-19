@@ -9,6 +9,7 @@ from collections import Counter
 from hashlib import md5, sha256
 from io import BytesIO
 import json
+from math import isfinite
 from pathlib import Path, PurePosixPath
 from random import Random
 import re
@@ -144,7 +145,10 @@ def _evaluate(model: Any, x: Any, y: Any, torch: Any, device: Any,
             xb = x[start:start + cfg.BATCH_SIZE].to(device=device, dtype=torch.float32) / 255.0
             yb = y[start:start + cfg.BATCH_SIZE].to(device)
             logits = model(xb)
-            loss += float(loss_fn(logits, yb).item()) * len(yb)
+            value = float(loss_fn(logits, yb).item())
+            if not isfinite(value):
+                raise ArithmeticError('Nonfinite evaluation loss; stop.')
+            loss += value * len(yb)
             for target, predicted in zip(yb.cpu().tolist(), logits.argmax(1).cpu().tolist()):
                 confusion[target][predicted] += 1
     return _metrics(confusion, loss, len(y))
@@ -222,9 +226,12 @@ def run_environment_gpu_pilot(
                 yb = y_train[idx].to(device)
                 optimizer.zero_grad()
                 loss = loss_fn(model(xb), yb)
+                value = float(loss.item())
+                if not isfinite(value):
+                    raise ArithmeticError('Nonfinite training loss; stop.')
                 loss.backward()
                 optimizer.step()
-                train_loss += float(loss.item()) * len(yb)
+                train_loss += value * len(yb)
             val = _evaluate(model, *splits["validation"], torch, device, loss_fn, deadline)
             history.append({"epoch": epoch, "train_cross_entropy": train_loss / len(y_train),
                             "validation": val})
@@ -239,6 +246,7 @@ def run_environment_gpu_pilot(
             raise RuntimeError("No completed checkpoint. Do not automatically retry.")
         model.load_state_dict(best_state)
         test = _evaluate(model, *splits["test"], torch, device, loss_fn, deadline)
+        from .environment_artifacts import test_split_sha256, validation_split_sha256
         report = {
             "schema": "openaerialai/environment-gpu-report/1",
             "experiment_id": cfg.EXPERIMENT_ID,
@@ -251,6 +259,8 @@ def run_environment_gpu_pilot(
                        for name, (_, y) in splits.items()},
             "best_epoch": best_epoch,
             "completed_epochs": len(history),
+            "test_split_sha256": test_split_sha256(*splits["test"], torch),
+            "validation_split_sha256": validation_split_sha256(*splits["validation"], torch),
             "test": test,
             "elapsed_seconds": round(monotonic() - started, 3),
             "limitation": "Internal random hold-out of one dataset with exact-byte deduplication; not a geographic independent test or real-world generalization result.",
