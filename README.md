@@ -2,7 +2,7 @@
 
 Research-stage, open-source-oriented software for environmental Earth observation. The initial scope is **coarse, non-identifying environmental analysis** of documented, authorized satellite-derived reflectance summaries (vegetation, soil, water and land cover). It is not a trained general-purpose image interpretation model, and it is not intended for surveillance, individual localization, targeting, or operational decision-making.
 
-## Status — 0.8.0
+## Status — 0.9.0
 
 - [x] Research and initial architecture
 - [x] Dataset source review registry (no data approved for downloading or training yet)
@@ -15,6 +15,7 @@ Research-stage, open-source-oriented software for environmental Earth observatio
 - [x] TerraMind-Tiny comparison, pinned local-weight pipeline and report comparator (unexecuted)
 - [x] Fixed two-expert ensemble evaluation and inert notebook (unexecuted)
 - [x] Lightweight MobileNetV3 candidate and fixed five-way comparison (unexecuted)
+- [x] Fixed learned top-1 environmental router and comparison notebook (unexecuted)
 - [x] Test cases written, not executed
 - [ ] User approval for local installation and tests
 - [ ] User approval for the first CPU experiment in the chosen environment
@@ -25,6 +26,7 @@ Research-stage, open-source-oriented software for environmental Earth observatio
 - [ ] Separate TerraMind approval and completed DINOv2/TerraMind comparison
 - [ ] Separately approved ensemble evaluation against both completed experts
 - [ ] Separately approved MobileNetV3 and five-way evaluation
+- [ ] Separately approved learned-router pilot after all prerequisite reports
 - [ ] Trained and independently evaluated real-imagery environmental model
 
 ## First training
@@ -73,7 +75,7 @@ The comparison proposal also documents the multi-expert research question.
 
 The [ensemble proposal](docs/ENVIRONMENT_ENSEMBLE.md) and
 [Colab notebook](notebooks/colab_environment_ensemble.ipynb) compare a
-preregistered 50/50 soft vote against each completed 0.8.0 expert, on the
+preregistered 50/50 soft vote against each completed 0.9.0 expert, on the
 same ordered coarse test split with 0 new trainable parameters. The two
 experts are loaded and evaluated sequentially. Only aggregate results are
 saved. No new training, router or arbitrary-image inference is included.
@@ -91,6 +93,18 @@ only its frozen-feature head. The separate
 compares the three experts, fixed dual and fixed triple soft votes on
 one verified coarse test split. No learned router, new ensemble training,
 arbitrary imagery, automatic jobs or results are included.
+
+## Learned conditional expert research
+
+The [router proposal](docs/ENVIRONMENT_LEARNED_ROUTER.md) and
+[Colab notebook](notebooks/colab_environment_router.ipynb) add a
+21-parameter nonspatial scene-level gate for the existing fixed
+natural-cover study. It fits on validation only and executes exactly
+one frozen expert per test sample. The standalone pilot compares
+aggregate metrics with the verified completed five-way reference;
+it is not a token-level MoE, a general aerial model or a deployable
+service. The three expert runs, five-way evaluation and router each
+require separate approval. No measured result exists.
 
 ## Repository
 

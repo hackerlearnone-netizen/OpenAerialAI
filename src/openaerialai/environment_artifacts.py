@@ -27,17 +27,30 @@ def head_sha256(path: Path, deadline: float) -> str:
     return digest.hexdigest()
 
 
-def test_split_sha256(x: Any, y: Any, torch: Any) -> str:
-    """Hash the exact ordered coarse test tensors, never save the tensors."""
-    count = len(data.LABELS) * data.TEST_PER_CLASS
+def _coarse_split_sha256(x: Any, y: Any, torch: Any, per_class: int, prefix: bytes) -> str:
+    count = len(data.LABELS) * per_class
     if (tuple(x.shape) != (count, 3, data.IMAGE_SIZE, data.IMAGE_SIZE)
             or x.dtype != torch.uint8 or tuple(y.shape) != (count,)
             or y.dtype != torch.long or x.device.type != "cpu" or y.device.type != "cpu"):
-        raise ValueError("Expected the fixed CPU coarse held-out split.")
+        raise ValueError("Expected the fixed CPU coarse split.")
     labels = y.tolist()
-    if labels != [i for i in range(len(data.LABELS)) for _ in range(data.TEST_PER_CLASS)]:
-        raise ValueError("Unexpected test label order.")
-    digest = sha256(b"openaerialai-fixed-test-split-v1\0")
+    if labels != [i for i in range(len(data.LABELS)) for _ in range(per_class)]:
+        raise ValueError("Unexpected split label order.")
+    digest = sha256(prefix)
     digest.update(x.contiguous().numpy().tobytes(order="C"))
     digest.update(bytes(labels))
     return digest.hexdigest()
+
+
+def test_split_sha256(x: Any, y: Any, torch: Any) -> str:
+    """Hash the exact ordered coarse test tensors, never save the tensors."""
+    return _coarse_split_sha256(
+        x, y, torch, data.TEST_PER_CLASS, b"openaerialai-fixed-test-split-v1\0"
+    )
+
+
+def validation_split_sha256(x: Any, y: Any, torch: Any) -> str:
+    """Independent identity for the ordered existing validation split."""
+    return _coarse_split_sha256(
+        x, y, torch, data.VALIDATION_PER_CLASS, b"openaerialai-fixed-validation-split-v1\0"
+    )

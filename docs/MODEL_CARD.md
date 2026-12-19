@@ -1,4 +1,4 @@
-# Model card — pre-model release 0.8.0
+# Model card — pre-model release 0.9.0
 
 There is no trained vision model or measured training result in this release.
 The software is an offline project scaffold, an interpretable spectral
@@ -23,7 +23,7 @@ ingestion. Weights: none yet. Modal costs: no remote operations.
 Out of scope: operational intelligence, targeting, surveillance, detecting or
 locating individuals or specific assets.
 
-Version 0.8.0 includes an unexecuted [real-imagery environmental pilot](ENVIRONMENT_GPU_PILOT.md). It is a small coarse scene classifier limited to three natural land-cover classes from the author-published EuroSAT RGB dataset. It has no downloadable weights, outcomes, or independent evaluation at present. Approval and source rights are pending.
+Version 0.9.0 includes an unexecuted [real-imagery environmental pilot](ENVIRONMENT_GPU_PILOT.md). It is a small coarse scene classifier limited to three natural land-cover classes from the author-published EuroSAT RGB dataset. It has no downloadable weights, outcomes, or independent evaluation at present. Approval and source rights are pending.
 
 The separate [transfer experiment](ENVIRONMENT_TRANSFER_PILOT.md) uses a frozen DINOv2-Small backbone with an individually trained three-category head. Same fixed coarse imagery and internal split, no pretrained weights bundled or downloaded, no measured advantage yet. The model terms and source rights must be reviewed separately.
 
@@ -32,3 +32,5 @@ An additional [TerraMind comparison](ENVIRONMENT_MODEL_COMPARISON.md) has been w
 The [fixed two-expert ensemble evaluation](ENVIRONMENT_ENSEMBLE.md) is an unexecuted comparison only. It has no new trainable parameters, uses a fixed 50/50 soft vote of two completed trusted expert runs, and saves only aggregate metrics from the same coarse internal test split. No ensemble gain or independent generalization is measured.
 
 A third [MobileNetV3 candidate and five-way comparison](ENVIRONMENT_ADDITIONAL_EXPERTS.md) have been prepared but never executed. The extra CNN and fixed triple vote remain limited to the original coarse environmental task; no measured advantage or trained router exists.
+
+A [learned top-1 router study](ENVIRONMENT_LEARNED_ROUTER.md) is prepared but unexecuted, restricted to global RGB summary inputs and the fixed coarse internal test split. The 21-parameter gate is fitted on validation only, using frozen expert heads. No measured specialization, routing advantage, generalization or production-ready MoE is claimed.
