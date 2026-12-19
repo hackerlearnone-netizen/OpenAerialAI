@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "openaerialai"
-version = "0.11.0"
+version = "0.12.0"
 description = "Offline research foundation for environmental Earth observation"
 requires-python = ">=3.11"
 readme = "README.md"
@@ -14,7 +14,7 @@ dependencies = []
 [project.optional-dependencies]
 modal = ["modal==1.7.0"]
 terramind = ["terratorch==1.2.5", "torchgeo==0.8.1", "timm==1.0.15"]
-colab = ["terratorch==1.2.5", "torchgeo==0.8.1", "timm==1.0.15", "transformers==4.57.6", "safetensors==0.6.2", "lightning==2.6.0", "segmentation-models-pytorch==0.5.0", "pillow>=10", "packaging>=23"]
+colab = ["terratorch==1.2.5", "torchgeo==0.8.1", "timm==1.0.15", "transformers==5.24.1", "safetensors==0.8.0", "lightning==2.6.0", "segmentation-models-pytorch==0.5.0", "pillow>=10", "packaging>=23"]
 mobilenet = ["timm==1.0.15"]
 
 [project.scripts]

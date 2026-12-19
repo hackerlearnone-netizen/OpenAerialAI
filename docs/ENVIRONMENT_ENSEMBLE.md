@@ -24,7 +24,7 @@ best single model. A gain is not assumed.
 | Data | Same fixed 16 x 16 source information and same original archive MD5 |
 | Classes | Forest, HerbaceousVegetation, SeaLake |
 | Test set | 180 (60 per class) |
-| Expert training prerequisites | Completed separate DINOv2 and TerraMind 0.11.0 frozen-head pilots |
+| Expert training prerequisites | Completed separate DINOv2 and TerraMind 0.12.0 frozen-head pilots |
 | Expert checkpoints | The best heads chosen by validation loss, not test performance |
 | Combination | 50/50 average of class probabilities, exact fixed weights |
 | New trainable parameters | 0 |
@@ -49,7 +49,7 @@ Colab plan. The application limit is not a hard platform billing cap.
    [TerraMind proposal](ENVIRONMENT_MODEL_COMPARISON.md), model terms,
    exact weight sources and EuroSAT/Copernicus source rights.
 2. Obtain authorization for each independent transfer pilot separately,
-   with the new 0.11.0 code. Save its completed trusted run directory,
+   with the new 0.12.0 code. Save its completed trusted run directory,
    specifically report.json, best_head.pt and status.txt. The reports now
    include SHA-256 of the best head and the ordered coarse test tensors.
    Older reports lacking those identities are not accepted by this evaluation.
@@ -109,7 +109,7 @@ OpenAerialAI code remains Apache-2.0. See NOTICE and the predecessor
 proposals for exact model provenance and attribution. No third-party
 data or weight file is bundled.
 
-Version 0.11.0 adds a separately gated [five-way comparison with MobileNetV3](ENVIRONMENT_ADDITIONAL_EXPERTS.md), including the existing 50/50 dual control. Choose one comparison plan per explicit approval instead of spending compute on redundant evaluation.
+Version 0.12.0 adds a separately gated [five-way comparison with MobileNetV3](ENVIRONMENT_ADDITIONAL_EXPERTS.md), including the existing 50/50 dual control. Choose one comparison plan per explicit approval instead of spending compute on redundant evaluation.
 
 For the separately approved learned scene-level top-1 study see [the router proposal](ENVIRONMENT_LEARNED_ROUTER.md). This dual evaluation remains fixed, not a learned router.
 

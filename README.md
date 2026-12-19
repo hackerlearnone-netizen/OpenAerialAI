@@ -2,7 +2,7 @@
 
 Research-stage, open-source-oriented software for environmental Earth observation. The initial scope is **coarse, non-identifying environmental analysis** of documented, authorized satellite-derived reflectance summaries (vegetation, soil, water and land cover). It is not a trained general-purpose image interpretation model, and it is not intended for surveillance, individual localization, targeting, or operational decision-making.
 
-## Status — 0.11.0
+## Status — 0.12.0
 
 > **Measured Colab results (2026-12-19):** See [docs/COLAB_RESULTS_2026-12-19.md](docs/COLAB_RESULTS_2026-12-19.md) and [results/colab_2026-12-19_summary.json](results/colab_2026-12-19_summary.json) for executed unit tests, CPU smoke test, scratch CNN baseline, DINOv2-Small, TerraMind-1.0-tiny, MobileNetV3-Small, fixed dual/triple ensembles (`0.928` Macro F1), and the learned top-1 router (`0.862` Macro F1, routing collapse analysis).
 
@@ -45,6 +45,15 @@ after approval the unified notebook installs the reviewed candidate dependencies
 downloads the exact verified public files and runs the suite. No automatic retry/resume.
 TerraTorch 1.2.5 now pins TorchGeo 0.8.1 and timm 1.0.15; runtime compatibility
 is not yet verified. The standalone local-input notebooks remain unchanged in behavior.
+
+## Confirmatory evaluation (prepared, unexecuted)
+
+The [measured December 19 results](docs/COLAB_RESULTS_2026-12-19.md)
+are preserved. The optional [confirmatory evaluation](docs/CONFIRMATORY_EVALUATION.md)
+uses a new fixed sample-disjoint 900-example coarse natural-cover holdout,
+unchanged heads and fixed mixtures, plus a paired comparison of the triple
+against DINOv2. It requires separate explicit approval and accepts no
+arbitrary imagery. The prior 180-example test is exploratory.
 
 ## First training
 
@@ -92,7 +101,7 @@ The comparison proposal also documents the multi-expert research question.
 
 The [ensemble proposal](docs/ENVIRONMENT_ENSEMBLE.md) and
 [Colab notebook](notebooks/colab_environment_ensemble.ipynb) compare a
-preregistered 50/50 soft vote against each completed 0.11.0 expert, on the
+preregistered 50/50 soft vote against each completed 0.12.0 expert, on the
 same ordered coarse test split with 0 new trainable parameters. The two
 experts are loaded and evaluated sequentially. Only aggregate results are
 saved. No new training, router or arbitrary-image inference is included.

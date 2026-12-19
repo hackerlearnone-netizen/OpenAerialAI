@@ -31,12 +31,12 @@ def _completed_report(run_dir: Path, expert_cfg: Any, deadline: float) -> dict:
     if (not status.is_file() or status.stat().st_size > 1024
             or status.read_text(encoding="utf-8").strip()
             != "Pilot complete; review metrics and compute usage."):
-        raise ValueError("Use only a completed, trusted local 0.11.0 expert run.")
+        raise ValueError("Use only a completed, trusted local 0.12.0 expert run.")
     report = _read(run_dir / "report.json")
     _validate(report, expert_cfg)
     for name in ("best_head_sha256", "test_split_sha256"):
         if not isinstance(report.get(name), str) or not re.fullmatch(r"[0-9a-f]{64}", report[name]):
-            raise ValueError("Expected completed 0.11.0 report identity fields.")
+            raise ValueError("Expected completed 0.12.0 report identity fields.")
     epoch = report.get("best_epoch")
     if type(epoch) is not int or not 1 <= epoch <= expert_cfg.HEAD_EPOCHS:
         raise ValueError("Invalid selected validation epoch.")

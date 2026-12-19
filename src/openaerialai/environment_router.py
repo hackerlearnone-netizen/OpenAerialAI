@@ -214,7 +214,7 @@ def run_environment_router_pilot(
         for name, module, plan, run_dir, weights in experts:
             report = _completed_report(run_dir, plan, deadline)
             if not isinstance(report.get("validation_split_sha256"), str):
-                raise ValueError("Use completed expert reports with the 0.11.0 validation digest.")
+                raise ValueError("Use completed expert reports with the 0.12.0 validation digest.")
             reports[name] = report
             module._weight_identity(weights, deadline)
         splits = _read_splits(archive, torch, Image, deadline)

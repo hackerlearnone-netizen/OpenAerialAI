@@ -39,7 +39,7 @@ remain possible within a route-grouped evaluation.
 ## Preregistered fitting plan
 
 The three expert heads are first selected on validation loss using
-their separate completed 0.11.0 experiments. The router is then fitted
+their separate completed 0.12.0 experiments. The router is then fitted
 only on the same existing validation split, with fixed 40 examples per
 class for gate fitting (120 in total) and 20 per class for gate
 development (60 in total). The exact ordered validation and test
@@ -97,7 +97,7 @@ does not guarantee equivalent load, batching, dependency versions or cost.
 
 ## Approvals and artifacts
 
-1. Complete the three independently approved 0.11.0 expert runs with
+1. Complete the three independently approved 0.12.0 expert runs with
    the new validation and test identity fields. Save their trusted
    report.json, status.txt and best_head.pt. Older reports missing
    the validation digest are not accepted for learned routing.

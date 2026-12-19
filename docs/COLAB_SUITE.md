@@ -1,6 +1,6 @@
-# Unified fixed Colab suite — v0.11.0
+# Unified fixed Colab suite — v0.12.0
 
-**Prepared, not executed by the developer.** The unified notebook now
+**Prepared, not executed by the developer for this release.** The unified notebook now
 includes a separately approval-gated setup phase; the existing local
 stage runners and standalone notebooks remain local-input-only.
 Open [the notebook](../notebooks/colab_all_experiments.ipynb) in Colab,
@@ -31,8 +31,8 @@ Evidence reviewed (source only; no installed packages):
 - https://pypi.org/project/terratorch/1.2.5/
 
 Candidate package set in the verified source pyproject.toml:
-TerraTorch 1.2.5, TorchGeo 0.8.1, timm 1.0.15, Transformers 4.57.6,
-safetensors 0.6.2, Lightning 2.6.0, segmentation-models-pytorch 0.5.0,
+TerraTorch 1.2.5, TorchGeo 0.8.1, timm 1.0.15, Transformers 5.24.1,
+safetensors 0.8.0, Lightning 2.6.0, segmentation-models-pytorch 0.5.0,
 Pillow >=10 and packaging >=23. The pinned core is not a fully locked
 or hash-pinned transitive package graph. Colab-provided CUDA PyTorch
 (>=2.6) and torchvision versions are constrained to their existing
@@ -119,9 +119,8 @@ uploaded or deleted. /content is temporary. Retrieve permitted reports
 before manually disconnecting/deleting the runtime; check actual
 provider usage separately. No enforcement of provider-side spending limits.
 
-No new experiment was added and no higher-resolution or arbitrary-image
-interface is provided. The earlier operator results are evidence only
-for the earlier run, not a measured outcome of v0.11.0. Full joint
+The optional separately approved [confirmatory evaluation](CONFIRMATORY_EVALUATION.md) adds a disjoint 900-example holdout after the original suite, with no new training. Its extra allowance is 480 s (8 min). No higher-resolution or arbitrary-image interface is provided. The earlier operator results are evidence only
+for the earlier run, not a measured outcome of v0.12.0. Full joint
 dependency, checkpoint and CUDA compatibility remain unverified. No
 notebook, installation, model/data download, tests or training were
 executed in preparing this release.

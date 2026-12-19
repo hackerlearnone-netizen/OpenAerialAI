@@ -1,4 +1,4 @@
-# Model card — pre-model release 0.11.0
+# Model card — pre-model release 0.12.0
 
 There is no trained vision model or measured training result in this release.
 The software is an offline project scaffold, an interpretable spectral
@@ -23,7 +23,7 @@ ingestion. Weights: none yet. Modal costs: no remote operations.
 Out of scope: operational intelligence, targeting, surveillance, detecting or
 locating individuals or specific assets.
 
-Version 0.11.0 includes an unexecuted [real-imagery environmental pilot](ENVIRONMENT_GPU_PILOT.md). It is a small coarse scene classifier limited to three natural land-cover classes from the author-published EuroSAT RGB dataset. It has no downloadable weights, outcomes, or independent evaluation at present. Approval and source rights are pending.
+Version 0.12.0 includes an unexecuted [real-imagery environmental pilot](ENVIRONMENT_GPU_PILOT.md). It is a small coarse scene classifier limited to three natural land-cover classes from the author-published EuroSAT RGB dataset. It has no downloadable weights, outcomes, or independent evaluation at present. Approval and source rights are pending.
 
 The separate [transfer experiment](ENVIRONMENT_TRANSFER_PILOT.md) uses a frozen DINOv2-Small backbone with an individually trained three-category head. Same fixed coarse imagery and internal split, no pretrained weights bundled or downloaded, no measured advantage yet. The model terms and source rights must be reviewed separately.
 
