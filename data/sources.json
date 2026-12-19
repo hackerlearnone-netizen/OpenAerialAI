@@ -1,0 +1,46 @@
+[
+  {
+    "source_id": "landsat-usgs",
+    "name": "USGS Landsat",
+    "url": "https://www.usgs.gov/faqs/are-there-any-restrictions-use-or-redistribution-landsat-data",
+    "declared_terms": "Public Domain, USGS; product-specific review required",
+    "status": "candidate",
+    "attribution": "U.S. Geological Survey / NASA Landsat; use product citation",
+    "revision": null,
+    "reviewed_by": null,
+    "approved_scope": null
+  },
+  {
+    "source_id": "esa-worldcover",
+    "name": "ESA WorldCover",
+    "url": "https://esa-worldcover.org/en/data-access",
+    "declared_terms": "CC BY 4.0, version and terms require review",
+    "status": "candidate",
+    "attribution": "ESA WorldCover project and modified Copernicus Sentinel data",
+    "revision": null,
+    "reviewed_by": null,
+    "approved_scope": null
+  },
+  {
+    "source_id": "sentinel-copernicus",
+    "name": "Copernicus Sentinel Data",
+    "url": "https://cds.climate.copernicus.eu/licences/ec-sentinel",
+    "declared_terms": "Copernicus Sentinel legal notice",
+    "status": "candidate",
+    "attribution": "Follow current notice for original or modified Sentinel data and year",
+    "revision": null,
+    "reviewed_by": null,
+    "approved_scope": null
+  },
+  {
+    "source_id": "bigearthnet-v2",
+    "name": "BigEarthNet v2",
+    "url": "https://bigearth.net/",
+    "declared_terms": "CDLA-Permissive-1.0 according to project documentation",
+    "status": "candidate",
+    "attribution": "BigEarthNet project and underlying dataset sources",
+    "revision": null,
+    "reviewed_by": null,
+    "approved_scope": null
+  }
+]

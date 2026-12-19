@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "Please cite this research-stage software and its independently licensed sources."
+title: "OpenAerialAI"
+type: software
+version: 0.1.0
+license: Apache-2.0
+authors:
+  - name: "OpenAerialAI contributors"

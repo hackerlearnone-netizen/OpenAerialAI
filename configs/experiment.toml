@@ -1,0 +1,16 @@
+[job]
+purpose = "environmental_land_cover_research"
+sources = ["landsat-usgs", "esa-worldcover"]
+gpu = "L4"
+max_hours = 0.5
+physical_cores = 2
+memory_gib = 16
+
+[budget]
+monthly_limit_usd = 30.0
+prior_usage_usd = 0.0 # placeholder: owner must confirm actual usage
+experiment_limit_usd = 2.0
+reserve_fraction = 0.25
+
+[execution]
+enabled = false

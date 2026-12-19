@@ -1,0 +1,6 @@
+OpenAerialAI (research-stage project; working name).
+Original project code is licensed under Apache License, Version 2.0.
+
+No third-party imagery, datasets, annotations or model weights are included.
+The project cites third-party research and dataset documentation in docs/RESEARCH.md
+and data/sources.json. Those materials retain their own applicable terms and rights.

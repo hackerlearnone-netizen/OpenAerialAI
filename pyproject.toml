@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "openaerialai"
+version = "0.1.0"
+description = "Offline research foundation for environmental Earth observation"
+requires-python = ">=3.11"
+readme = "README.md"
+license = {file = "LICENSE"}
+dependencies = []
+
+[project.scripts]
+openaerialai = "openaerialai.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
