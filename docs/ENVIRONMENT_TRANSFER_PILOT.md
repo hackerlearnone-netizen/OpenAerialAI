@@ -84,7 +84,7 @@ retrying.
 
 For the approved operator only: open
 [the inert notebook](../notebooks/colab_environment_transfer.ipynb) and
-supply the trusted 0.5.0 repository source, the exact EuroSAT_RGB.zip, and a
+supply the trusted 0.6.0 repository source, the exact EuroSAT_RGB.zip, and a
 private dedicated directory containing ONLY the official model.safetensors.
 The exact published SHA-256 is
 ae1e99fcefd534ed978cdeb8326f08030c96e28b7a81ffcbc98a857c84d14be1.
@@ -108,3 +108,5 @@ comparison run is scheduled.
 
 Status: proposal and source only; no package setup, download, test, or
 training performed.
+
+Version 0.6.0 adds a separately approval-gated [TerraMind-Tiny comparison](ENVIRONMENT_MODEL_COMPARISON.md); no candidate ranking has been measured.

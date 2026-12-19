@@ -2,7 +2,7 @@
 
 Research-stage, open-source-oriented software for environmental Earth observation. The initial scope is **coarse, non-identifying environmental analysis** of documented, authorized satellite-derived reflectance summaries (vegetation, soil, water and land cover). It is not a trained general-purpose image interpretation model, and it is not intended for surveillance, individual localization, targeting, or operational decision-making.
 
-## Status — 0.5.0
+## Status — 0.6.0
 
 - [x] Research and initial architecture
 - [x] Dataset source review registry (no data approved for downloading or training yet)
@@ -12,6 +12,7 @@ Research-stage, open-source-oriented software for environmental Earth observatio
 - [x] Portable CPU launcher and Colab/Kaggle notebooks
 - [x] Fixed real-imagery environmental GPU pilot source and Colab notebook (unexecuted)
 - [x] Frozen DINOv2-Small transfer comparison source and inert Colab notebook (unexecuted)
+- [x] TerraMind-Tiny comparison, pinned local-weight pipeline and report comparator (unexecuted)
 - [x] Test cases written, not executed
 - [ ] User approval for local installation and tests
 - [ ] User approval for the first CPU experiment in the chosen environment
@@ -19,6 +20,7 @@ Research-stage, open-source-oriented software for environmental Earth observatio
 - [ ] Source-specific rights review and environmental baseline evaluation
 - [ ] Approval and execution of the small environmental GPU pilot
 - [ ] Model rights review and separate approval/execution of the transfer comparison
+- [ ] Separate TerraMind approval and completed DINOv2/TerraMind comparison
 - [ ] Trained and independently evaluated real-imagery environmental model
 
 ## First training
@@ -53,6 +55,16 @@ and locally loaded; only the head is optimized and saved. No weights or
 images are included or automatically downloaded. No measured performance
 or license approval is claimed. This needs its own explicit run approval.
 
+## Second frozen-backbone candidate
+
+The [comparison proposal](docs/ENVIRONMENT_MODEL_COMPARISON.md) and
+[TerraMind notebook](notebooks/colab_environment_terramind.ipynb) prepare
+an independent experiment on exactly the same fixed coarse data with
+TerraMind-1.0-tiny, a 579-parameter head and a separate 300-second soft time
+allowance. The optional report comparator reads completed aggregate metrics
+only; no model has been measured. Each run needs its own explicit approval.
+The comparison proposal also documents the multi-expert research question.
+
 ## Repository
 
 ```text
@@ -64,7 +76,7 @@ docs/                # research, limitations, proposals and approval procedure
 tests/               # offline test source, no CI workflows
 ```
 
-Python 3.11+ is sufficient; the offline package has no runtime dependencies. Modal is an optional dependency pinned to version 1.7.0. No credentials, scheduled jobs, CI workflows, automated external dataset downloads, or deployment scripts are included.
+Python 3.11+ is sufficient; the offline package has no runtime dependencies. Modal is an optional dependency pinned to version 1.7.0. The separate TerraMind pilot needs a reviewed environment with optional TerraTorch 1.2.5. No credentials, scheduled jobs, CI workflows, automated external dataset downloads, or deployment scripts are included.
 
 ## Rights and provenance
 

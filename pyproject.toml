@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "openaerialai"
-version = "0.5.0"
+version = "0.6.0"
 description = "Offline research foundation for environmental Earth observation"
 requires-python = ">=3.11"
 readme = "README.md"
@@ -13,6 +13,7 @@ dependencies = []
 
 [project.optional-dependencies]
 modal = ["modal==1.7.0"]
+terramind = ["terratorch==1.2.5"]
 
 [project.scripts]
 openaerialai = "openaerialai.cli:main"

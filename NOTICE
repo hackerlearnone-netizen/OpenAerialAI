@@ -14,3 +14,12 @@ Official model https://huggingface.co/facebook/dinov2-small declares Apache-2.0.
 Code https://github.com/facebookresearch/dinov2.
 Review the exact model terms, source provenance and derived artifact rights
 before use or distribution. See docs/ENVIRONMENT_TRANSFER_PILOT.md.
+
+TerraMind-1.0-tiny candidate (not bundled, downloaded or run):
+IBM, ESA and Forschungszentrum Jülich; Johannes Jakubik et al.,
+TerraMind: Large-Scale Generative Multimodality for Earth Observation
+(ICCV 2025), https://arxiv.org/abs/2504.11171.
+Model card https://huggingface.co/ibm-esa-geospatial/TerraMind-1.0-tiny
+declares Apache-2.0. TerraTorch integration: https://github.com/torchgeo/terratorch.
+See exact release identity, terms and review requirements in
+docs/ENVIRONMENT_MODEL_COMPARISON.md.
