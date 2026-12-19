@@ -31,3 +31,10 @@ timm / Ross Wightman, mobilenetv3_small_100.lamb_in1k weight release:
 https://huggingface.co/timm/mobilenetv3_small_100.lamb_in1k
 declares Apache-2.0; review model and training-data rights and notices
 before use or distribution. See docs/ENVIRONMENT_ADDITIONAL_EXPERTS.md.
+
+EuroSATSpatial published geographic partition metadata (not bundled):
+TorchGeo contributors, https://github.com/torchgeo/torchgeo;
+https://huggingface.co/datasets/torchgeo/eurosat/tree/1ce6f1bfb56db63fd91b6ecc466ea67f2509774c
+(declares MIT). See original EuroSAT/Copernicus terms and
+docs/SPATIAL_EVALUATION.md. The project does not publish split files
+or location/per-image outputs.

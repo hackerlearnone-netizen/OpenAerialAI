@@ -14,7 +14,7 @@ Before each execution prepare a proposal for the project owner containing:
 7. Once approved, verify provider settings and perform only that workload.
    Stop on material deviations; do not retry failed runs without new approval.
 
-Version 0.13.0 includes the [synthetic-only Modal proposal](FIRST_TRAINING.md) and the same fixed experiment for [local CPU, Colab and Kaggle](COMPUTE_PROVIDERS.md). The notebook approval fields are empty by default. Choose one provider for an approved run; do not launch on multiple providers without separate approval.
+Version 0.14.0 includes the [synthetic-only Modal proposal](FIRST_TRAINING.md) and the same fixed experiment for [local CPU, Colab and Kaggle](COMPUTE_PROVIDERS.md). The notebook approval fields are empty by default. Choose one provider for an approved run; do not launch on multiple providers without separate approval.
 The Modal launcher checks the approval phrase, a manually verified remaining budget,
 dashboard check and a short approval reference before importing Modal. These
 checks are safeguards, not a legal or platform-level authorization mechanism.
@@ -26,7 +26,7 @@ The [frozen DINOv2-Small transfer proposal](ENVIRONMENT_TRANSFER_PILOT.md) addit
 
 The [TerraMind comparison proposal](ENVIRONMENT_MODEL_COMPARISON.md) specifies a separate experimental approval, model rights/weights review and compute-unit check. Environment installation requires separate permission. The offline two-report comparison is manual and requires authorization; no combined run or retry is launched automatically.
 
-The [fixed ensemble evaluation](ENVIRONMENT_ENSEMBLE.md) requires both completed 0.13.0 expert runs, the exact trusted checkpoints and test-split identities, separate approval, both model/source reviews and a Colab unit check. It does not launch either training automatically.
+The [fixed ensemble evaluation](ENVIRONMENT_ENSEMBLE.md) requires both completed 0.14.0 expert runs, the exact trusted checkpoints and test-split identities, separate approval, both model/source reviews and a Colab unit check. It does not launch either training automatically.
 
 The [MobileNetV3 and five-way comparison proposal](ENVIRONMENT_ADDITIONAL_EXPERTS.md) adds another independent approval and a separate fixed three-expert evaluation approval, requiring trusted completed runs and model/source/compute reviews. No automatic pipeline, retraining or job submission.
 
@@ -38,10 +38,12 @@ The optional [confirmatory holdout](CONFIRMATORY_EVALUATION.md) additionally req
 
 The optional [calibration and correctness-supervised router study](CALIBRATION_ROUTER.md) requires specific separate approval of its data partitions, fitting and final comparison, matching source/artifact reuse and the added 12-minute reviewed budget before setup. No reuse of new test outcomes for tuning.
 
+The optional [published geographic split study](SPATIAL_EVALUATION.md) requires explicit permission for the metadata downloads, source/terms review, freshly fitted spatial heads and validation-only calibration/gates, and final held-out evaluation, with the extra 15-minute allowance checked before setup. No geographic test-driven tuning.
+
 The draft GPU plan in configs/experiment.toml remains execution-disabled; it
 is not used by the CPU experiment. Do not modify it into an executable job
 before a separate review and approval. Initial scope is non-identifying
 environmental research; operational intelligence, surveillance and personal
 information are outside the project scope.
 
-Current developer state: no test, installation, dataset/model download, inference, training, deployment or Modal job has been executed for v0.13.0. The operator separately reported earlier-run results and a dependency failure. No secrets stored.
+Current developer state: no test, installation, dataset/model download, inference, training, deployment or Modal job has been executed for v0.14.0. The operator separately reported earlier-run results and a dependency failure. No secrets stored.

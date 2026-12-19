@@ -8,6 +8,7 @@ from typing import Any
 
 from . import environment_calibration_plan as cfg
 from . import environment_gpu_plan as data
+from . import environment_spatial_plan as spatial_cfg
 from .environment_gpu import _deadline_guard
 
 
@@ -19,9 +20,9 @@ def temperature_scale(log_probs: Any, temperature: float, torch: Any) -> Any:
     return torch.nn.functional.log_softmax(log_probs / temperature, dim=1)
 
 
-def select_temperature(log_probs: Any, y: Any, torch: Any) -> tuple[float, dict]:
+def select_temperature(log_probs: Any, y: Any, torch: Any, *, spatial: bool = False) -> tuple[float, dict]:
     """Fit only on the fixed calibration partition; 1.0 is included."""
-    expected = cfg.PER_CLASS["calibration"] * len(data.LABELS)
+    expected = (spatial_cfg if spatial else cfg).PER_CLASS["calibration"] * len(data.LABELS)
     if tuple(y.shape) != (expected,) or tuple(log_probs.shape) != (expected, len(data.LABELS)):
         raise ValueError("Temperature fit accepts only the fixed calibration split.")
     nll = {}
@@ -59,11 +60,11 @@ def probability_metrics(log_probs: Any, y: Any, torch: Any) -> dict:
     }
 
 
-def gate_features(x: Any, split: str, torch: Any) -> Any:
+def gate_features(x: Any, split: str, torch: Any, *, spatial: bool = False) -> Any:
     """The same six global values as v1, restricted to fixed study splits."""
     if split not in ("router_train", "router_dev", "test"):
         raise ValueError("Unexpected router partition.")
-    expected = cfg.PER_CLASS[split] * len(data.LABELS)
+    expected = (spatial_cfg if spatial else cfg).PER_CLASS[split] * len(data.LABELS)
     if (tuple(x.shape) != (expected, 3, data.IMAGE_SIZE, data.IMAGE_SIZE)
             or x.dtype != torch.uint8 or x.device.type != "cpu"):
         raise ValueError("Unexpected fixed coarse input.")
@@ -79,10 +80,11 @@ def correctness_targets(scores: list, y: Any, torch: Any) -> Any:
 
 
 def fit_gate(train_x: Any, train_targets: Any, dev_x: Any, dev_targets: Any,
-             seed: int, torch: Any, deadline: float) -> tuple:
+             seed: int, torch: Any, deadline: float, *, spatial: bool = False) -> tuple:
     """Train a small correctness classifier; select on disjoint development."""
-    n_train = cfg.PER_CLASS["router_train"] * len(data.LABELS)
-    n_dev = cfg.PER_CLASS["router_dev"] * len(data.LABELS)
+    counts = (spatial_cfg if spatial else cfg).PER_CLASS
+    n_train = counts["router_train"] * len(data.LABELS)
+    n_dev = counts["router_dev"] * len(data.LABELS)
     if (tuple(train_x.shape) != (n_train, cfg.GATE_FEATURES)
             or tuple(dev_x.shape) != (n_dev, cfg.GATE_FEATURES)
             or tuple(train_targets.shape) != (n_train, len(cfg.EXPERTS))

@@ -1,4 +1,4 @@
-# Unified fixed Colab suite — v0.13.0
+# Unified fixed Colab suite — v0.14.0
 
 **Prepared, not executed by the developer for this release.** The unified notebook now
 includes a separately approval-gated setup phase; the existing local
@@ -120,9 +120,11 @@ before manually disconnecting/deleting the runtime; check actual
 provider usage separately. No enforcement of provider-side spending limits.
 
 The optional separately approved [confirmatory evaluation](CONFIRMATORY_EVALUATION.md) adds a disjoint 900-example holdout after the original suite, with no new training. Its extra allowance is 480 s (8 min). No higher-resolution or arbitrary-image interface is provided. The earlier operator results are evidence only
-for the earlier run, not a measured outcome of v0.13.0. Full joint
+for the earlier run, not a measured outcome of v0.14.0. Full joint
 dependency, checkpoint and CUDA compatibility remain unverified. No
 notebook, installation, model/data download, tests or training were
 executed in preparing this release.
 
 The separately approved optional [calibration and router study](CALIBRATION_ROUTER.md) adds 720 seconds (12 minutes) after the original suite and optional confirmation, using disjoint calibration, router-training, development and final test partitions. The planned total is 62 minutes with this study alone or 70 minutes with both optional phases; not a provider billing cap.
+
+The optional separately approved [published spatial split phase](SPATIAL_EVALUATION.md) downloads only three pinned membership lists during setup and adds 900 seconds (15 minutes) to the suite. The full planned allowance with all optional phases is 85 minutes; actual provider usage is not capped by this code.
