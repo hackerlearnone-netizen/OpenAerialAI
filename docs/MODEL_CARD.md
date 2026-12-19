@@ -1,8 +1,8 @@
-# Model card — pre-model release 0.2.0
+# Model card — pre-model release 0.3.0
 
 There is no trained vision model or measured training result in this release.
 The software is an offline project scaffold, an interpretable spectral
-reference, and a fixed synthetic training validation experiment.
+reference, and a fixed synthetic training validation experiment with CPU launchers for local, Colab, Kaggle, and Modal environments.
 
 Intended eventual use: environmental Earth observation, particularly
 vegetation and land-cover understanding with scientifically validated,

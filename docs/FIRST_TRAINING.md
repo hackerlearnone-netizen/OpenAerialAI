@@ -1,8 +1,10 @@
 # First Modal training — approval pending
 
-Version 0.2.0 contains all code for a small, attached, synthetic-only CPU
+Version 0.3.0 retains all code for a small, attached, synthetic-only CPU
 training experiment. It validates the software path rather than trying to
 establish scientific accuracy or train a general-purpose vision model.
+
+The same computation is also available in local, Colab and Kaggle CPU environments. For the lowest-cost initial validation, see [the provider guide](COMPUTE_PROVIDERS.md). This page describes only the separately gated Modal route.
 
 ## Exact proposal
 

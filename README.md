@@ -2,23 +2,26 @@
 
 Research-stage, open-source-oriented software for environmental Earth observation. The initial scope is **coarse, non-identifying environmental analysis** of documented, authorized satellite-derived reflectance summaries (vegetation, soil, water and land cover). It is not a trained general-purpose image interpretation model, and it is not intended for surveillance, individual localization, targeting, or operational decision-making.
 
-## Status — 0.2.0
+## Status — 0.3.0
 
 - [x] Research and initial architecture
 - [x] Dataset source review registry (no data approved for downloading or training yet)
 - [x] Offline experimental budget and authorization planning
 - [x] Interpretable spectral-index reference calculation
 - [x] Fixed synthetic training experiment and approval-gated Modal launcher
+- [x] Portable CPU launcher and Colab/Kaggle notebooks
 - [x] Test cases written, not executed
 - [ ] User approval for local installation and tests
-- [ ] User approval for the first actual Modal run
-- [ ] First Modal training result and billing check
+- [ ] User approval for the first CPU experiment in the chosen environment
+- [ ] First training result and provider billing/resource check
 - [ ] Source-specific rights review and environmental baseline evaluation
 - [ ] Trained real-imagery environmental model and independent evaluation
 
 ## First training
 
 The [first training proposal](docs/FIRST_TRAINING.md) is a deliberately small **CPU-only smoke test**: train a classifier on fixed artificial aggregate reflectance examples, evaluate held-out synthetic examples, and return a JSON checkpoint and metrics. No external datasets, raw imagery, GPU, or pretrained weights are used. Passing the smoke test would demonstrate only that the pipeline operates, not real-world remote-sensing accuracy.
+
+For the first CPU-only experiment, prefer a standard Colab or Kaggle CPU runtime or a local machine. See the [portable provider guide](docs/COMPUTE_PROVIDERS.md) and the [Colab notebook](notebooks/colab_first_training.ipynb) / [Kaggle notebook](notebooks/kaggle_first_training.ipynb). All use the same synthetic training routine and can save the same JSON report without a Modal account.
 
 No execution is automatic. The pinned optional Modal SDK is loaded by the launcher only after explicit approval checks. The training job is attached, ephemeral and limited to one container. The proposal reserves $0.25 of the $30 monthly project limit; real billing is not guaranteed by local estimates.
 
@@ -28,6 +31,7 @@ No execution is automatic. The pinned optional Modal SDK is loaded by the launch
 
 ```text
 src/openaerialai/     # registry, budget, spectral reference, synthetic training, launcher
+notebooks/           # inert Colab and Kaggle notebooks (approval empty)
 configs/             # draft future experiment (execution disabled)
 data/                # source registry, not the underlying imagery
 docs/                # research, limitations, proposals and approval procedure
