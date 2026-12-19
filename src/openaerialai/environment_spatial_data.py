@@ -64,9 +64,11 @@ def read_spatial_manifests(folder: Path, deadline: float) -> tuple[dict, dict]:
 
 
 def read_spatial_partitions(archive: Path, regions: dict, torch: Any, Image: Any,
-                            deadline: float) -> dict:
+                            deadline: float, *, previous_test: set | None = None) -> dict:
     """Select fixed balanced subsets, with globally disjoint exact coarse content."""
     members, parts = {}, {name: ([], []) for name in cfg.PER_CLASS}
+    paired = previous_test is not None
+    native = {name: [] for name in parts}
     seen = set()
     with zipfile.ZipFile(archive) as handle:
         for member in handle.infolist():
@@ -104,14 +106,18 @@ def read_spatial_partitions(archive: Path, regions: dict, torch: Any, Image: Any
                     with Image.open(BytesIO(handle.read(members[basename]))) as im:
                         if im.format != "JPEG" or im.size != (64, 64):
                             raise ValueError("Unexpected source image format.")
-                        rgb = im.convert("RGB").resize((data.IMAGE_SIZE, data.IMAGE_SIZE), Image.Resampling.BILINEAR)
+                        original = im.convert("RGB")
+                        rgb = original.resize((data.IMAGE_SIZE, data.IMAGE_SIZE), Image.Resampling.BILINEAR)
                         x = torch.tensor(list(rgb.getdata()), dtype=torch.uint8)
                         x = x.reshape(data.IMAGE_SIZE, data.IMAGE_SIZE, 3).permute(2, 0, 1)
                     ident = _coarse_identity(x)
-                    if ident in seen:
+                    if ident in seen or (paired and region == "test" and ident in previous_test):
                         continue
                     seen.add(ident)
                     xs, ys = parts[slots[accepted]]
+                    if paired:
+                        pixels = torch.frombuffer(bytearray(original.tobytes()), dtype=torch.uint8)
+                        native[slots[accepted]].append(pixels.reshape(64, 64, 3).permute(2, 0, 1))
                     xs.append(x)
                     ys.append(class_idx)
                     accepted += 1
@@ -119,5 +125,8 @@ def read_spatial_partitions(archive: Path, regions: dict, torch: Any, Image: Any
                         break
                 if accepted != len(slots):
                     raise ValueError("Insufficient coarse-distinct permitted examples; stop before training.")
-    return {name: (torch.stack(xs), torch.tensor(ys, dtype=torch.long))
+    coarse = {name: (torch.stack(xs), torch.tensor(ys, dtype=torch.long))
             for name, (xs, ys) in parts.items()}
+    if not paired:
+        return coarse
+    return {16: coarse, 64: {n: (torch.stack(xs), coarse[n][1]) for n, xs in native.items()}}

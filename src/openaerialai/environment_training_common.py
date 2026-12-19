@@ -38,7 +38,7 @@ def _save_head(torch: Any, output: Path, name: str, head_state: dict, epoch: int
     torch.save({
         "experiment_id": plan.EXPERIMENT_ID, "epoch": epoch,
         "backbone": plan.MODEL_ID, "backbone_sha256": plan.MODEL_SHA256,
-        "labels": list(data.LABELS), "source_image_size": data.IMAGE_SIZE,
+        "labels": list(data.LABELS), "source_image_size": getattr(plan, "SOURCE_SIZE", data.IMAGE_SIZE),
         "model_state": head_state,
     }, tmp)
     tmp.replace(path)

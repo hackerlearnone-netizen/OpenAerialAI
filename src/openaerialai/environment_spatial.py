@@ -131,24 +131,21 @@ def _all_metrics(scores, y, torch):
     return m
 
 
-def run_spatial_study(
+def _prepare_spatial(
     *, archive_path: str | Path, split_folder: str | Path,
     dino_weight_folder: str | Path, terra_weight_folder: str | Path,
-    mobile_weight_folder: str | Path, output_root: str | Path,
-    approval: str, approval_reference: str, split_review: str,
+    mobile_weight_folder: str | Path, deadline: float,
+    approval_reference: str, split_review: str,
     source_review: str, dino_review: str, terra_review: str, mobile_review: str,
     compute_units_checked: bool,
-) -> Path:
-    """New geographically partitioned heads; no test-driven model selection."""
-    if approval != cfg.APPROVAL or split_review != cfg.SPLIT_REVIEW:
-        raise PermissionError("Obtain specific approval and review of the exact published spatial splits.")
+) -> tuple:
+    if split_review != cfg.SPLIT_REVIEW:
+        raise PermissionError("Review the published spatial split.")
     if (source_review != data.SOURCE_REVIEW or dino_review != dino_cfg.MODEL_REVIEW
             or terra_review != terra_cfg.MODEL_REVIEW or mobile_review != mobile_cfg.MODEL_REVIEW
             or not isinstance(approval_reference, str) or not approval_reference.strip()
             or len(approval_reference) > 200 or compute_units_checked is not True):
         raise PermissionError("Review terms, all sources, units and actual owner approval.")
-    began = monotonic()
-    deadline = began + cfg.MAX_SECONDS
     archive = Path(archive_path)
     _archive_identity(archive, deadline)
     regions, identities = read_spatial_manifests(Path(split_folder), deadline)
@@ -172,6 +169,30 @@ def run_spatial_study(
     if not any(re.search(r"\b" + k + r"\b", gpu.upper()) for k in data.SUPPORTED_GPU):
         raise RuntimeError("Unsupported GPU.")
     device = torch.device("cuda:0")
+    return archive, regions, identities, experts, torch, Image, runtime, gpu, device
+
+
+def run_spatial_study(
+    *, archive_path: str | Path, split_folder: str | Path,
+    dino_weight_folder: str | Path, terra_weight_folder: str | Path,
+    mobile_weight_folder: str | Path, output_root: str | Path,
+    approval: str, approval_reference: str, split_review: str,
+    source_review: str, dino_review: str, terra_review: str, mobile_review: str,
+    compute_units_checked: bool,
+) -> Path:
+    """New geographically partitioned heads; no test-driven model selection."""
+    if approval != cfg.APPROVAL or split_review != cfg.SPLIT_REVIEW:
+        raise PermissionError("Obtain specific approval and review of the exact published spatial splits.")
+    from importlib.metadata import version
+    began = monotonic()
+    deadline = began + cfg.MAX_SECONDS
+    archive, regions, identities, experts, torch, Image, runtime, gpu, device = _prepare_spatial(
+        archive_path=archive_path, split_folder=split_folder, deadline=deadline,
+        dino_weight_folder=dino_weight_folder, terra_weight_folder=terra_weight_folder,
+        mobile_weight_folder=mobile_weight_folder, approval_reference=approval_reference,
+        split_review=split_review, source_review=source_review, dino_review=dino_review,
+        terra_review=terra_review, mobile_review=mobile_review, compute_units_checked=compute_units_checked,
+    )
     # Validate feasibility and all published memberships before training.
     splits = read_spatial_partitions(archive, regions, torch, Image, deadline)
     del regions

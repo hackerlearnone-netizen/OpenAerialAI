@@ -2,40 +2,22 @@
 
 Research-stage, open-source-oriented software for environmental Earth observation. The initial scope is **coarse, non-identifying environmental analysis** of documented, authorized satellite-derived reflectance summaries (vegetation, soil, water and land cover). It is not a trained general-purpose image interpretation model, and it is not intended for surveillance, individual localization, targeting, or operational decision-making.
 
-## Status — 0.14.0
+## Status — 0.15.0 (prepared, awaiting execution)
 
 > **Measured Colab results (2026-12-19):**
 > - **v0.11.0 (initial runs):** [docs/COLAB_RESULTS_2026-12-19.md](docs/COLAB_RESULTS_2026-12-19.md) and [results/colab_2026-12-19_summary.json](results/colab_2026-12-19_summary.json) (scratch CNN, DINOv2, TerraMind, MobileNetV3, fixed dual/triple `0.928` Macro F1, uncalibrated router `0.862`).
 > - **v0.14.0 (confirmatory, calibration/routing & EuroSATSpatial):** [docs/COLAB_RESULTS_V014_2026-12-19.md](docs/COLAB_RESULTS_V014_2026-12-19.md) and [results/colab_2026-12-19_v014_summary.json](results/colab_2026-12-19_v014_summary.json) (`calibrated_triple` `0.941` Macro F1 on `EuroSATSpatial`, `calibrated_top2` ties `fixed_triple` at `0.916` with 33% fewer calls).
 
-- [x] Research and initial architecture
-- [x] Dataset source review registry (no data approved for downloading or training yet)
-- [x] Offline experimental budget and authorization planning
-- [x] Interpretable spectral-index reference calculation
-- [x] Fixed synthetic training experiment and approval-gated Modal launcher
-- [x] Portable CPU launcher and Colab/Kaggle notebooks
-- [x] Fixed real-imagery environmental GPU pilot source and Colab notebook (unexecuted)
-- [x] Frozen DINOv2-Small transfer comparison source and inert Colab notebook (unexecuted)
-- [x] TerraMind-Tiny comparison, pinned local-weight pipeline and report comparator (unexecuted)
-- [x] Fixed two-expert ensemble evaluation and inert notebook (unexecuted)
-- [x] Lightweight MobileNetV3 candidate and fixed five-way comparison (unexecuted)
-- [x] Fixed learned top-1 environmental router and comparison notebook (unexecuted)
-- [x] Unified fixed Colab suite and static code review (unexecuted)
-- [x] Test cases written, not executed
-- [ ] User approval for local installation and tests
-- [ ] User approval for the first CPU experiment in the chosen environment
-- [ ] First training result and provider billing/resource check
-- [ ] Source-specific rights review and environmental baseline evaluation
-- [ ] Approval and execution of the small environmental GPU pilot
-- [ ] Model rights review and separate approval/execution of the transfer comparison
-- [ ] Separate TerraMind approval and completed DINOv2/TerraMind comparison
-- [ ] Separately approved ensemble evaluation against both completed experts
-- [ ] Separately approved MobileNetV3 and five-way evaluation
-- [ ] Separately approved learned-router pilot after all prerequisite reports
-- [ ] Actual reviewed runtime and separately approved suite execution
-- [ ] Trained and independently evaluated real-imagery environmental model
+The [v0.15 handoff](docs/EFFICIENCY_V015.md) and [dedicated notebook](notebooks/colab_efficiency_v015.ipynb)
+cover temperature scaling, head training budgets, paired 16×16 and 64×64 inputs,
+and measured inference efficiency. Run only after approval. No v0.15 results yet.
 
-## One Colab notebook (recommended for the approved full study)
+- [x] Initial GPU pilots, three frozen experts, ensembles and learned routing
+- [x] Confirmatory holdout, calibrated routing and geographic evaluation
+- [ ] v0.15 benchmark, billing reconciliation and conclusions
+- [ ] Independent external evaluation
+
+## Historical v0.14 Colab suite
 
 The [unified notebook](notebooks/colab_all_experiments.ipynb) sequences
 the seven distinct research stages with one setup and a final aggregate
@@ -45,10 +27,9 @@ dependency review and reviewed Colab units. See [the fixed plan](docs/COLAB_SUIT
 [static review](docs/STATIC_REVIEW.md). All approvals are blank by default;
 after approval the unified notebook installs the reviewed candidate dependencies,
 downloads the exact verified public files and runs the suite. No automatic retry/resume.
-TerraTorch 1.2.5 now pins TorchGeo 0.8.1 and timm 1.0.15; runtime compatibility
-is not yet verified. The standalone local-input notebooks remain unchanged in behavior.
+TerraTorch 1.2.5 now pins TorchGeo 0.8.1 and timm 1.0.15; see the recorded L4 environment above. The standalone local-input notebooks remain unchanged in behavior.
 
-## Confirmatory evaluation (prepared, unexecuted)
+## Confirmatory evaluation (measured in v0.14)
 
 The [measured December 19 results](docs/COLAB_RESULTS_2026-12-19.md)
 are preserved. The optional [confirmatory evaluation](docs/CONFIRMATORY_EVALUATION.md)
@@ -57,7 +38,7 @@ unchanged heads and fixed mixtures, plus a paired comparison of the triple
 against DINOv2. It requires separate explicit approval and accepts no
 arbitrary imagery. The prior 180-example test is exploratory.
 
-## Calibration and learned routing (prepared, unexecuted)
+## Calibration and learned routing (measured in v0.14)
 
 The [calibration/router study](docs/CALIBRATION_ROUTER.md) adds
 separately approved temperature scaling and two small correctness-
@@ -66,7 +47,7 @@ triple on a new 900-example sample-disjoint test, excluding the original
 splits and the reserved v0.12 holdout. All backbones/heads remain frozen
 and the fixed coarse natural-cover scope is unchanged.
 
-## Geographic evaluation (prepared, unexecuted)
+## Geographic evaluation (measured in v0.14)
 
 The [published EuroSATSpatial study](docs/SPATIAL_EVALUATION.md)
 uses the reviewed longitude-based train/validation/test membership
@@ -94,7 +75,7 @@ archive. It is restricted to three natural cover categories, a coarse
 representation, and one L4/A100 runtime. No archive is downloaded by the
 code, and there is no arbitrary-image input, object detection, or
 pretrained-weight download. Source rights, Colab budget and this exact
-run must be approved separately. No GPU execution or measured result exists.
+run must be approved separately.
 
 ## Low-budget transfer comparison — separately approval-gated
 
@@ -104,8 +85,7 @@ add an alternative to the tiny CNN: frozen DINOv2-Small features and a
 1,155-parameter linear head trained on exactly the same fixed coarse
 natural-cover dataset. Model weights are manually supplied, SHA-256 checked
 and locally loaded; only the head is optimized and saved. No weights or
-images are included or automatically downloaded. No measured performance
-or license approval is claimed. This needs its own explicit run approval.
+images are included or automatically downloaded. This needs its own explicit run approval.
 
 ## Second frozen-backbone candidate
 
@@ -114,7 +94,7 @@ The [comparison proposal](docs/ENVIRONMENT_MODEL_COMPARISON.md) and
 an independent experiment on exactly the same fixed coarse data with
 TerraMind-1.0-tiny, a 579-parameter head and a separate 300-second soft time
 allowance. The optional report comparator reads completed aggregate metrics
-only; no model has been measured. Each run needs its own explicit approval.
+only. Each run needs its own explicit approval.
 The comparison proposal also documents the multi-expert research question.
 
 ## Fixed ensemble evaluation
@@ -138,7 +118,7 @@ only its frozen-feature head. The separate
 [five-way evaluation notebook](notebooks/colab_environment_threeway.ipynb)
 compares the three experts, fixed dual and fixed triple soft votes on
 one verified coarse test split. No learned router, new ensemble training,
-arbitrary imagery, automatic jobs or results are included.
+arbitrary imagery or automatic jobs are included.
 
 ## Learned conditional expert research
 
@@ -163,7 +143,7 @@ docs/                # research, limitations, proposals and approval procedure
 tests/               # offline test source, no CI workflows
 ```
 
-Python 3.11+ is sufficient; the offline package has no runtime dependencies. Modal is an optional dependency pinned to version 1.7.0. The separate TerraMind pilot needs a reviewed environment with optional TerraTorch 1.2.5; MobileNetV3 uses optional timm 1.0.15. No credentials, scheduled jobs, CI workflows, automated external dataset downloads, or deployment scripts are included.
+Python 3.11+ is sufficient; the offline package has no runtime dependencies. Modal is an optional dependency pinned to version 1.7.0. The separate TerraMind pilot needs a reviewed environment with optional TerraTorch 1.2.5; MobileNetV3 uses optional timm 1.0.15. No credentials, scheduled jobs, CI workflows, or deployment scripts are included.
 
 ## Rights and provenance
 

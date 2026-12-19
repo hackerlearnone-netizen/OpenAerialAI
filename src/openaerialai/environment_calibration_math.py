@@ -20,19 +20,21 @@ def temperature_scale(log_probs: Any, temperature: float, torch: Any) -> Any:
     return torch.nn.functional.log_softmax(log_probs / temperature, dim=1)
 
 
-def select_temperature(log_probs: Any, y: Any, torch: Any, *, spatial: bool = False) -> tuple[float, dict]:
+def select_temperature(log_probs: Any, y: Any, torch: Any, *, spatial: bool = False,
+                       extended: bool = False) -> tuple[float, dict]:
     """Fit only on the fixed calibration partition; 1.0 is included."""
     expected = (spatial_cfg if spatial else cfg).PER_CLASS["calibration"] * len(data.LABELS)
     if tuple(y.shape) != (expected,) or tuple(log_probs.shape) != (expected, len(data.LABELS)):
         raise ValueError("Temperature fit accepts only the fixed calibration split.")
     nll = {}
-    for t in cfg.TEMPERATURES:
+    grid = ((0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45) if extended else ()) + cfg.TEMPERATURES
+    for t in grid:
         value = -temperature_scale(log_probs, t, torch)[torch.arange(len(y)), y].mean().item()
         if not isfinite(value):
             raise ValueError("Nonfinite calibration NLL.")
         nll[t] = value
     # Prefer identity for exact ties, then the earlier temperature.
-    best = min(cfg.TEMPERATURES, key=lambda t: (nll[t], abs(t - 1), t))
+    best = min(grid, key=lambda t: (nll[t], abs(t - 1), t))
     return best, {"before_nll": nll[1.0], "after_nll": nll[best]}
 
 

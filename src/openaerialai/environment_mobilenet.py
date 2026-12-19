@@ -62,10 +62,12 @@ def _load_encoder(weight_folder: Path, device: Any, deadline: float) -> Any:
     return encoder.to(device)
 
 
-def _encode_fixed_split(encoder: Any, x: Any, torch: Any, device: Any, deadline: float) -> Any:
-    """Only consume already-coarsened tensors from the fixed archive reader."""
-    if x.ndim != 4 or tuple(x.shape[1:]) != (3, data.IMAGE_SIZE, data.IMAGE_SIZE):
-        raise ValueError("Only the fixed coarse RGB representation is accepted.")
+def _encode_fixed_split(encoder: Any, x: Any, torch: Any, device: Any, deadline: float,
+                        *, native_study: bool = False) -> Any:
+    """Native RGB is reserved for the separately gated resolution study."""
+    size = 64 if native_study else data.IMAGE_SIZE
+    if x.ndim != 4 or tuple(x.shape[1:]) != (3, size, size):
+        raise ValueError("Unexpected fixed RGB representation.")
     mean = torch.tensor([0.485, 0.456, 0.406], device=device).view(1, 3, 1, 1)
     std = torch.tensor([0.229, 0.224, 0.225], device=device).view(1, 3, 1, 1)
     parts = []
