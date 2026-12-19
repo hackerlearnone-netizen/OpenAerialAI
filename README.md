@@ -2,7 +2,7 @@
 
 Research-stage, open-source-oriented software for environmental Earth observation. The initial scope is **coarse, non-identifying environmental analysis** of documented, authorized satellite-derived reflectance summaries (vegetation, soil, water and land cover). It is not a trained general-purpose image interpretation model, and it is not intended for surveillance, individual localization, targeting, or operational decision-making.
 
-## Status — 0.4.0
+## Status — 0.5.0
 
 - [x] Research and initial architecture
 - [x] Dataset source review registry (no data approved for downloading or training yet)
@@ -11,12 +11,14 @@ Research-stage, open-source-oriented software for environmental Earth observatio
 - [x] Fixed synthetic training experiment and approval-gated Modal launcher
 - [x] Portable CPU launcher and Colab/Kaggle notebooks
 - [x] Fixed real-imagery environmental GPU pilot source and Colab notebook (unexecuted)
+- [x] Frozen DINOv2-Small transfer comparison source and inert Colab notebook (unexecuted)
 - [x] Test cases written, not executed
 - [ ] User approval for local installation and tests
 - [ ] User approval for the first CPU experiment in the chosen environment
 - [ ] First training result and provider billing/resource check
 - [ ] Source-specific rights review and environmental baseline evaluation
 - [ ] Approval and execution of the small environmental GPU pilot
+- [ ] Model rights review and separate approval/execution of the transfer comparison
 - [ ] Trained and independently evaluated real-imagery environmental model
 
 ## First training
@@ -39,6 +41,17 @@ representation, and one L4/A100 runtime. No archive is downloaded by the
 code, and there is no arbitrary-image input, object detection, or
 pretrained-weight download. Source rights, Colab budget and this exact
 run must be approved separately. No GPU execution or measured result exists.
+
+## Low-budget transfer comparison — separately approval-gated
+
+The [model-selection research and transfer proposal](docs/ENVIRONMENT_TRANSFER_PILOT.md)
+and [Colab transfer notebook](notebooks/colab_environment_transfer.ipynb)
+add an alternative to the tiny CNN: frozen DINOv2-Small features and a
+1,155-parameter linear head trained on exactly the same fixed coarse
+natural-cover dataset. Model weights are manually supplied, SHA-256 checked
+and locally loaded; only the head is optimized and saved. No weights or
+images are included or automatically downloaded. No measured performance
+or license approval is claimed. This needs its own explicit run approval.
 
 ## Repository
 
