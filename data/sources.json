@@ -42,5 +42,16 @@
     "revision": null,
     "reviewed_by": null,
     "approved_scope": null
+  },
+  {
+    "source_id": "eurosat-rgb-v2",
+    "name": "EuroSAT RGB (author-published v2)",
+    "url": "https://zenodo.org/records/7711810",
+    "declared_terms": "MIT per author project https://github.com/phelber/EuroSAT; Copernicus Sentinel terms also apply; approval pending",
+    "status": "candidate",
+    "attribution": "Patrick Helber, Benjamin Bischke, Andreas Dengel, Damian Borth; EuroSAT (2019); Copernicus Sentinel data, exact years and attribution to be verified",
+    "revision": "Zenodo record 7711810; EuroSAT_RGB.zip; MD5 f46e308c4d50d4bf32fedad2d3d62f3b",
+    "reviewed_by": null,
+    "approved_scope": null
   }
 ]

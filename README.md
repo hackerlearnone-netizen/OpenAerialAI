@@ -2,7 +2,7 @@
 
 Research-stage, open-source-oriented software for environmental Earth observation. The initial scope is **coarse, non-identifying environmental analysis** of documented, authorized satellite-derived reflectance summaries (vegetation, soil, water and land cover). It is not a trained general-purpose image interpretation model, and it is not intended for surveillance, individual localization, targeting, or operational decision-making.
 
-## Status — 0.3.0
+## Status — 0.4.0
 
 - [x] Research and initial architecture
 - [x] Dataset source review registry (no data approved for downloading or training yet)
@@ -10,12 +10,14 @@ Research-stage, open-source-oriented software for environmental Earth observatio
 - [x] Interpretable spectral-index reference calculation
 - [x] Fixed synthetic training experiment and approval-gated Modal launcher
 - [x] Portable CPU launcher and Colab/Kaggle notebooks
+- [x] Fixed real-imagery environmental GPU pilot source and Colab notebook (unexecuted)
 - [x] Test cases written, not executed
 - [ ] User approval for local installation and tests
 - [ ] User approval for the first CPU experiment in the chosen environment
 - [ ] First training result and provider billing/resource check
 - [ ] Source-specific rights review and environmental baseline evaluation
-- [ ] Trained real-imagery environmental model and independent evaluation
+- [ ] Approval and execution of the small environmental GPU pilot
+- [ ] Trained and independently evaluated real-imagery environmental model
 
 ## First training
 
@@ -26,6 +28,17 @@ For the first CPU-only experiment, prefer a standard Colab or Kaggle CPU runtime
 No execution is automatic. The pinned optional Modal SDK is loaded by the launcher only after explicit approval checks. The training job is attached, ephemeral and limited to one container. The proposal reserves $0.25 of the $30 monthly project limit; real billing is not guaranteed by local estimates.
 
 **Do not run anything unless the project owner has approved that specific action.** Review [execution control](docs/EXECUTION_APPROVAL.md). Commands and resource settings for later authorized use are in [the proposal](docs/FIRST_TRAINING.md).
+
+## Real-imagery GPU pilot — separately approval-gated
+
+The [GPU proposal](docs/ENVIRONMENT_GPU_PILOT.md) and
+[Colab GPU notebook](notebooks/colab_environment_gpu.ipynb) prepare a small
+real-imagery experiment on the specified author-published EuroSAT RGB
+archive. It is restricted to three natural cover categories, a coarse
+representation, and one L4/A100 runtime. No archive is downloaded by the
+code, and there is no arbitrary-image input, object detection, or
+pretrained-weight download. Source rights, Colab budget and this exact
+run must be approved separately. No GPU execution or measured result exists.
 
 ## Repository
 
@@ -38,7 +51,7 @@ docs/                # research, limitations, proposals and approval procedure
 tests/               # offline test source, no CI workflows
 ```
 
-Python 3.11+ is sufficient; the offline package has no runtime dependencies. Modal is an optional dependency pinned to version 1.7.0. No credentials, scheduled jobs, CI workflows, external dataset ingestion, or deployment scripts are included.
+Python 3.11+ is sufficient; the offline package has no runtime dependencies. Modal is an optional dependency pinned to version 1.7.0. No credentials, scheduled jobs, CI workflows, automated external dataset downloads, or deployment scripts are included.
 
 ## Rights and provenance
 

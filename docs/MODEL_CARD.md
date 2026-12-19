@@ -1,4 +1,4 @@
-# Model card — pre-model release 0.3.0
+# Model card — pre-model release 0.4.0
 
 There is no trained vision model or measured training result in this release.
 The software is an offline project scaffold, an interpretable spectral
@@ -22,3 +22,5 @@ ingestion. Weights: none yet. Modal costs: no remote operations.
 
 Out of scope: operational intelligence, targeting, surveillance, detecting or
 locating individuals or specific assets.
+
+Version 0.4.0 includes an unexecuted [real-imagery environmental pilot](ENVIRONMENT_GPU_PILOT.md). It is a small coarse scene classifier limited to three natural land-cover classes from the author-published EuroSAT RGB dataset. It has no downloadable weights, outcomes, or independent evaluation at present. Approval and source rights are pending.

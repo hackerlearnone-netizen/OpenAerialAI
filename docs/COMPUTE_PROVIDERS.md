@@ -1,8 +1,7 @@
-# Portable first training — v0.3.0
+# Portable first training — v0.4.0
 
-All four launch paths use the same fixed synthetic classifier in
-`src/openaerialai/synthetic_training.py`. They do not implement real-image
-training or GPU acceleration. A completed test proves the training/reporting
+All four original CPU launch paths use the same fixed synthetic classifier in
+`src/openaerialai/synthetic_training.py`. These CPU routes do not implement real-image training or GPU acceleration. A separate [Colab environment GPU pilot](ENVIRONMENT_GPU_PILOT.md) is available only after its own approval. A completed test proves the training/reporting
 path, not remote-sensing accuracy. No launch path has been executed yet.
 
 | Environment | Entry point | Requirements | Output |

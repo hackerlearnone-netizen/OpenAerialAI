@@ -14,11 +14,13 @@ Before each execution prepare a proposal for the project owner containing:
 7. Once approved, verify provider settings and perform only that workload.
    Stop on material deviations; do not retry failed runs without new approval.
 
-Version 0.3.0 includes the [synthetic-only Modal proposal](FIRST_TRAINING.md) and the same fixed experiment for [local CPU, Colab and Kaggle](COMPUTE_PROVIDERS.md). The notebook approval fields are empty by default. Choose one provider for an approved run; do not launch on multiple providers without separate approval.
+Version 0.4.0 includes the [synthetic-only Modal proposal](FIRST_TRAINING.md) and the same fixed experiment for [local CPU, Colab and Kaggle](COMPUTE_PROVIDERS.md). The notebook approval fields are empty by default. Choose one provider for an approved run; do not launch on multiple providers without separate approval.
 The Modal launcher checks the approval phrase, a manually verified remaining budget,
 dashboard check and a short approval reference before importing Modal. These
 checks are safeguards, not a legal or platform-level authorization mechanism.
 Set provider-side limits and verify the intended workspace separately.
+
+The separate [real-imagery Colab GPU pilot](ENVIRONMENT_GPU_PILOT.md) requires specific source-review confirmation, compute-unit verification and new approval; it is not activated by approval for the CPU smoke test.
 
 The draft GPU plan in configs/experiment.toml remains execution-disabled; it
 is not used by the CPU experiment. Do not modify it into an executable job
