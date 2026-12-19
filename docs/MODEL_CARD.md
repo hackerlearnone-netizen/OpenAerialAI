@@ -1,11 +1,24 @@
-# Model card — pre-model release 0.1.0
+# Model card — pre-model release 0.2.0
 
-There is no trained vision model in this release. The software is an offline project scaffold with an interpretable spectral reference for synthetic, aggregate values and an experiment proposal planner.
+There is no trained vision model or measured training result in this release.
+The software is an offline project scaffold, an interpretable spectral
+reference, and a fixed synthetic training validation experiment.
 
-Intended eventual use: environmental Earth observation, particularly vegetation and land-cover understanding with scientifically validated, authorized sources.
+Intended eventual use: environmental Earth observation, particularly
+vegetation and land-cover understanding with scientifically validated,
+authorized sources. The first experiment uses only fictional non-spatial
+aggregate red, green and near-infrared values generated in memory. A tiny
+softmax classifier learns three synthetic categories; its held-out evaluation
+and JSON checkpoint validate the training/reporting path only.
 
-Limitations: the aggregate spectral calculator does not classify images, infer land cover, or establish physical truth. Its illustrative quality threshold has not been empirically assessed and it is not a substitute for scientific measurements. No measured performance, generalization, coverage, or calibration claim is made.
+Limitations: toy distributions are not measured spectra, the aggregate
+reference does not classify images or establish physical truth, and the
+quality cutoff has not been empirically assessed. Do not use the toy weights
+on real imagery. Neither measured performance nor generalization, coverage
+or calibration is claimed.
 
-Evaluation: not run. Data: no dataset bundled and no candidate approved for ingestion. Weights: none. Modal costs: no remote operations.
+Evaluation: not run. Data: no external dataset bundled or approved for
+ingestion. Weights: none yet. Modal costs: no remote operations.
 
-Out of scope: operational intelligence, targeting, surveillance, detecting or locating individuals or specific assets.
+Out of scope: operational intelligence, targeting, surveillance, detecting or
+locating individuals or specific assets.

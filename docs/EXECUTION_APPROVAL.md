@@ -1,16 +1,30 @@
 # Execution approval procedure
 
-The repository starts disabled and provides offline planning only. No configuration change is an authorization to run a billable operation.
+No configuration change, command-line flag, or publication constitutes
+authorization to run code or to incur charges. The project owner must
+explicitly approve each actual experiment. Default state is planning only.
 
-Before each actual future execution, prepare a proposal for the project owner containing:
-1. Environmental task and exact input data scope.
-2. Source/license review status, version and attribution.
-3. Workloads to be run and the bound on run time.
-4. Provider and resource type, estimated cost including CPU/memory and margin, and remaining monthly budget.
-5. Stop conditions, checkpoint plan, and confirmation that no jobs persist after completion.
+Before each execution prepare a proposal for the project owner containing:
+1. The specific environmental task and input data scope.
+2. Source/license review, release identifier and attribution where applicable.
+3. Exact workloads, run time and stop conditions.
+4. Provider resources, current prices, cost estimate, reserve and remaining budget.
+5. Artifact/checkpoint plan and confirmation that no jobs persist after completion.
 6. A specific request for approval. Wait for explicit confirmation.
-7. Once approved, verify current provider settings and perform only the approved workload. Stop on material deviations.
+7. Once approved, verify provider settings and perform only that workload.
+   Stop on material deviations; do not retry failed runs without new approval.
 
-Initial scope is non-identifying environmental research; live imagery, personal information, surveillance and operational intelligence are out of scope.
+Version 0.2.0 includes a single [synthetic-only Modal proposal](FIRST_TRAINING.md).
+The launcher checks the approval phrase, a manually verified remaining budget,
+dashboard check and a short approval reference before importing Modal. These
+checks are safeguards, not a legal or platform-level authorization mechanism.
+Set provider-side limits and verify the intended workspace separately.
 
-Current state: no test, download, inference, training, deployment, or Modal job has been executed. No secrets are stored here.
+The draft GPU plan in configs/experiment.toml remains execution-disabled; it
+is not used by the CPU experiment. Do not modify it into an executable job
+before a separate review and approval. Initial scope is non-identifying
+environmental research; operational intelligence, surveillance and personal
+information are outside the project scope.
+
+Current state: no test, installation, download, inference, training,
+deployment or Modal job has been executed for the release. No secrets stored.

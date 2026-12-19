@@ -4,15 +4,19 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "openaerialai"
-version = "0.1.0"
+version = "0.2.0"
 description = "Offline research foundation for environmental Earth observation"
 requires-python = ">=3.11"
 readme = "README.md"
 license = {file = "LICENSE"}
 dependencies = []
 
+[project.optional-dependencies]
+modal = ["modal==1.7.0"]
+
 [project.scripts]
 openaerialai = "openaerialai.cli:main"
+openaerialai-modal = "openaerialai.modal_runner:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
