@@ -1,0 +1,96 @@
+{
+  "date": "2026-12-19",
+  "version": "0.14.0",
+  "gpu": "NVIDIA L4",
+  "runtime": {
+    "terratorch": "1.2.5",
+    "torchgeo": "0.8.1",
+    "timm": "1.0.15",
+    "torch": "2.14.1+cu130",
+    "transformers": "5.24.1"
+  },
+  "compute_units": {
+    "before": 526.97,
+    "after": 526.81,
+    "used": 0.16,
+    "active_sessions_remaining": 0
+  },
+  "local_tests": {
+    "unittest_passed": 36,
+    "pytest_passed": 19,
+    "total_passed": 55
+  },
+  "confirmatory": {
+    "holdout_count": 900,
+    "seed": 20261219,
+    "holdout_sha256": "31dac737a39f07c123c86bb407911cab98e47d30cdbcd70a23b7bf6c8e37db7b",
+    "metrics": {
+      "dinov2": {"accuracy": 0.9177777777777778, "macro_f1": 0.9185198969551246, "cross_entropy": 0.45155687120225696},
+      "terramind": {"accuracy": 0.9077777777777778, "macro_f1": 0.9073977080723706, "cross_entropy": 0.6922819010416666},
+      "mobilenet": {"accuracy": 0.9044444444444445, "macro_f1": 0.9042971070089164, "cross_entropy": 0.38428812662760414},
+      "fixed_dual": {"accuracy": 0.93, "macro_f1": 0.930380650714146, "cross_entropy": 0.5574918619791667},
+      "fixed_triple": {"accuracy": 0.9311111111111111, "macro_f1": 0.9309456797473077, "cross_entropy": 0.48863800048828127}
+    },
+    "primary_paired_triple_vs_dinov2": {
+      "triple_only_correct": 35,
+      "dinov2_only_correct": 23,
+      "both_correct": 803,
+      "both_wrong": 39,
+      "accuracy_difference_pp": 1.3333333333333333,
+      "two_sided_exact_pvalue": 0.14800580076020597
+    }
+  },
+  "calibration_router": {
+    "test_count": 900,
+    "seed": 20261220,
+    "test_sha256": "87d9e4cdbe6343c48e25cc24b41dcd63247d7bd5a42e2a0018d4c3a006507838",
+    "temperatures": {"dinov2": 0.5, "terramind": 0.5, "mobilenet": 0.5},
+    "calibration_nll": {
+      "dinov2": {"before": 0.46779194474220276, "after": 0.28236037492752075},
+      "terramind": {"before": 0.709263265132904, "after": 0.51761394739151},
+      "mobilenet": {"before": 0.40607693791389465, "after": 0.2963021993637085}
+    },
+    "metrics": {
+      "original_top1_replay": {"accuracy": 0.8822222222222222, "macro_f1": 0.882682766829622, "cross_entropy": 0.41481074690818787, "ece_10_bins": 0.15685006239347987},
+      "calibrated_top1": {"accuracy": 0.9022222222222223, "macro_f1": 0.9026579925926255, "cross_entropy": 0.44640591740608215, "ece_10_bins": 0.15894526869058606},
+      "calibrated_top2": {"accuracy": 0.9155555555555556, "macro_f1": 0.9156439022161975, "cross_entropy": 0.3384612500667572, "ece_10_bins": 0.15502569049596787},
+      "fixed_triple": {"accuracy": 0.9155555555555556, "macro_f1": 0.9156987171319116, "cross_entropy": 0.4987160563468933, "ece_10_bins": 0.2856708189182811},
+      "calibrated_triple": {"accuracy": 0.9144444444444444, "macro_f1": 0.9145500675961077, "cross_entropy": 0.32373347878456116, "ece_10_bins": 0.15226532489061356}
+    },
+    "routing_counts": {
+      "original_top1_replay": {"dinov2": 74, "terramind": 0, "mobilenet": 826},
+      "calibrated_top1": {"dinov2": 6, "terramind": 411, "mobilenet": 483},
+      "calibrated_top2": {"dinov2": 171, "terramind": 794, "mobilenet": 835}
+    },
+    "primary_paired_top2_vs_triple": {
+      "top2_only_correct": 18,
+      "triple_only_correct": 18,
+      "both_correct": 806,
+      "both_wrong": 58,
+      "accuracy_delta_pp": 0.0,
+      "exact_two_sided_pvalue": 1.0
+    }
+  },
+  "spatial": {
+    "test_count": 540,
+    "seed": 20261221,
+    "split_revision": "1ce6f1bfb56db63fd91b6ecc466ea67f2509774c",
+    "test_sha256": "3bf679ab5c0ac3d3a7ecc63fb6d5e4ce588a54a80ea1d8705ac071a75e3c36b0",
+    "temperatures": {"dinov2": 0.5, "terramind": 0.5, "mobilenet": 0.5},
+    "metrics": {
+      "cnn_from_scratch": {"accuracy": 0.5388888888888889, "macro_f1": 0.5262326161783791, "cross_entropy": 0.8845183253288269, "ece_10_bins": 0.09228473708585457},
+      "terramind": {"accuracy": 0.85, "macro_f1": 0.8495062251946551, "cross_entropy": 0.701535165309906, "ece_10_bins": 0.33560386868538683},
+      "dinov2": {"accuracy": 0.9055555555555556, "macro_f1": 0.9065911162367041, "cross_entropy": 0.49393123388290405, "ece_10_bins": 0.24485078873457727},
+      "mobilenet": {"accuracy": 0.9166666666666666, "macro_f1": 0.9166696647777351, "cross_entropy": 0.3824690878391266, "ece_10_bins": 0.19864666092175026},
+      "fixed_dual": {"accuracy": 0.9166666666666666, "macro_f1": 0.9180542125412093, "cross_entropy": 0.5838747620582581, "ece_10_bins": 0.3346087044035947},
+      "calibrated_top1": {"accuracy": 0.9203703703703704, "macro_f1": 0.9206440118402943, "cross_entropy": 0.2572399973869324, "ece_10_bins": 0.08947698170388188},
+      "calibrated_top2": {"accuracy": 0.9333333333333333, "macro_f1": 0.9336617223148435, "cross_entropy": 0.3545561730861664, "ece_10_bins": 0.20498579539082667},
+      "fixed_triple": {"accuracy": 0.9351851851851852, "macro_f1": 0.9359546474331388, "cross_entropy": 0.5050200819969177, "ece_10_bins": 0.3112430034964173},
+      "calibrated_triple": {"accuracy": 0.9407407407407408, "macro_f1": 0.9413790686171293, "cross_entropy": 0.325131356716156, "ece_10_bins": 0.18293008776726546}
+    },
+    "routing_counts": {
+      "calibrated_top1": {"dinov2": 56, "terramind": 98, "mobilenet": 386},
+      "calibrated_top2": {"dinov2": 174, "terramind": 515, "mobilenet": 391}
+    }
+  }
+}

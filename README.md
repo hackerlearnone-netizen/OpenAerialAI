@@ -4,7 +4,9 @@ Research-stage, open-source-oriented software for environmental Earth observatio
 
 ## Status — 0.14.0
 
-> **Measured Colab results (2026-12-19):** See [docs/COLAB_RESULTS_2026-12-19.md](docs/COLAB_RESULTS_2026-12-19.md) and [results/colab_2026-12-19_summary.json](results/colab_2026-12-19_summary.json) for executed unit tests, CPU smoke test, scratch CNN baseline, DINOv2-Small, TerraMind-1.0-tiny, MobileNetV3-Small, fixed dual/triple ensembles (`0.928` Macro F1), and the learned top-1 router (`0.862` Macro F1, routing collapse analysis).
+> **Measured Colab results (2026-12-19):**
+> - **v0.11.0 (initial runs):** [docs/COLAB_RESULTS_2026-12-19.md](docs/COLAB_RESULTS_2026-12-19.md) and [results/colab_2026-12-19_summary.json](results/colab_2026-12-19_summary.json) (scratch CNN, DINOv2, TerraMind, MobileNetV3, fixed dual/triple `0.928` Macro F1, uncalibrated router `0.862`).
+> - **v0.14.0 (confirmatory, calibration/routing & EuroSATSpatial):** [docs/COLAB_RESULTS_V014_2026-12-19.md](docs/COLAB_RESULTS_V014_2026-12-19.md) and [results/colab_2026-12-19_v014_summary.json](results/colab_2026-12-19_v014_summary.json) (`calibrated_triple` `0.941` Macro F1 on `EuroSATSpatial`, `calibrated_top2` ties `fixed_triple` at `0.916` with 33% fewer calls).
 
 - [x] Research and initial architecture
 - [x] Dataset source review registry (no data approved for downloading or training yet)
