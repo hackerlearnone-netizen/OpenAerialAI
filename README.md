@@ -2,7 +2,7 @@
 
 Research-stage, open-source-oriented software for environmental Earth observation. The initial scope is **coarse, non-identifying environmental analysis** of documented, authorized satellite-derived reflectance summaries (vegetation, soil, water and land cover). It is not a trained general-purpose image interpretation model, and it is not intended for surveillance, individual localization, targeting, or operational decision-making.
 
-## Status — 0.7.0
+## Status — 0.8.0
 
 - [x] Research and initial architecture
 - [x] Dataset source review registry (no data approved for downloading or training yet)
@@ -14,6 +14,7 @@ Research-stage, open-source-oriented software for environmental Earth observatio
 - [x] Frozen DINOv2-Small transfer comparison source and inert Colab notebook (unexecuted)
 - [x] TerraMind-Tiny comparison, pinned local-weight pipeline and report comparator (unexecuted)
 - [x] Fixed two-expert ensemble evaluation and inert notebook (unexecuted)
+- [x] Lightweight MobileNetV3 candidate and fixed five-way comparison (unexecuted)
 - [x] Test cases written, not executed
 - [ ] User approval for local installation and tests
 - [ ] User approval for the first CPU experiment in the chosen environment
@@ -23,6 +24,7 @@ Research-stage, open-source-oriented software for environmental Earth observatio
 - [ ] Model rights review and separate approval/execution of the transfer comparison
 - [ ] Separate TerraMind approval and completed DINOv2/TerraMind comparison
 - [ ] Separately approved ensemble evaluation against both completed experts
+- [ ] Separately approved MobileNetV3 and five-way evaluation
 - [ ] Trained and independently evaluated real-imagery environmental model
 
 ## First training
@@ -71,12 +73,24 @@ The comparison proposal also documents the multi-expert research question.
 
 The [ensemble proposal](docs/ENVIRONMENT_ENSEMBLE.md) and
 [Colab notebook](notebooks/colab_environment_ensemble.ipynb) compare a
-preregistered 50/50 soft vote against each completed 0.7.0 expert, on the
+preregistered 50/50 soft vote against each completed 0.8.0 expert, on the
 same ordered coarse test split with 0 new trainable parameters. The two
 experts are loaded and evaluated sequentially. Only aggregate results are
 saved. No new training, router or arbitrary-image inference is included.
 Both independent pilots and the separate ensemble evaluation require
 explicit approval.
+
+## Additional low-budget CNN candidate
+
+The [research proposal](docs/ENVIRONMENT_ADDITIONAL_EXPERTS.md) selects
+MobileNetV3-Small as the inexpensive CNN comparison and documents why
+EfficientNet-B0 and ConvNeXt-Tiny are deferred. The
+[MobileNet notebook](notebooks/colab_environment_mobilenet.ipynb) trains
+only its frozen-feature head. The separate
+[five-way evaluation notebook](notebooks/colab_environment_threeway.ipynb)
+compares the three experts, fixed dual and fixed triple soft votes on
+one verified coarse test split. No learned router, new ensemble training,
+arbitrary imagery, automatic jobs or results are included.
 
 ## Repository
 
@@ -89,7 +103,7 @@ docs/                # research, limitations, proposals and approval procedure
 tests/               # offline test source, no CI workflows
 ```
 
-Python 3.11+ is sufficient; the offline package has no runtime dependencies. Modal is an optional dependency pinned to version 1.7.0. The separate TerraMind pilot needs a reviewed environment with optional TerraTorch 1.2.5. No credentials, scheduled jobs, CI workflows, automated external dataset downloads, or deployment scripts are included.
+Python 3.11+ is sufficient; the offline package has no runtime dependencies. Modal is an optional dependency pinned to version 1.7.0. The separate TerraMind pilot needs a reviewed environment with optional TerraTorch 1.2.5; MobileNetV3 uses optional timm 1.0.15. No credentials, scheduled jobs, CI workflows, automated external dataset downloads, or deployment scripts are included.
 
 ## Rights and provenance
 

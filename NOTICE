@@ -23,3 +23,11 @@ Model card https://huggingface.co/ibm-esa-geospatial/TerraMind-1.0-tiny
 declares Apache-2.0. TerraTorch integration: https://github.com/torchgeo/terratorch.
 See exact release identity, terms and review requirements in
 docs/ENVIRONMENT_MODEL_COMPARISON.md.
+
+MobileNetV3-Small candidate model (not bundled, downloaded or run):
+Andrew Howard et al., Searching for MobileNetV3 (ICCV 2019),
+https://arxiv.org/abs/1905.02244.
+timm / Ross Wightman, mobilenetv3_small_100.lamb_in1k weight release:
+https://huggingface.co/timm/mobilenetv3_small_100.lamb_in1k
+declares Apache-2.0; review model and training-data rights and notices
+before use or distribution. See docs/ENVIRONMENT_ADDITIONAL_EXPERTS.md.
