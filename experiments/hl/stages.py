@@ -9,11 +9,12 @@ from dg.spatial import Head
 from safetensors.torch import load_file
 from torch.nn import functional as F
 
-from openaerialai.tracks.common import predict, restore
+from openaerialai.tracks.common import restore
 from openaerialai.tracks.prepare import digest
-from openaerialai_studies.engine import SEEDS, fit, statistics
+from openaerialai_studies.engine import SEEDS, statistics
 from openaerialai_studies.public import classification
 
+from .checkpoint import fit, predict
 from .data import load, write
 from .models import scene, terra
 

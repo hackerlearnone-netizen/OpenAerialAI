@@ -1,4 +1,4 @@
-"""Resumable serial H–L experiment queue, one L4."""
+"""Resumable serial H–L experiment queue on L4 or A100."""
 
 import gc
 import re
@@ -8,12 +8,13 @@ from time import monotonic
 
 import torch
 
-from openaerialai.environment_gpu import _deadline_guard
+from openaerialai.adaptation import gpu_matches
 from openaerialai.tracks.common import resident
 from openaerialai.tracks.prepare import digest, read
 from openaerialai_studies.large import BASE
 from openaerialai_studies.public import SPLITS
 
+from .checkpoint import Pause, check
 from .data import WEIGHTS, load, prepare, write
 from .seg import segment
 from .stages import aerial, optimize, route
@@ -30,15 +31,41 @@ QUEUE = {
 }
 
 
+LEGACY_SOURCE = "3ab783400e47602e86a84616327a6375a995a7e81c6ab3cefe96e1f0371b151b"
+
+
+def supported(name):
+    return any(gpu_matches(key, name) for key in ("L4", "A100"))
+
+
+def compatible(previous, current):
+    old = dict(previous)
+    new = dict(current)
+    for item in (old, new):
+        if "gpu" in item and not supported(item.pop("gpu")):
+            return False
+        if "torch" in item:
+            item["torch"] = item["torch"].split("+")[0]
+    if old.get("source") == LEGACY_SOURCE and "source" in new:
+        old["source"] = new["source"]
+    return old == new
+
+
 def serial(out, identity, deadline, execute):
     out.mkdir(parents=True, exist_ok=True)
     path = out / "identity.json"
-    if path.exists() and load(path) != identity:
+    if path.exists() and not compatible(load(path), identity):
         raise ValueError("Inputs changed. Use a new RUN_ID.")
+    sessions = out / "sessions.json"
+    history = load(sessions) if sessions.exists() else []
+    if not history and path.exists():
+        history.append({k: v for k, v in load(path).items() if k != "inputs"})
+    history.append({k: v for k, v in identity.items() if k != "inputs"})
+    write(sessions, history)
     write(path, identity)
     reports = {}
     for name in QUEUE:
-        _deadline_guard(deadline)
+        check(deadline)
         folder = out / name
         folder.mkdir(exist_ok=True)
         file = folder / "summary.json"
@@ -46,7 +73,11 @@ def serial(out, identity, deadline, execute):
             start = monotonic()
             print("Starting", name, flush=True)
             report = execute(name, folder)
-            write(file, dict(report, seconds_this_attempt=monotonic() - start))
+            write(
+                file,
+                dict(report, seconds_this_attempt=monotonic() - start, completed_on=identity.get("gpu")),
+            )
+            (folder / "resume.pt").unlink(missing_ok=True)
         reports[name] = load(file)
         print("Completed", name, flush=True)
         write(out / "progress.json", list(reports))
@@ -61,12 +92,8 @@ def run(job, root, local, deadline, source, run_id="hl01", rate=0.0):
         if torch.cuda.is_available():
             raise RuntimeError("Use CPU for preparation.")
         return prepare(root, local, deadline)
-    if (
-        job != "H-L"
-        or torch.cuda.device_count() != 1
-        or not re.search(r"\bL4\b", torch.cuda.get_device_name(0))
-    ):
-        raise RuntimeError("Only one L4 supported.")
+    if job != "H-L" or torch.cuda.device_count() != 1 or not supported(torch.cuda.get_device_name(0)):
+        raise RuntimeError("Choose a single L4 or A100.")
     if not re.fullmatch(r"[A-Za-z0-9_-]{1,48}", run_id):
         raise ValueError("Invalid ID.")
     bank = root / "hl-v1" / "data"
@@ -102,4 +129,7 @@ def run(job, root, local, deadline, source, run_id="hl01", rate=0.0):
             result["rate_cu_per_hour"] = rate
         return dict(result, labels=info["labels"], counts=info["counts"])
 
-    serial(out, identity, deadline, execute)
+    try:
+        serial(out, identity, deadline, execute)
+    except Pause:
+        print("Paused. Resume with the same RUN_ID:", run_id, flush=True)

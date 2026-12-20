@@ -32,6 +32,29 @@ BOOTSTRAP = """    import shutil
 """
 
 
+PAUSABLE = """    # Use a separate process group so a single cell interrupt can request a safe save.
+    marker = work / "pause"
+    request = work / "request.json"
+    request.write_text(json.dumps(args))
+    with request.open() as stdin:
+        child = subprocess.Popen([python, "-c", CHILD], env=dict(env, HL_PAUSE=str(marker)),
+                                 stdin=stdin, start_new_session=True)
+        try:
+            try:
+                status = child.wait(timeout=remaining())
+            except KeyboardInterrupt:
+                marker.touch()
+                print("Pause requested. Wait for checkpoint and Drive sync.", flush=True)
+                status = child.wait(timeout=remaining())
+            if status:
+                raise subprocess.CalledProcessError(status, child.args)
+        finally:
+            if child.poll() is None:
+                child.kill()
+                child.wait()
+"""
+
+
 def build(train, *, hl=False):
     series = "H-L" if hl else "D-G"
     job = series if train else "prepare"
@@ -55,13 +78,18 @@ Use a fresh private session and review the sources. Enter `{action}` in APPROVED
     settings += SETTINGS
     if hl:
         intro = intro.replace("10 GB", "15 GB").replace("Ready for D through G", "Ready for H through L")
-        settings = settings.replace("dg01", "hl01").replace("MINUTES = 300", "MINUTES = 360")
+        settings = settings.replace("dg01", "hl01").replace("MINUTES = 300", "MINUTES = 90")
+        if train:
+            intro = (
+                intro.replace("one L4", "one L4 or A100")
+                + " Press Stop once and wait for Drive sync. Reopen with the same RUN_ID on either GPU. Maximum 90 minutes per session."
+            )
     code = START + f"JOB={job!r}\nTRAIN={train!r}\nGPU='L4' if TRAIN else 'CPU'\nDISCONNECT_AFTER=True\n"
     code += f"""if SOURCE_AND_WEIGHT_REVIEW is not True:
     raise PermissionError("Review terms and settings first.")
 expected={action!r}
 """
-    code += GUARD[GUARD.index("if APPROVED_ACTION != expected") :].replace("105", "600")
+    code += GUARD[GUARD.index("if APPROVED_ACTION != expected") :].replace("105", "90" if hl else "600")
     code += VERIFY[VERIFY.index('if not Path("/content")') :].replace("else 3600", "else 10800")
     pins = colab_pins() + ([] if train else ["pyarrow>=18"])
     ready = (
@@ -91,6 +119,15 @@ expected={action!r}
         args,
         bootstrap=BOOTSTRAP,
     )
+    if hl and train:
+        code = code.replace("GPU='L4' if TRAIN else 'CPU'", "GPU=('L4','A100')")
+        code = code.replace(
+            "if not gpu_matches(GPU, torch.cuda.get_device_name(0)):",
+            "if not any(gpu_matches(k, torch.cuda.get_device_name(0)) for k in GPU):",
+        )
+        code = code.replace(
+            '    run([python, "-c", CHILD], input=json.dumps(args), text=True)\n', PAUSABLE
+        )
     return notebook(intro, settings, code)
 
 

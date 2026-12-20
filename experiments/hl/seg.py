@@ -6,9 +6,10 @@ from safetensors.torch import save_file
 from torch import nn
 from torch.nn import functional as F
 
-from openaerialai.environment_gpu import _deadline_guard
-from openaerialai.tracks.common import autocast, restore, trainable
+from openaerialai.tracks.common import autocast, trainable
 from openaerialai_studies.engine import SEEDS
+
+from .checkpoint import check, train
 
 
 def block(a, b):
@@ -93,7 +94,7 @@ def segment(local, out, data, labels, deadline):
         images, masks = data[split]
         cm = torch.zeros(n, n, dtype=torch.long, device=x.device)
         for i in range(0, len(images), 8):
-            _deadline_guard(deadline)
+            check(deadline)
             with autocast(x):
                 p = net(norm(images[i : i + 8])).argmax(1)
             cm += confusion(p, masks[i : i + 8], n)
@@ -101,34 +102,33 @@ def segment(local, out, data, labels, deadline):
                 Image.fromarray(p[0].byte().cpu().numpy()).save(out / "prediction_ids.png")
         return metrics(cm, labels)
 
-    best = -1
-    history = []
-    for epoch in range(24 if n == 5 else 14):
+    def step(ids):
         net.train()
-        for ids in torch.randperm(len(x), device=x.device).split(8):
-            _deadline_guard(deadline)
-            a, b = norm(x[ids]), y[ids].long()
-            k = int(torch.randint(4, ()))
-            a, b = torch.rot90(a, k, (-2, -1)), torch.rot90(b, k, (-2, -1))
-            if torch.rand(()) < 0.5:
-                a, b = a.flip(-1), b.flip(-1)
-            opt.zero_grad(set_to_none=True)
-            with autocast(x):
-                logits = net(a)
-            loss = segment_loss(logits.float(), b)
-            loss.backward()
-            nn.utils.clip_grad_norm_(net.parameters(), 1.0, error_if_nonfinite=True)
-            opt.step()
-        val = evaluate("validation")["mean_iou"]
-        history.append(val)
-        if val > best:
-            best, state, chosen = val, trainable(net), epoch + 1
-        print(out.name, epoch + 1, "mIoU", round(val, 4), flush=True)
-    restore(net, state)
-    save_file(state, str(out / "unet.safetensors"))
+        a, b = norm(x[ids]), y[ids].long()
+        k = int(torch.randint(4, ()))
+        a, b = torch.rot90(a, k, (-2, -1)), torch.rot90(b, k, (-2, -1))
+        if torch.rand(()) < 0.5:
+            a, b = a.flip(-1), b.flip(-1)
+        with autocast(x):
+            logits = net(a)
+        return segment_loss(logits.float(), b)
+
+    result = train(
+        net,
+        opt,
+        out,
+        deadline,
+        config=dict(seed=SEEDS[0], epochs=24 if n == 5 else 14, batch=8),
+        count=len(x),
+        device=x.device,
+        loss_fn=step,
+        validate=lambda: evaluate("validation")["mean_iou"],
+        maximize=True,
+    )
+    save_file(trainable(net), str(out / "unet.safetensors"))
     return dict(
-        epoch=chosen,
-        validation_iou=history,
+        epoch=result["epoch"],
+        validation_iou=[row[1] for row in result["history"]],
         mean=mean.flatten().tolist(),
         std=std.flatten().tolist(),
         scale=scale,

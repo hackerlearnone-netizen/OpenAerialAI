@@ -1,4 +1,4 @@
-# H through L on a single L4
+# H through L on one L4 or A100
 
 These are new experiments. The previous [dg01 measurements](COLAB_RESULTS_DG_2026-12-20.md)
 are separate. Use private notebooks on the original Drive. Keep `cache/dino`,
@@ -15,21 +15,41 @@ before retries. The largest is a 9.1 GB GEO-Bench-2 archive.
    `Ready for H through L` and Drive sync. Preparation checks the dg-v1 tensors,
    verifies hashes and tests new encoders on CPU. A restart verifies and reuses
    published weights and completed dataset manifests. Unfinished downloads restart.
-2. Open [hl_queue on L4 High-RAM](https://colab.research.google.com/github/hackerlearnone-netizen/OpenAerialAI/blob/main/notebooks/hl_queue.ipynb)
+2. Open [hl_queue on L4 or A100](https://colab.research.google.com/github/hackerlearnone-netizen/OpenAerialAI/blob/main/notebooks/hl_queue.ipynb)
    in a fresh session. Set `RUN_ID="hl01"`, `APPROVED_ACTION="H-L"`,
    `SOURCE_AND_WEIGHT_REVIEW=True` and fill in live `UNITS_PER_HOUR`,
    `AVAILABLE_UNITS` and `APPROVED_UNITS`. The allowance must cover the rate
-   times `MINUTES / 60` and fit the balance. At 2.73 CU/hour the default
-   360-minute cap requires 16.38 CU. This is an example allowance. Runtime
+   times `MINUTES / 60` and fit the balance. The notebook detects the allocated
+   GPU. Set the current rate for that GPU every time. The default and maximum
+   are 90 minutes per session, including setup and reserving the last minute
+   for checkpointing. At 2.73 CU/hour this requires at least 4.095 CU.
+   This is an example allowance. Drive cleanup may extend past the cap. Runtime
    and actual charges have not been measured. Run both cells once.
 3. After the final summary, check the session manager. The notebook requests
    automatic GPU disconnection even on execution errors. A disconnect can
    interrupt Drive sync. No automatic paid reconnect is attempted.
 
+## Pause and switch GPUs
+
+Press the running cell's Stop button **once**. Wait for the pause message,
+Drive synchronization and automatic disconnection before changing runtimes.
+Do not delete the runtime while it is saving. The time limit also requests
+a pause. Open the same notebook again on either GPU with the same RUN_ID,
+prepared Drive, notebook revision and PyTorch release. CUDA build suffixes can
+differ. Update the three budget fields. Each launch gets a fresh time allowance.
+There is no need to repeat CPU preparation if the H–L cache is ready.
+
 The queue runs H, I, J, K-aid, K-benv2, L-land and L-burn in order.
-Use the same runtime version, source, prepared data and RUN_ID to resume in a new
-session. Completed task summaries and finished H/I trials are reused.
-Interrupted fits restart. Use a new ID after configuration or input changes.
+Completed task summaries and finished H/I fits from the original a9ad58b
+notebook are reusable. That version did not save incomplete optimizer steps.
+New training loops save trainable weights, optimizer, shuffle order, next
+batch, best validation state and random generators on controlled pause and
+roughly every three minutes during training. A forced runtime loss can only
+recover the last checkpoint that reached Drive. Frozen feature extraction,
+unfinished evaluation and timing runs may repeat. GPU changes can cause small
+numerical differences. Check `sessions.json` and the completing device in each
+new task summary when interpreting timings. Use a new ID after configuration
+or input changes.
 Avoid simultaneous writers. Read `hl-v1/runs/hl01/progress.json` for completed
 tasks and `hl-v1/runs/hl01/summary.json` for the combined results. Keep weights
 and raw masks private. Each task folder has a summary. Elapsed seconds refer to

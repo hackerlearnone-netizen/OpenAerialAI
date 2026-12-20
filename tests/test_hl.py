@@ -21,9 +21,12 @@ def test_snapshot(train, name):
     with pytest.raises(PermissionError):
         exec(code, env)
     assert "from hl import run" in code and "--seed" in code
-    assert env["GPU"] == ("L4" if train else "CPU")
+    assert env["GPU"] == (("L4", "A100") if train else "CPU")
     if train:
         assert "hl-v1/data/ready.json" in code
+        assert env["MINUTES"] == 90 and "start_new_session=True" in code
+        assert "for k in GPU" in code and "HL_PAUSE" in code
+        assert "5 <= MINUTES <= 90" in code
 
 
 @pytest.fixture
@@ -99,3 +102,85 @@ def test_restart(torch, tmp_path):
     assert list(json.loads((tmp_path / "summary.json").read_text())) == list(QUEUE)
     with pytest.raises(ValueError):
         serial(tmp_path, {"source": "other"}, float("inf"), run)
+
+
+def test_gpu_migration(torch, tmp_path):
+    import hl
+
+    identity = dict(source="v2", inputs={"dataset": "v1"}, torch="2.14.1+cu130", gpu="NVIDIA L4")
+    a100 = dict(identity, gpu="NVIDIA A100-SXM4-40GB", torch="2.14.1+cu128")
+    assert hl.compatible(identity, a100) and hl.compatible(a100, identity)
+    assert hl.compatible(dict(identity, source=hl.LEGACY_SOURCE), a100)
+    for key, value in (("gpu", "NVIDIA B200"), ("torch", "2.15.0"), ("inputs", {}), ("source", "v3")):
+        assert not hl.compatible(identity, {**a100, key: value})
+    calls = []
+
+    def run(name, folder):
+        calls.append(name)
+        if name == "I" and len(calls) == 2:
+            raise hl.Pause()
+        return {}
+
+    with pytest.raises(hl.Pause):
+        hl.serial(tmp_path, identity, float("inf"), run)
+    hl.serial(tmp_path, a100, float("inf"), run)
+    assert calls.count("H") == 1
+    assert hl.load(tmp_path / "summary.json")["I"]["completed_on"] == a100["gpu"]
+
+
+def test_resume_inside_epoch(torch, tmp_path, monkeypatch):
+    from dg.spatial import Head
+    from hl import checkpoint as cp
+
+    torch.manual_seed(74)
+    data = {k: (torch.randn(11, 1, 3, 3), torch.arange(11) % 3) for k in ("train", "validation")}
+
+    def model():
+        torch.manual_seed(123)
+        return torch.nn.Sequential(torch.nn.Flatten(), Head(9, 3))
+
+    def train(m, folder):
+        return cp.fit(m, data, folder, float("inf"), seed=7, lr=0.002, epochs=3, batch=4, aug=True)
+
+    expected = model()
+    a = train(expected, tmp_path / "reference")
+    stop = tmp_path / "pause"
+    monkeypatch.setenv("HL_PAUSE", str(stop))
+    interrupted = model()
+
+    def hook(module, args, result):
+        if torch.is_grad_enabled():
+            stop.touch()
+
+    interrupted.register_forward_hook(hook)
+    folder = tmp_path / "actual"
+    with pytest.raises(cp.Pause):
+        train(interrupted, folder)
+    state = torch.load(folder / "resume.pt", weights_only=True, map_location="cpu")
+    assert state["offset"] == 4 and state["epoch"] == 0
+    stop.unlink()
+    resumed = model()
+    b = train(resumed, folder)
+    assert a["history"] == b["history"]
+    assert all(torch.equal(x, y) for x, y in zip(expected.parameters(), resumed.parameters()))
+    assert not (folder / "resume.pt").exists()
+
+
+def test_budget_pause(torch, tmp_path):
+    from hl.checkpoint import Pause, train
+
+    model = torch.nn.Linear(1, 1)
+    opt = torch.optim.AdamW(model.parameters())
+    with pytest.raises(Pause):
+        train(
+            model,
+            opt,
+            tmp_path,
+            0,
+            config=dict(seed=0, batch=2, epochs=2),
+            count=3,
+            device=torch.device("cpu"),
+            loss_fn=None,
+            validate=None,
+        )
+    assert (tmp_path / "resume.pt").is_file()

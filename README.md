@@ -1,6 +1,6 @@
 # OpenAerialAI
 
-## H through L · one L4
+## H through L · one L4 or A100, 90 minutes per session
 
 After [D–G results](docs/COLAB_RESULTS_DG_2026-12-20.md), use
 [CPU preparation](notebooks/hl_prepare.ipynb) and the [serial queue](notebooks/hl_queue.ipynb).

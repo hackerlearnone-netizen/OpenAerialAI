@@ -6,11 +6,11 @@ from sklearn.metrics import average_precision_score, roc_auc_score
 from torch import nn
 from torch.nn import functional as F
 
-from openaerialai.environment_gpu import _deadline_guard
-from openaerialai.tracks.common import predict, restore, trainable
-from openaerialai_studies.engine import SEEDS, fit
+from openaerialai.tracks.common import trainable
+from openaerialai_studies.engine import SEEDS
 from openaerialai_studies.public import classification
 
+from .checkpoint import fit, predict, train
 from .data import load
 from .models import vision
 from .stages import batch, cascade, restored
@@ -125,20 +125,23 @@ def ben(local, out, data, labels, deadline):
     opt = torch.optim.AdamW(head.parameters(), lr=0.01)
     x, y = features["train"]
     vx, vy = features["validation"]
-    best = float("inf")
-    for epoch in range(25):
-        for idx in torch.randperm(len(x), device=x.device).split(256):
-            _deadline_guard(deadline)
-            opt.zero_grad(set_to_none=True)
-            loss = F.binary_cross_entropy_with_logits(head(x[idx]), y[idx])
-            loss.backward()
-            opt.step()
+
+    def validation():
         with torch.no_grad():
-            val = float(F.binary_cross_entropy_with_logits(head(vx), vy))
-        if val < best:
-            best, state, chosen = val, trainable(head), epoch + 1
-    restore(head, state)
-    save_file(state, str(out / "probe.safetensors"))
+            return F.binary_cross_entropy_with_logits(head(vx), vy)
+
+    result = train(
+        head,
+        opt,
+        out,
+        deadline,
+        config=dict(seed=SEEDS[0], epochs=25, batch=256),
+        count=len(x),
+        device=x.device,
+        loss_fn=lambda idx: F.binary_cross_entropy_with_logits(head(x[idx]), y[idx]),
+        validate=validation,
+    )
+    save_file(trainable(head), str(out / "probe.safetensors"))
     x, y = features["test"]
     p = predict(head, x, deadline).sigmoid()
     report = multilabel(p, y, labels)
@@ -149,4 +152,6 @@ def ben(local, out, data, labels, deadline):
             ids = torch.tensor([i for i, v in enumerate(groups) if v == group], device=x.device)
             if len(ids) >= 20:
                 report[key][group] = multilabel(p[ids], y[ids], labels)["micro_f1"]
-    return dict(encoder="DINOv2-Small frozen RGB", epoch=chosen, val_bce=best, test=report)
+    return dict(
+        encoder="DINOv2-Small frozen RGB", epoch=result["epoch"], val_bce=result["score"], test=report
+    )
