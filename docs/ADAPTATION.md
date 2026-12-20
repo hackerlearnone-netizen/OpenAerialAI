@@ -1,6 +1,6 @@
 # Family registry and RGB adaptation | experiment 1
 
-Prepared for owner-run Colab sessions. No measured adaptation results yet. The two self-contained notebooks embed a reviewed snapshot of the Python sources. After editing sources regenerate both with `python tools/build_adaptation.py`. The earlier frozen research notebooks remain separate.
+**Completed (2026-12-20).** See [measured results and conclusions](COLAB_RESULTS_ADAPTATION_2026-12-20.md) and [adaptation_2026-12-20_summary.json](../results/adaptation_2026-12-20_summary.json) (`all+full` on NVIDIA L4, `0.28` compute units; DINOv2-anchored cascade reached **`0.9044`** Acc / **`0.9031`** Macro F1 forwarding only `8.9%` to `TerraMind(partial)`). The two self-contained notebooks embed a reviewed snapshot of the Python sources. After editing sources regenerate both with `python tools/build_adaptation.py`. The earlier frozen research notebooks remain separate.
 
 ## Recommended schedule
 
