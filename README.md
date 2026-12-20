@@ -1,23 +1,30 @@
 # OpenAerialAI
 
-## New Colab tracks · prepared for execution
+## Three parallel L4 studies and public benchmarks
+
+After [the measured A/B runs](docs/COLAB_RESULTS_TRACKS_AB_2026-12-20.md),
+follow the [new run guide](docs/STUDIES_V2.md). Run [CPU preparation](notebooks/study_prepare.ipynb)
+once, then launch [stability](notebooks/study_stability.ipynb),
+[RGB + Sentinel-2 fusion](notebooks/study_fusion.ipynb) and
+[larger encoders](notebooks/study_screen.ipynb) independently.
+The optional [public benchmark](notebooks/study_benchmark.ipynb) starts the
+high-resolution aerial RGB family on all 21 UC Merced classes. No B200 is needed.
+
+## Previous A/B setup
 
 Follow the [run guide](docs/TRACKS.md). Start with [CPU preparation](notebooks/track_prepare.ipynb)
 in AB mode. Then run [A · RGB](notebooks/track_A.ipynb) and
 [B · multispectral](notebooks/track_B.ipynb) on independent L4 sessions or sequentially.
-Reserve the [L4 fusion pilot](notebooks/track_C_pilot.ipynb) and
-[B200 fusion experiment](notebooks/track_C_large.ipynb) for the separate C phase.
-No new measurements are claimed.
+The original Track C notebooks are deferred.
 
 Research-stage, open-source-oriented software for environmental Earth observation. The initial scope is **coarse, non-identifying environmental analysis** of documented, authorized satellite-derived reflectance summaries (vegetation, soil, water and land cover). It is not a trained general-purpose image interpretation model, and it is not intended for surveillance, individual localization, targeting, or operational decision-making.
 
-## Next experiment · RGB expert adaptation
+## Initial RGB expert adaptation
 
 Start with [CPU preparation](notebooks/adapt_01_prepare_cpu.ipynb), then
 [GPU training](notebooks/adapt_02_train_gpu.ipynb) on L4. Read the
 [schedule and checkpoint guide](docs/ADAPTATION.md) first. The registry
-supports up to three experts per family. Only satellite RGB has active
-experts. Frozen, LoRA, partial and full adaptation comparisons await execution.
+supports up to three experts per family.
 
 ## Status — v0.15 & Land Cover Suite 1 measured
 
