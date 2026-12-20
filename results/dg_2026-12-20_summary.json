@@ -4,7 +4,8 @@
   "date": "2026-12-20",
   "hardware": {
     "prepare": "Google Colab High-RAM CPU (51.0 GB System RAM, 225.8 GB Disk)",
-    "queue": "Google Colab NVIDIA L4 High-RAM (53.0 GB System RAM, 22.5 GB GPU RAM)"
+    "queue": "Google Colab NVIDIA L4 High-RAM (53.0 GB System RAM, 22.5 GB GPU RAM)",
+    "torch": "2.14.1+cu130"
   },
   "runtime": {
     "prepare_elapsed_minutes": 10.76,
@@ -14,6 +15,7 @@
     "compute_units_queue_start": 519.12,
     "compute_units_queue_end": 515.63,
     "compute_units_queue_used_observed": 3.49,
+    "compute_units_readback_end": 515.60,
     "active_sessions_after_exit": 0
   },
   "drive_root": "MyDrive/OpenAerialAI/adaptation-v1/dg-v1/runs/dg01/",
@@ -21,51 +23,80 @@
     "D": {
       "status": "completed",
       "selected": "partial",
-      "accuracy": {
-        "policy": { "mean": 0.9829, "sd": 0.0013 },
-        "test": { "mean": 0.9591, "sd": 0.0009, "min": 0.9578, "max": 0.9600 },
-        "fresh": { "mean": 0.9700, "sd": 0.0 }
+      "n_seeds": 5,
+      "groups": {
+        "r8": { "trainable": 302602, "test_acc": 0.9369, "test_acc_sd": 0.0057, "test_f1": 0.9346, "test_nll": 0.2284, "test_ece10": 0.0268, "policy_acc": 0.9659, "policy_nll": 0.1176, "fresh_acc": 0.9540 },
+        "r16": { "trainable": 597514, "test_acc": 0.9402, "test_acc_sd": 0.0046, "test_f1": 0.9388, "test_nll": 0.2288, "test_ece10": 0.0253, "policy_acc": 0.9724, "policy_nll": 0.0926, "fresh_acc": 0.9500 },
+        "r32": { "trainable": 1187338, "test_acc": 0.9384, "test_acc_sd": 0.0083, "test_f1": 0.9370, "test_nll": 0.2377, "test_ece10": 0.0357, "policy_acc": 0.9753, "policy_nll": 0.0885, "fresh_acc": 0.9530 },
+        "r16-low": { "trainable": 597514, "test_acc": 0.9331, "test_acc_sd": 0.0065, "test_f1": 0.9292, "test_nll": 0.2328, "test_ece10": 0.0284, "policy_acc": 0.9582, "policy_nll": 0.1317, "fresh_acc": 0.9480 },
+        "r16-high": { "trainable": 597514, "test_acc": 0.9511, "test_acc_sd": 0.0058, "test_f1": 0.9502, "test_nll": 0.1903, "test_ece10": 0.0176, "policy_acc": 0.9812, "policy_nll": 0.0811, "fresh_acc": 0.9570 },
+        "r16-aug": { "trainable": 597514, "test_acc": 0.9429, "test_acc_sd": 0.0059, "test_f1": 0.9417, "test_nll": 0.2187, "test_ece10": 0.0314, "policy_acc": 0.9753, "policy_nll": 0.0924, "fresh_acc": 0.9620 },
+        "partial": { "trainable": 14166538, "test_acc": 0.9591, "test_acc_sd": 0.0009, "test_f1": 0.9582, "test_nll": 0.1388, "test_ece10": 0.0120, "policy_acc": 0.9829, "policy_nll": 0.0563, "fresh_acc": 0.9700, "fresh_acc_sd": 0.0 }
       }
     },
     "E": {
       "status": "completed",
       "selected": "partial",
+      "n_seeds": 5,
       "accuracy": {
-        "spectral": { "test_mean": 0.9591, "test_sd": 0.0009, "test_min": 0.9578, "test_max": 0.9600, "fresh_mean": 0.9700 },
-        "rgb": { "test_mean": 0.9247, "test_sd": 0.0100, "test_min": 0.9089, "test_max": 0.9344, "fresh_mean": 0.9310 },
-        "pair": { "test_mean": 0.9631, "fresh_mean": 0.9720 },
-        "weighted": { "test_mean": 0.9598, "test_sd": 0.0009, "test_min": 0.9589, "test_max": 0.9611, "fresh_mean": 0.9700 },
-        "conditional": { "test_mean": 0.9636, "test_sd": 0.0045, "test_min": 0.9589, "test_max": 0.9700, "fresh_mean": 0.9690, "fresh_min": 0.9650, "fresh_max": 0.9750 },
-        "linear": { "test_mean": 0.9522, "test_sd": 0.0067, "test_min": 0.9456, "test_max": 0.9633, "fresh_mean": 0.9600, "fresh_min": 0.9500, "fresh_max": 0.9650 },
-        "mlp": { "test_mean": 0.9533, "test_sd": 0.0086, "test_min": 0.9444, "test_max": 0.9667, "fresh_mean": 0.9600, "fresh_min": 0.9550, "fresh_max": 0.9650 }
+        "spectral": { "test_mean": 0.9591, "test_sd": 0.0009, "test_f1": 0.9582, "test_nll": 0.1388, "test_ece10": 0.0120, "fresh_mean": 0.9700, "fresh_nll": 0.0744 },
+        "rgb": { "test_mean": 0.9247, "test_sd": 0.0100, "test_f1": 0.9233, "test_nll": 0.3118, "test_ece10": 0.0400, "fresh_mean": 0.9310, "fresh_nll": 0.2686 },
+        "pair": { "test_mean": 0.9631, "test_sd": 0.0038, "test_f1": 0.9623, "test_nll": 0.1637, "test_ece10": 0.0412, "fresh_mean": 0.9720, "fresh_nll": 0.1212 },
+        "weighted": { "test_mean": 0.9598, "test_sd": 0.0009, "test_f1": 0.9589, "test_nll": 0.1372, "test_ece10": 0.0117, "fresh_mean": 0.9700, "fresh_nll": 0.0749 },
+        "conditional": { "test_mean": 0.9636, "test_sd": 0.0045, "test_f1": 0.9627, "test_nll": 0.1383, "test_ece10": 0.0140, "fresh_mean": 0.9690, "fresh_nll": 0.0741 },
+        "linear": { "test_mean": 0.9522, "test_sd": 0.0067, "test_f1": 0.9514, "test_nll": 0.1565, "test_ece10": 0.0192, "fresh_mean": 0.9600, "fresh_nll": 0.1082 },
+        "mlp": { "test_mean": 0.9533, "test_sd": 0.0086, "test_f1": 0.9526, "test_nll": 0.1572, "test_ece10": 0.0132, "fresh_mean": 0.9600, "fresh_nll": 0.1123 }
       },
-      "vs_terra_base_entries": 70
+      "conditional_rgb_calls_test": [0, 22, 23, 25, 22],
+      "conditional_rgb_calls_fresh": [0, 3, 2, 3, 1],
+      "conditional_vs_terra_base_test": [
+        { "seed": 20261232, "candidate_only": 0, "reference_only": 0, "delta_pp": 0.0, "exact_p": 1.0 },
+        { "seed": 20261233, "candidate_only": 6, "reference_only": 2, "delta_pp": 0.4444, "exact_p": 0.289062 },
+        { "seed": 20261234, "candidate_only": 11, "reference_only": 0, "delta_pp": 1.2222, "exact_p": 0.000977 },
+        { "seed": 20261235, "candidate_only": 6, "reference_only": 1, "delta_pp": 0.5556, "exact_p": 0.125 },
+        { "seed": 20261236, "candidate_only": 5, "reference_only": 5, "delta_pp": 0.0, "exact_p": 1.0 }
+      ]
     },
     "F-eurosat": {
       "status": "completed",
-      "accuracy": {
-        "dino-frozen": { "mean": 0.9391, "sd": 0.0007, "min": 0.9383, "max": 0.9398 },
-        "dino-lora16": { "mean": 0.9805, "sd": 0.0009, "min": 0.9796, "max": 0.9815 }
+      "counts": [16200, 5400, 5400],
+      "seeds": [20261232, 20261233, 20261234],
+      "groups": {
+        "dino-frozen": { "trainable": 3850, "acc_mean": 0.9391, "acc_sd": 0.0007, "acc_min": 0.9383, "acc_max": 0.9398, "nll_mean": 0.2207, "nll_sd": 0.0003 },
+        "dino-lora16": { "trainable": 298762, "acc_mean": 0.9805, "acc_sd": 0.0009, "acc_min": 0.9796, "acc_max": 0.9815, "nll_mean": 0.0820, "nll_sd": 0.0063 }
       }
     },
     "F-ms": {
       "status": "completed",
-      "accuracy": {
-        "terra-base-lora8": { "mean": 0.9898, "sd": 0.0011, "min": 0.9885, "max": 0.9906 }
+      "counts": [16200, 5400, 5400],
+      "seeds": [20261232, 20261233, 20261234],
+      "groups": {
+        "terra-base-lora8": { "trainable": 302602, "acc_mean": 0.9898, "acc_sd": 0.0011, "acc_min": 0.9885, "acc_max": 0.9906, "nll_mean": 0.0425, "nll_sd": 0.0066 }
       }
     },
     "F-ucmerced": {
       "status": "completed",
-      "accuracy": {
-        "dino-frozen": { "mean": 0.9103, "sd": 0.0036, "min": 0.9071, "max": 0.9143 },
-        "mobile-frozen": { "mean": 0.9278, "sd": 0.0014, "min": 0.9262, "max": 0.9286 },
-        "terra-frozen": { "mean": 0.5452, "sd": 0.0126, "min": 0.5357, "max": 0.5595 },
-        "dino-lora16": { "mean": 0.9833, "sd": 0.0024, "min": 0.9810, "max": 0.9857 }
+      "classes": 21,
+      "counts": [1260, 420, 420],
+      "seeds": [20261232, 20261233, 20261234],
+      "groups": {
+        "dino-frozen": { "trainable": 8085, "acc_mean": 0.9103, "acc_sd": 0.0036, "acc_min": 0.9071, "acc_max": 0.9143, "nll_mean": 0.9558, "nll_sd": 0.0025 },
+        "mobile-frozen": { "trainable": 21525, "acc_mean": 0.9278, "acc_sd": 0.0014, "acc_min": 0.9262, "acc_max": 0.9286, "nll_mean": 0.6916, "nll_sd": 0.0010 },
+        "terra-frozen": { "trainable": 4053, "acc_mean": 0.5452, "acc_sd": 0.0126, "acc_min": 0.5357, "acc_max": 0.5595, "nll_mean": 2.4600, "nll_sd": 0.0032 },
+        "dino-lora16": { "trainable": 302997, "acc_mean": 0.9833, "acc_sd": 0.0024, "acc_min": 0.9810, "acc_max": 0.9857, "nll_mean": 0.1165, "nll_sd": 0.0065 }
       }
     },
     "G-resisc45": {
-      "status": "completed_in_drive_metrics_pending_extraction",
-      "note": "All 12 seed runs executed before dg_queue exited cleanly with checkmark and auto-unassigned at 18:11 UTC; aggregate summary.json is stored in Google Drive pending local readback."
+      "status": "completed",
+      "classes": 45,
+      "counts": [18900, 6300, 6300],
+      "seeds": [20261232, 20261233, 20261234],
+      "groups": {
+        "dino-frozen": { "trainable": 17325, "acc_mean": 0.8435, "acc_sd": 0.0015, "acc_min": 0.8419, "acc_max": 0.8448, "nll_mean": 0.5750, "nll_sd": 0.0015 },
+        "mobile-frozen": { "trainable": 46125, "acc_mean": 0.8403, "acc_sd": 0.0020, "acc_min": 0.8389, "acc_max": 0.8425, "nll_mean": 0.5558, "nll_sd": 0.0007 },
+        "terra-frozen": { "trainable": 8685, "acc_mean": 0.5421, "acc_sd": 0.0030, "acc_min": 0.5390, "acc_max": 0.5451, "nll_mean": 1.8088, "nll_sd": 0.0009 },
+        "dino-lora16": { "trainable": 312237, "acc_mean": 0.9353, "acc_sd": 0.0037, "acc_min": 0.9311, "acc_max": 0.9376, "nll_mean": 0.2345, "nll_sd": 0.0230 }
+      }
     }
   }
 }

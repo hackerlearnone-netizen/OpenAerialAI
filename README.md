@@ -6,7 +6,7 @@ See the [measured `dg01` results](docs/COLAB_RESULTS_DG_2026-12-20.md) and
 [summary JSON](results/dg_2026-12-20_summary.json) (`D` `TerraMind Base partial` `0.9591` test / `0.9700` fresh;
 `E` `conditional` `0.9636` / `pair` `0.9631` test & `0.9720` fresh;
 `F-eurosat` `dino-lora16` `0.9805`; `F-ms` `terra-base-lora8` **`0.9898`**;
-`F-ucmerced` `dino-lora16` **`0.9833`**; `G-resisc45` completed and saved in Drive pending readback).
+`F-ucmerced` `dino-lora16` **`0.9833`**; `G-resisc45` `dino-lora16` **`0.9353`**).
 Run [CPU preparation](notebooks/dg_prepare.ipynb) once and launch the
 [automatic L4 queue](notebooks/dg_queue.ipynb). See the [run guide and resume instructions](docs/DG.md).
 
