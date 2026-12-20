@@ -1,0 +1,140 @@
+"""One encoder, one task, one optimizer schedule. No test input during fitting."""
+
+from time import monotonic
+
+import torch
+from hl.checkpoint import check, predict, train
+from hl.data import load, write
+from hl.seg import confusion, metrics, segment_loss
+from safetensors.torch import load_file, save_file
+from torch import nn
+from torch.nn import functional as F
+
+from openaerialai.tracks.common import autocast, restore, trainable
+from openaerialai.tracks.prepare import digest
+from openaerialai_studies.public import classification
+
+from .models import MASKS, Patches, head, tune
+
+
+def score(p, y, labels):
+    confidence, pred = p.max(1)
+    error = confidence - (pred == y).float()
+    bins = (confidence * 15).long().clamp_max(14)
+    ece = torch.zeros(15).scatter_add_(0, bins, error).abs().sum() / len(y)
+    return dict(classification(p, y, labels), ece15=float(ece))
+
+
+def fit(net, width, data, task, labels, method, seed, folder, deadline, rate):
+    x, y = data["train"]
+    device = x.device
+    dense = task in MASKS
+    multi = task == "benv2"
+    batch = 8 if dense else 16
+    if dense:
+        net = Patches(net, task)
+    torch.manual_seed(seed)
+    tune(net, method)
+    linear = head(width, len(labels), dense).to(device)
+    model = nn.Sequential(net, linear).eval()
+    frozen = method == "frozen"
+    config = dict(
+        seed=seed,
+        method=method,
+        batch=128 if frozen and not dense else batch,
+        epochs=12 if frozen else 5,
+        head_lr=0.003,
+        encoder_lr={"frozen": 0, "lora": 0.0003, "full": 0.00001}[method],
+    )
+
+    def loss(z, t):
+        if dense:
+            return segment_loss(z, t.long())
+        return (
+            F.binary_cross_entropy_with_logits(z, t.float()) if multi else F.cross_entropy(z, t.long())
+        )
+
+    if x.is_cuda:
+        torch.cuda.reset_peak_memory_stats()
+    meta = folder / "fit.json"
+    best = folder / "best.safetensors"
+    if meta.exists():
+        report = load(meta)
+        if report["config"] != config or digest(best) != report["sha"]:
+            raise ValueError("Changed fit")
+        restore(model, load_file(str(best)))
+    else:
+        vx, vy = data["validation"]
+        start = monotonic()
+        if frozen:
+            x = predict(net, x, deadline, batch)
+            vx = predict(net, vx, deadline, batch)
+        extraction = monotonic() - start
+        forward = linear if frozen else model
+        groups = [dict(params=linear.parameters(), lr=config["head_lr"])]
+        if not frozen:
+            groups.append(
+                dict(params=[p for p in net.parameters() if p.requires_grad], lr=config["encoder_lr"])
+            )
+        opt = torch.optim.AdamW(groups)
+
+        def step(ids):
+            with autocast(x):
+                return loss(forward(x[ids]).float(), y[ids])
+
+        def validate():
+            return loss(predict(forward, vx, deadline, batch), vy)
+
+        info = train(
+            model,
+            opt,
+            folder,
+            deadline,
+            config=config,
+            count=len(y),
+            device=device,
+            loss_fn=step,
+            validate=validate,
+        )
+        tmp = best.with_suffix(".tmp")
+        save_file(trainable(model), str(tmp))
+        tmp.replace(best)
+        report = dict(info, config=config, sha=digest(best), extraction_last_attempt_s=extraction)
+        write(meta, report)
+        del opt
+    (folder / "resume.pt").unlink(missing_ok=True)
+    peak = torch.cuda.max_memory_allocated() if x.is_cuda else None
+    tx, ty = data["test"]
+    # Warm up using validation, then time the complete deployed path.
+    val = predict(model, data["validation"][0], deadline, batch)
+    if tx.is_cuda:
+        torch.cuda.synchronize()
+        torch.cuda.reset_peak_memory_stats()
+    start = monotonic()
+    logits = predict(model, tx, deadline, batch)
+    if tx.is_cuda:
+        torch.cuda.synchronize()
+    sec = (monotonic() - start) * 1000 / len(ty)
+    test_peak = torch.cuda.max_memory_allocated() if tx.is_cuda else None
+    if dense:
+        result = metrics(confusion(logits.argmax(1), ty, len(labels)), labels)
+    elif multi:
+        from hl.transfer import multilabel
+
+        result = multilabel(logits.sigmoid(), ty, labels)
+    else:
+        probs = logits.softmax(1).cpu()
+        result = score(probs, ty.cpu().long(), labels)
+        save_file(dict(validation=val.softmax(1).cpu(), test=probs), str(folder / "pred.safetensors"))
+    check(deadline)
+    return dict(
+        test=result,
+        fit=report,
+        params=sum(p.numel() for p in model.parameters()),
+        trainable=sum(p.numel() for p in model.parameters() if p.requires_grad),
+        seconds_per_1000=sec,
+        estimated_cu_per_1000=sec * rate / 3600,
+        rate=rate,
+        peak_bytes_before_test_this_attempt=peak,
+        test_peak_bytes=test_peak,
+    )

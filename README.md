@@ -1,5 +1,13 @@
 # OpenAerialAI
 
+## Open-weight benchmark queue
+
+Read the [protocol, prerequisites and model registry](docs/ARENA.md).
+Run [CPU preparation](notebooks/arena_prepare.ipynb) once, then the
+[L4 or A100 queue](notebooks/arena_queue.ipynb). Start with `screen` and
+extend the same run to repeated seeds, LoRA and full tuning.
+Results are pending. Public dataset splits and local adaptations are identified separately.
+
 ## H through L · one L4 or A100, 90 minutes per session
 
 After [D–G results](docs/COLAB_RESULTS_DG_2026-12-20.md), use

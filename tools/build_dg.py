@@ -55,8 +55,9 @@ PAUSABLE = """    # Use a separate process group so a single cell interrupt can 
 """
 
 
-def build(train, *, hl=False):
-    series = "H-L" if hl else "D-G"
+def build(train, *, hl=False, arena=False):
+    hl = hl or arena
+    series = "arena" if arena else "H-L" if hl else "D-G"
     job = series if train else "prepare"
     action = series if train else "prepare-" + series
     intro = f"""# OpenAerialAI · {"D → E → F → G on one L4" if train else "CPU preparation for D through G"}
@@ -109,11 +110,37 @@ expected={action!r}
             "run_id=RUN_ID", "run_id=RUN_ID,rate=UNITS_PER_HOUR"
         )
         pins = pins + ["open_clip_torch==2.32.0", "scikit-learn>=1.5"]
+    if arena:
+        intro = (
+            intro.replace("H → I → J → K → L", "Benchmark queue")
+            .replace("H through L", "Arena")
+            .replace("HL.md", "ARENA.md")
+            .replace("15 GB", "25 GB")
+        )
+        ready = ready.replace("hl-v1/data/ready.json", "arena-v1/ready.json").replace(
+            "hl_prepare", "arena_prepare"
+        )
+        args = args.replace("hl-v1", "arena-v1").replace(
+            "rate=UNITS_PER_HOUR", "rate=UNITS_PER_HOUR,profile=PROFILE"
+        )
+        if train:
+            args = args.replace(
+                "deadline-60", 'deadline-(min(240, MINUTES*15) if PROFILE in ("all","full") else 60)'
+            )
+        if train:
+            settings = (
+                settings.replace("hl01", "arena01")
+                + 'PROFILE = "screen" # @param ["screen","repeat","lora","full","all"]\n'
+            )
     code += launcher(
-        snapshot([ROOT / "src", ROOT / "experiments"], extra=("hl",) if hl else ()),
+        snapshot(
+            [ROOT / "src", ROOT / "experiments"],
+            extra=("hl", "arena") if arena else ("hl",) if hl else (),
+        ),
         pins,
         ENTRY.replace(
-            "from openaerialai_studies import run", "from hl import run" if hl else "from dg import run"
+            "from openaerialai_studies import run",
+            "from arena import run" if arena else "from hl import run" if hl else "from dg import run",
         ),
         ready,
         args,

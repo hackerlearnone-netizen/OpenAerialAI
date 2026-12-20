@@ -1,0 +1,40 @@
+# OpenAerialAI benchmark protocol
+
+This is a research comparison on public data. No Arena scores have been measured yet. The model registry is finite. A win here applies to a particular split, input, method and candidate set.
+
+## Colab runbook
+
+1. Use a private copy and the same Drive as [D–G](DG.md). The adaptation cache, Track B data and studies-v2 TerraMind Base weights are prerequisites. See [H–L](HL.md) for the additional data and terms. H–L training is unnecessary. The CPU notebook reuses verified files and prepares missing H–L data. Allow 25 GB free as a starting estimate, more if earlier caches are incomplete. Large optimizer checkpoints can occupy several GB. Avoid concurrent writers.
+2. Open [Arena preparation](https://colab.research.google.com/github/hackerlearnone-netizen/OpenAerialAI/blob/main/notebooks/arena_prepare.ipynb) on CPU. Review sources and terms, enable SOURCE_AND_WEIGHT_REVIEW, set APPROVED_ACTION to `prepare-arena`, run all and wait for **Ready for Arena** and Drive sync. This checks pinned artifacts and tests each encoder with LoRA on CPU. A failed model blocks preparation so the candidate set cannot silently shrink.
+3. Open [Arena queue](https://colab.research.google.com/github/hackerlearnone-netizen/OpenAerialAI/blob/main/notebooks/arena_queue.ipynb) on one L4 or A100. Set APPROVED_ACTION to `arena`, enable review and enter the live units/hour, available balance and approved session allowance. Start with RUN_ID `arena01` and PROFILE `screen`. The default ceiling is 90 minutes **per session**, including setup. The session requests automatic disconnect. Check Colab for active sessions after shutdown.
+4. To pause during training press Stop **once** and wait for checkpoint, sync and disconnect. Run the same notebook with the same ID and profile on either GPU to continue. Completed trials are skipped. Training saves state about every 180 seconds between updates and at controlled stops. Interrupted feature extraction, validation or inference can repeat. Forced disconnect can lose work since the last successful save. Full tuning reserves extra time for checkpoint I/O. Only resume trusted private checkpoints. A changed source snapshot, inputs or incompatible Torch version requires a new ID. Keep matched notebook copies for long runs.
+5. After screening, extend the same ID. Profiles share completed trials. Budget each session independently. Even screening may require multiple sessions.
+
+| PROFILE | Methods | Seeds | Individual fits from scratch |
+|---|---|---|---:|
+| screen | Frozen encoder and supervised head | 42 | 121 |
+| repeat | Frozen encoder and supervised head | 42, 137, 2026 | 363 |
+| lora | Rank 8 and head | same three | 363 |
+| full | All parameters | same three | 363 |
+| all | All three methods | same three | 1089 |
+
+## Comparable groups
+
+- The 18 RGB candidates are DINOv2 S/B/L, RemoteCLIP and GeoRSCLIP ViT-B/32, TerraMind Tiny RGB, MobileNet, ResNet-50, ConvNeXt Tiny, Swin Tiny, DeiT Small, DINO S/B, MAE Base, supervised ViT S/B and DINOv2 with registers S/B. Inputs use 224 square and model-specific normalization.
+- RGB classification covers UC Merced, EuroSAT, the smaller spatial EuroSAT split, RESISC-45 and AID. BigEarthNet v2 uses the GEO-Bench-2 RGB subset and 19 binary targets. See [D–G](DG.md) and [H–L](HL.md) for split definitions. The spatial experiment uses train, validation and test only. It omits the policy, calibration and fresh sets.
+- Both EuroSAT splits have separate 112-square multispectral groups for TerraMind Tiny/Base with 13 bands and Prithvi Tiny/300M with six selected bands. The two input groups have independent rankings.
+- LandCover.ai uses DINOv2 S/B/L patch features. Burn Scars uses Prithvi Tiny/300M with six HLS channels. Both use a linear pixel head and bilinear upsampling to 224. These are adapted segmentation protocols. They do not evaluate vehicle localization.
+- Exact [additional timm identifiers, revisions and SHA-256](../experiments/arena/weights.py), [DINOv2 and CLIP sources](../experiments/hl/data.py), [spectral weights](../src/openaerialai_studies/large.py) and [model adapters](../experiments/arena/models.py) are versioned. For each timm entry consult the card at `https://huggingface.co/timm/<identifier>`. Check each dataset and model license before use or redistribution. A public download does not establish unrestricted rights. No weights or raw data are published with these notebooks.
+- DINOv3, SatMAE/++, SpectralGPT, DOFA/+, OlmoEarth and closed APIs are outside this registry. MAE Base here is the general vision model. Adding a candidate requires a verified source, a compatible preprocessing and feature adapter, and protocol validation. Pretraining data and possible overlap with benchmarks are uncontrolled.
+
+## Scoring and interpretation
+
+All models within a panel use identical split tensors, label order, sample permutations, batch sizes, epoch counts and optimizer settings for that method. AdamW trains the head at 0.003. Frozen trials use 12 epochs and batch 128 for scenes. Adaptation uses five epochs and batch 16 with encoder rates 0.0003 for LoRA and 0.00001 for full tuning. Segmentation always uses batch 8. Encoder dropout and running statistics stay fixed. LoRA covers supported attention, MLP and pointwise projections. Parameter counts and computational costs vary. Validation loss selects the epoch. No test data enters fitting or routing decisions.
+
+For single-label tasks OpenAerialAI greedily selects up to three models by validation NLL, then picks confidence thresholds by validation accuracy, calls and NLL. It simulates routing on stored predictions. Compare it to the validation-selected single and inspect wins, losses and calls per image. This system has access to a larger search budget than an individual model. Its calls are simulated and do not measure end-to-end latency. Other tasks report individual models only.
+
+Results live in `MyDrive/OpenAerialAI/adaptation-v1/arena-v1/runs/<RUN_ID>/`.
+
+- `<profile>.csv` ranks completed panels separately by accuracy, macro AP or mean IoU. `<profile>.json` contains means, sample standard deviations and seeds. Check `progress.json` for completion. A one-seed result is exploratory.
+- Each panel has `summary.json`. Per-model results include fit history, test metrics, memory including resident data, timed inference seconds and estimated inference units per 1,000 examples at the entered rate. Compare timing only on matching GPUs and runtime versions. Use Colab billing for actual totals. Sessions and source identity are logged. Best weights are temporary and removed after each successful trial. The benchmark produces reports, not a deployment bundle.
+- Single-label reports include macro F1, confusion, NLL and 15-bin ECE. Multilabel reports include AP and F1. Dense reports include Dice and class IoU. Predictions and checkpoints stay private. For public claims report the exact commit, protocol, inputs, seed count, per-model costs and any earlier exposure to these splits. A local ranking does not confer an official leaderboard position.
