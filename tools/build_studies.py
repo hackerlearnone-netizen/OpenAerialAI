@@ -77,24 +77,41 @@ def build(job):
     if job == "benchmark":
         settings += 'TASK = "ucmerced" # @param ["ucmerced","eurosat"]\n'
     settings += SETTINGS
-    payload = io.BytesIO()
-    with zipfile.ZipFile(payload, "w") as z:
-        for src in sorted((ROOT / "src").glob("openaerialai*/**/*.py")):
-            z.writestr(
-                zipfile.ZipInfo(src.relative_to(ROOT / "src").as_posix()),
-                src.read_text(encoding="utf-8").encode(),
-                compress_type=zipfile.ZIP_DEFLATED,
-            )
-    raw = payload.getvalue()
-    pins = tomllib.loads((ROOT / "pyproject.toml").read_text())["project"]["optional-dependencies"][
-        "colab"
-    ]
+    raw = snapshot([ROOT / "src"])
+    pins = colab_pins()
     code = (
         START
         + f"JOB={job!r}\nTRAIN=JOB!='prepare'\nGPU='L4' if TRAIN else 'CPU'\nDISCONNECT_AFTER=True\n"
     )
     code += CHECK + VERIFY[VERIFY.index('if not Path("/content")') :].replace("else 3600", "else 6000")
-    code += f"PINS={pins!r}\nSOURCE_SHA={hashlib.sha256(raw).hexdigest()!r}\nCHILD={ENTRY!r}\n"
+    code += launcher(raw, pins, ENTRY, READY, ARGS)
+    intro = f"# OpenAerialAI · {job} · {'CPU' if job == 'prepare' else 'L4'}\n{hint}\n\nRead docs/STUDIES_V2.md. Run both cells in order in a fresh private runtime. Verify your budget. Jobs share read-only inputs in Drive. Each L4 session requests automatic disconnection after execution."
+    return notebook(intro, settings, code)
+
+
+def snapshot(roots):
+    payload = io.BytesIO()
+    with zipfile.ZipFile(payload, "w") as z:
+        for root in roots:
+            for src in sorted(
+                root.glob("openaerialai*/**/*.py" if root.name == "src" else "dg/**/*.py")
+            ):
+                z.writestr(
+                    zipfile.ZipInfo(src.relative_to(root).as_posix()),
+                    src.read_text(encoding="utf-8").encode(),
+                    compress_type=zipfile.ZIP_DEFLATED,
+                )
+    return payload.getvalue()
+
+
+def colab_pins():
+    return tomllib.loads((ROOT / "pyproject.toml").read_text())["project"]["optional-dependencies"][
+        "colab"
+    ]
+
+
+def launcher(raw, pins, entry, ready, args):
+    code = f"PINS={pins!r}\nSOURCE_SHA={hashlib.sha256(raw).hexdigest()!r}\nCHILD={entry!r}\n"
     code += (
         "PAYLOAD=(\n"
         + "".join(f'    "{line}"\n' for line in textwrap.wrap(base64.b64encode(raw).decode(), 120))
@@ -102,12 +119,15 @@ def build(job):
     )
     code += (
         BODY[: BODY.index("    root = Path")]
-        + READY
+        + ready
         + BODY[BODY.index("    versions =") : BODY.index("    args = dict")]
-        + ARGS
+        + args
         + BODY[BODY.index('    run([python, "-c", CHILD]') :]
     )
-    intro = f"# OpenAerialAI · {job} · {'CPU' if job == 'prepare' else 'L4'}\n{hint}\n\nRead docs/STUDIES_V2.md. Run both cells in order in a fresh private runtime. Verify your budget. Jobs share read-only inputs in Drive. Each L4 session requests automatic disconnection after execution."
+    return code
+
+
+def notebook(intro, settings, code):
     cells = []
     for i, value in enumerate((intro, settings, code)):
         cell = dict(

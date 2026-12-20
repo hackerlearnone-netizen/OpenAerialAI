@@ -1,5 +1,13 @@
 # OpenAerialAI
 
+## D through G on one L4
+
+After the [measured V2 studies](docs/COLAB_RESULTS_STUDIES_V2_2026-12-20.md),
+run [CPU preparation](notebooks/dg_prepare.ipynb) once and launch the
+[automatic L4 queue](notebooks/dg_queue.ipynb). It covers TerraMind Base tuning,
+RGB fusion, matched public EuroSAT RGB and multispectral tests, UC Merced and
+RESISC-45. See the [run guide and resume instructions](docs/DG.md).
+
 ## Three parallel L4 studies and public benchmarks
 
 After [the measured A/B runs](docs/COLAB_RESULTS_TRACKS_AB_2026-12-20.md),

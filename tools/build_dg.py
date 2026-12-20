@@ -1,0 +1,68 @@
+"""Bundle the CPU preparation and the single-runtime D-G L4 queue."""
+
+import json
+
+from build_studies import (
+    BUDGET,
+    ENTRY,
+    GUARD,
+    READY,
+    ROOT,
+    SETTINGS,
+    START,
+    VERIFY,
+    colab_pins,
+    launcher,
+    notebook,
+    snapshot,
+)
+
+
+def build(train):
+    job = "D-G" if train else "prepare"
+    action = "D-G" if train else "prepare-D-G"
+    intro = f"""# OpenAerialAI · {"D → E → F → G on one L4" if train else "CPU preparation for D through G"}
+[Run guide and data terms](https://github.com/hackerlearnone-netizen/OpenAerialAI/blob/main/docs/DG.md).
+Use a fresh private session and review the sources. Enter `{action}` in APPROVED_ACTION.
+"""
+    settings = "# @title 1. Private settings\n"
+    if train:
+        intro += "Enter live units/hour, available balance and an allowance covering the time cap. Resume with the same RUN_ID. Automatic disconnect requested at the end."
+        settings += BUDGET.replace("study01", "dg01") + 'MINUTES = 300 # @param {type:"integer"}\n'
+    else:
+        intro += "Use the original Drive. Allow at least 10 GB free. Wait for Ready for D through G and Drive sync."
+    settings += SETTINGS
+    code = START + f"JOB={job!r}\nTRAIN={train!r}\nGPU='L4' if TRAIN else 'CPU'\nDISCONNECT_AFTER=True\n"
+    code += f"""if SOURCE_AND_WEIGHT_REVIEW is not True:
+    raise PermissionError("Review terms and settings first.")
+expected={action!r}
+"""
+    code += GUARD[GUARD.index("if APPROVED_ACTION != expected") :].replace("105", "600")
+    code += VERIFY[VERIFY.index('if not Path("/content")') :].replace("else 3600", "else 10800")
+    pins = colab_pins() + ([] if train else ["pyarrow>=18"])
+    ready = (
+        READY[: READY.index('    if JOB == "screen"')]
+        + """    if TRAIN and not (root/"dg-v1/data/ready.json").is_file():
+        raise RuntimeError("Complete dg_prepare on CPU first.")
+"""
+    )
+    args = """    args=dict(job=JOB,root=str(root),local=str(work/"local"),deadline=deadline-60,versions=versions,source=SOURCE_SHA)
+    if TRAIN:
+        args.update(run_id=RUN_ID)
+        print("Private results",root/"dg-v1"/"runs"/RUN_ID,flush=True)
+"""
+    code += launcher(
+        snapshot([ROOT / "src", ROOT / "experiments"]),
+        pins,
+        ENTRY.replace("from openaerialai_studies import run", "from dg import run"),
+        ready,
+        args,
+    )
+    return notebook(intro, settings, code)
+
+
+if __name__ == "__main__":
+    for train, name in ((False, "prepare"), (True, "queue")):
+        (ROOT / "notebooks" / f"dg_{name}.ipynb").write_text(
+            json.dumps(build(train), indent=1) + "\n", encoding="utf-8"
+        )
