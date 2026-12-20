@@ -2,7 +2,12 @@
 
 Research-stage, open-source-oriented software for environmental Earth observation. The initial scope is **coarse, non-identifying environmental analysis** of documented, authorized satellite-derived reflectance summaries (vegetation, soil, water and land cover). It is not a trained general-purpose image interpretation model, and it is not intended for surveillance, individual localization, targeting, or operational decision-making.
 
-## Status — 0.15.0 (prepared, awaiting execution)
+## Status — v0.15 measured, Land Cover Suite 1 ready for review
+
+Open the [self-contained Colab notebook](notebooks/colab_landcover.ipynb)
+after reading the [run guide](docs/LANDCOVER_SUITE.md). Choose `core` for ten-class
+RGB and adaptive inference, or `all` to add external transfer and spectral experiments.
+Each stage can also run independently. No new measurements yet.
 
 > **Measured Colab results (2026-12-19):**
 > - **v0.11.0 (initial runs):** [docs/COLAB_RESULTS_2026-12-19.md](docs/COLAB_RESULTS_2026-12-19.md) and [results/colab_2026-12-19_summary.json](results/colab_2026-12-19_summary.json) (scratch CNN, DINOv2, TerraMind, MobileNetV3, fixed dual/triple `0.928` Macro F1, uncalibrated router `0.862`).
@@ -11,11 +16,12 @@ Research-stage, open-source-oriented software for environmental Earth observatio
 
 The [v0.15 handoff](docs/EFFICIENCY_V015.md) and [dedicated notebook](notebooks/colab_efficiency_v015.ipynb)
 cover temperature scaling, head training budgets, paired 16×16 and 64×64 inputs,
-and measured inference efficiency. Run only after approval. No v0.15 results yet.
+and measured inference efficiency. See the v0.15 report above.
 
 - [x] Initial GPU pilots, three frozen experts, ensembles and learned routing
 - [x] Confirmatory holdout, calibrated routing and geographic evaluation
-- [ ] v0.15 benchmark, billing reconciliation and conclusions
+- [x] v0.15 benchmark and conclusions (balance change observed, invoice unknown)
+- [ ] Ten-class RGB, confidence cascade and spectral comparison
 - [ ] Independent external evaluation
 
 ## Historical v0.14 Colab suite
