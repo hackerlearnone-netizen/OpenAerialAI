@@ -1,0 +1,66 @@
+{
+  "date": "2026-12-20",
+  "commit": "e6c3446",
+  "gpu": "NVIDIA L4",
+  "torch": "2.14.1+cu130",
+  "billing": {
+    "units_per_hour_quoted": 2.73,
+    "start_balance": 521.42,
+    "end_balance": 520.22,
+    "session_units_observed": 1.20,
+    "active_sessions_remaining": 0,
+    "drive_backup": "MyDrive/OpenAerialAI/adaptation-v1/studies-v2/",
+    "drive_backup_verified": {
+      "fusion_files": 22,
+      "fusion_bytes": 6673235,
+      "screen_files": 7,
+      "screen_bytes": 4448857,
+      "stability_files": 63,
+      "stability_bytes": 39961099,
+      "weights_files": 3,
+      "weights_bytes": 2845372603
+    }
+  },
+  "screen": {
+    "selected_by_validation": "terra_base",
+    "models": {
+      "terra_base": {
+        "trainable": 302602, "epoch": 5, "val_nll": 0.07974971830844879, "temperature": 1.0,
+        "train_seconds": 26.382, "pass_median_seconds": 0.638, "peak_bytes": 1441987072,
+        "policy": {"accuracy": 0.9705882352941176, "macro_f1": 0.9704693555831909, "nll": 0.10622713714838028},
+        "test": {"accuracy": 0.9488888888888889, "macro_f1": 0.9477835893630981, "nll": 0.17625151574611664, "ece10": 0.01972595794333352},
+        "fresh": {"accuracy": 0.965, "macro_f1": 0.9649316668510437, "nll": 0.10544397681951523, "ece10": 0.025734894424676896}
+      },
+      "prithvi_300": {
+        "trainable": 796682, "epoch": 4, "val_nll": 0.44631779193878174, "temperature": 1.25,
+        "train_seconds": 183.136, "pass_median_seconds": 8.106, "peak_bytes": 3115564544,
+        "policy": {"accuracy": 0.8794117647058823, "macro_f1": 0.8793784379959106, "nll": 0.38443416357040405},
+        "test": {"accuracy": 0.87, "macro_f1": 0.8684419393539429, "nll": 0.5106680989265442, "ece10": 0.03697789364390903},
+        "fresh": {"accuracy": 0.895, "macro_f1": 0.8938111066818237, "nll": 0.4265470504760742, "ece10": 0.02199581578373909}
+      }
+    }
+  },
+  "fusion_accuracy": {
+    "rgb": {"test_mean": 0.9277777777777778, "test_sd": 0.01347150628109124, "fresh_mean": 0.9333333333333333, "fresh_sd": 0.023629078131263002},
+    "spectral": {"test_mean": 0.8988888888888888, "test_sd": 0.0, "fresh_mean": 0.895, "fresh_sd": 0.0},
+    "pair": {"test_mean": 0.9314814814814815, "test_sd": 0.006510516974535916, "fresh_mean": 0.9366666666666666, "fresh_sd": 0.020816659994661285},
+    "conditional": {"test_mean": 0.9318518518518518, "test_sd": 0.009958762710925016, "fresh_mean": 0.935, "fresh_sd": 0.013228756555322902},
+    "weighted": {"test_mean": 0.9340740740740741, "test_sd": 0.009251848886516143, "fresh_mean": 0.9316666666666666, "fresh_sd": 0.022546248764114433},
+    "features": {"test_mean": 0.9351851851851852, "test_sd": 0.010676692818814483, "fresh_mean": 0.9316666666666666, "fresh_sd": 0.024664414311581194},
+    "mlp": {"test_mean": 0.9355555555555556, "test_sd": 0.010943175335329054, "fresh_mean": 0.9316666666666666, "fresh_sd": 0.02565800719723438},
+    "joint_lora": {"test_mean": 0.9325925925925926, "test_sd": 0.007143445008142976, "fresh_mean": 0.9316666666666666, "fresh_sd": 0.015275252316519432}
+  },
+  "stability_captured_groups": {
+    "note": "Complete stability JSON including remaining groups is persisted on Google Drive under studies-v2/stability/study01/summary.json.",
+    "r8-lr0.0005-aug0": {
+      "test": {"mean": 0.9144444444444445, "sd": 0.005499719409228694, "ensemble": 0.93, "ensemble_nll": 0.26567375659942627},
+      "fresh": {"mean": 0.91, "sd": 0.007905694150420955, "ensemble": 0.92, "ensemble_nll": 0.24421240389347076},
+      "external": {"mean": 0.649, "sd": 0.0898888202169769, "ensemble": 0.685, "ensemble_nll": 0.9334270358085632}
+    },
+    "r16-lr0.0005-aug0": {
+      "test": {"mean": 0.9246666666666666, "sd": 0.010043116923090381, "ensemble": 0.9422222222222222, "ensemble_nll": 0.2388531118631363},
+      "fresh": {"mean": 0.931, "sd": 0.006519202405202654, "ensemble": 0.95, "ensemble_nll": 0.1770734339952469},
+      "external": {"mean": 0.697, "sd": 0.058587541337728116, "ensemble": 0.735, "ensemble_nll": 0.8402447700500488}
+    }
+  }
+}
