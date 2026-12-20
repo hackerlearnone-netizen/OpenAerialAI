@@ -35,6 +35,25 @@ if (any(type(v) not in (int, float) or not isfinite(v) or v <= 0 for v in
 spatial = True
 import base64
 '''
+PREFLIGHT = '''    preflight = """
+import sys
+from pathlib import Path
+import torch
+from PIL import Image
+from openaerialai.environment_gpu import _archive_identity
+from openaerialai.environment_spatial_data import read_spatial_manifests
+from openaerialai.landcover_data import read_rgb
+archive, folder = map(Path, sys.argv[1:3])
+deadline = float(sys.argv[3])
+regions, _ = read_spatial_manifests(folder, deadline)
+_archive_identity(archive, deadline)
+splits, _, _ = read_rgb(archive, regions, torch, Image, deadline)
+print("Verified distinct RGB samples before large downloads", {k: len(v[1]) for k, v in splits.items()})
+"""
+    task([python, "-c", preflight, str(archive_path), str(spatial_folder), str(setup_deadline)])
+    state["rgb_preflight"] = "passed"
+    save_state()
+'''
 OPTIONAL = '''    if "external" in stages:
         fetch_fixed("https://huggingface.co/datasets/torchgeo/ucmerced/resolve/7c5ef3454d9b1cccfa7ccde0c01fc8f00a45909a/UCMerced_LandUse.zip",
                     work / "UCMerced_LandUse.zip", 600*1024**2,
@@ -112,8 +131,10 @@ def build():
     first = template.index('    fetch_fixed("https://huggingface.co/facebook')
     end = template.index("    spatial_folder =")
     s += template[template.index("    verified ="):first]
+    ready = template.index("    remaining()", end)
+    s += template[end:ready] + PREFLIGHT
     s += '    if stages != ["spectral"]:\n' + textwrap.indent(template[first:end], "    ")
-    s += OPTIONAL + template[end:template.index("    inputs =")] + RUN
+    s += OPTIONAL + template[ready:template.index("    inputs =")] + RUN
     for i, (cell, value) in enumerate(zip(nb["cells"], (INTRO, SETTINGS, s), strict=True)):
         cell["id"] = f"landcover-{i}"
         cell["source"] = value.splitlines(True)

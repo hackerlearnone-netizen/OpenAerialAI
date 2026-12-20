@@ -30,9 +30,13 @@ python tools/merge_landcover.py core.zip extensions.zip --output results/landcov
 
 The tool checks stage uniqueness, matching split hashes, methods, counts, accuracy and timing counts. It reports missing stages and refuses to overwrite existing output. Review results across GPUs separately. Keep only aggregate results, document method and error comparisons, billing and limitations under docs/, and link the measured reports in README and MODEL_CARD after review.
 
+## Pasture capacity correction
+
+The first all-stage setup stopped before training. The previous plan required 130 validation-region samples per class but Pasture has 118. The revised plan needs 104, leaving 14 for duplicate exclusions. The test still needs 90 of 115. Setup checks the manifests and exact RGB deduplication before downloading weights or optional archives. The original failed session consumed 1.02 observed units (526.37 to 525.35). No performance result was produced.
+
 ## Locked comparisons
 
-All runs sample ten classes from the published [EuroSATSpatial manifests](SPATIAL_EVALUATION.md) with seed 20261222. Each class contributes 250 train, 50 head validation, 40 calibration, 40 policy and 90 test samples. Require exact disjoint decoded RGB content. Longitude splits have no verified buffer and earlier studies may overlap these samples. The 900-example test is shared across internal stages. Freeze the policy on development data before looking at any results. Do not tune between sessions.
+All runs sample ten classes from the published [EuroSATSpatial manifests](SPATIAL_EVALUATION.md) with seed 20261222. Each class contributes 250 train, 36 head validation, 34 calibration, 34 policy and 90 test samples. Require exact disjoint decoded RGB content. Longitude splits have no verified buffer and earlier studies may overlap these samples. The 900-example test is shared across internal stages. Freeze the policy on development data before looking at any results. Do not tune between sessions.
 
 - **rgb** measures native 64×64 inputs with frozen TerraMind, MobileNetV3 and DINOv2. Compare these with the equal probability TerraMind/MobileNet pair and triple. Each new ten-way head uses AdamW for up to 32 epochs, validation NLL selection and separate temperature fitting. Report accuracy, supported macro F1, class F1, confusion, NLL, ECE and paired comparisons.
 - **cascade** starts with TerraMind, forwards only uncertain rows to MobileNet and averages the two probability vectors there. Choose the fewest calls within one accuracy point of the fixed pair on the policy partition. Test targets are loss of at most one accuracy point and at least 25% median time savings against that pair. Both measured stages rotate method order after warm-up, repeat five times and include gate and fusion costs. Timings exclude loading, training and decoding. Memory includes resident models. Estimated units use quoted rates. Targets and exact paired tests do not establish equivalence.

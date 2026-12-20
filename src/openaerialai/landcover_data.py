@@ -10,7 +10,7 @@ from .environment_spatial_data import MANIFEST_LABELS
 
 LABELS = tuple(sorted(MANIFEST_LABELS))
 SEED = 20261222
-COUNTS = {"train": 250, "validation": 50, "calibration": 40, "policy": 40, "test": 90}
+COUNTS = {"train": 250, "validation": 36, "calibration": 34, "policy": 34, "test": 90}
 REGIONS = {"train": ("train",), "val": ("validation", "calibration", "policy"), "test": ("test",)}
 EXTERNAL = "06c539ef28703a58fb07bd2837991ac7c48b813b00bb12ac197efd813a18daeb"
 MULTI = "091174add3c8e680a49244acf185b9f0"
@@ -40,8 +40,20 @@ def _rgb(raw, torch, Image, external=False):
         return torch.frombuffer(pixels, dtype=torch.uint8).reshape(64, 64, 3).permute(2, 0, 1), sha256(pixels).digest()
 
 
+def check_capacity(regions):
+    """Reject impossible allocations before decoding. Distinct pixels are checked separately."""
+    from collections import Counter
+    for region, parts in REGIONS.items():
+        available = Counter(name.split("_", 1)[0] for name in regions[region])
+        required = sum(COUNTS[part] for part in parts)
+        for label in LABELS:
+            if available[label] < required:
+                raise ValueError(f"{region}/{label}: need {required}, manifest has {available[label]}.")
+
+
 def read_rgb(path, regions, torch, Image, deadline):
     """Entire archive membership checked before sampling. Never persist identifiers."""
+    check_capacity(regions)
     chosen = {key: [] for key in COUNTS}
     seen = set()
     with ZipFile(path) as archive:

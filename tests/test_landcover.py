@@ -16,11 +16,26 @@ from openaerialai import landcover_suite as suite, landcover_data as data
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def test_pasture_capacity(monkeypatch):
+    regions = {region: {f"{label}_{i}.jpg" for label in data.LABELS for i in range(n)}
+               for region, n in (("train", 975), ("val", 118), ("test", 115))}
+    assert sum(data.COUNTS[k] for k in data.REGIONS["val"]) == 104
+    assert data.COUNTS["test"] == 90
+    data.check_capacity(regions)
+    monkeypatch.setattr(data, "COUNTS", dict(data.COUNTS, validation=50, calibration=40, policy=40))
+    with pytest.raises(ValueError, match="val/Pasture: need 130, manifest has 118"):
+        data.check_capacity({**regions, "val": regions["val"] | {
+            f"{label}_{i}.jpg" for label in data.LABELS if label != "Pasture" for i in range(118, 330)}})
+
+
 def test_snapshot_and_authorization():
     nb = json.loads((ROOT / "notebooks/colab_landcover.ipynb").read_text(encoding="utf-8"))
     settings, code = ["".join(c["source"]) for c in nb["cells"][1:]]
     env = {}
     exec(settings, env)
+    assert code.index("task([python, \"-c\", preflight") < code.index("    fetch_fixed(\"https://huggingface.co/facebook")
+    assert code.index("task([python, \"-c\", preflight") < code.index("    if \"external\" in stages:")
+    compile(code.split('preflight = """')[1].split('"""')[0], "preflight", "exec")
     with pytest.raises(PermissionError):
         exec(code, env)
     assignments = {node.targets[0].id: ast.literal_eval(node.value) for node in ast.parse(code).body
