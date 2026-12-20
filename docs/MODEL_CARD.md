@@ -23,6 +23,13 @@ transfer (`dino` `0.630` Acc / `0.768` F1; `mobile` collapsed to `0.020` on
 `Forest`), and 13-band Sentinel-2 vs visible summary features (`0.751` vs
 `0.531`, `+22.0 pp`, exact `p = 3.67e-35`).
 
+## Planned backbone adaptation
+
+[RGB adaptation](ADAPTATION.md) compares frozen, low-rank, partial and full
+updates for DINOv2, TerraMind RGB and MobileNetV3. The new registry supports
+ten families with up to three experts each. Only satellite RGB is populated.
+No adapted weights, GPU performance or new generalization results are claimed.
+
 ## Limitations and access
 
 Published longitude-based partitions have no verified distance buffer. Prior random splits and backbone pretraining may overlap locations. Balanced classes, one dataset and limited samples constrain generalization. No external validation or production deployment. Exclude surveillance, targeting, localization of people or assets and operational decisions. Review [data governance](DATA_GOVERNANCE.md), third-party rights and [execution approval](EXECUTION_APPROVAL.md) before new runs.

@@ -2,6 +2,14 @@
 
 Research-stage, open-source-oriented software for environmental Earth observation. The initial scope is **coarse, non-identifying environmental analysis** of documented, authorized satellite-derived reflectance summaries (vegetation, soil, water and land cover). It is not a trained general-purpose image interpretation model, and it is not intended for surveillance, individual localization, targeting, or operational decision-making.
 
+## Next experiment · RGB expert adaptation
+
+Start with [CPU preparation](notebooks/adapt_01_prepare_cpu.ipynb), then
+[GPU training](notebooks/adapt_02_train_gpu.ipynb) on L4. Read the
+[schedule and checkpoint guide](docs/ADAPTATION.md) first. The registry
+supports up to three experts per family. Only satellite RGB has active
+experts. Frozen, LoRA, partial and full adaptation comparisons await execution.
+
 ## Status — v0.15 & Land Cover Suite 1 measured
 
 Open the [self-contained Colab notebook](notebooks/colab_landcover.ipynb)
