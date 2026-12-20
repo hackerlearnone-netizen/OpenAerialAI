@@ -30,6 +30,13 @@ updates for DINOv2, TerraMind RGB and MobileNetV3. The new registry supports
 ten families with up to three experts each. Only satellite RGB is populated.
 No adapted weights, GPU performance or new generalization results are claimed.
 
+## Follow-up studies awaiting execution
+
+The [three tracks](TRACKS.md) add RGB transfer and conditional routing,
+a three-expert multispectral family and a separate paired DINOv2/Prithvi
+fusion experiment. Spectral and fusion results have not been measured.
+Model checkpoints and prepared datasets stay in the owner's private storage.
+
 ## Limitations and access
 
 Published longitude-based partitions have no verified distance buffer. Prior random splits and backbone pretraining may overlap locations. Balanced classes, one dataset and limited samples constrain generalization. No external validation or production deployment. Exclude surveillance, targeting, localization of people or assets and operational decisions. Review [data governance](DATA_GOVERNANCE.md), third-party rights and [execution approval](EXECUTION_APPROVAL.md) before new runs.

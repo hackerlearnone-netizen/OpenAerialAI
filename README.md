@@ -1,5 +1,14 @@
 # OpenAerialAI
 
+## New Colab tracks · prepared for execution
+
+Follow the [run guide](docs/TRACKS.md). Start with [CPU preparation](notebooks/track_prepare.ipynb)
+in AB mode. Then run [A · RGB](notebooks/track_A.ipynb) and
+[B · multispectral](notebooks/track_B.ipynb) on independent L4 sessions or sequentially.
+Reserve the [L4 fusion pilot](notebooks/track_C_pilot.ipynb) and
+[B200 fusion experiment](notebooks/track_C_large.ipynb) for the separate C phase.
+No new measurements are claimed.
+
 Research-stage, open-source-oriented software for environmental Earth observation. The initial scope is **coarse, non-identifying environmental analysis** of documented, authorized satellite-derived reflectance summaries (vegetation, soil, water and land cover). It is not a trained general-purpose image interpretation model, and it is not intended for surveillance, individual localization, targeting, or operational decision-making.
 
 ## Next experiment · RGB expert adaptation
