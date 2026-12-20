@@ -2,17 +2,16 @@
 
 Research-stage, open-source-oriented software for environmental Earth observation. The initial scope is **coarse, non-identifying environmental analysis** of documented, authorized satellite-derived reflectance summaries (vegetation, soil, water and land cover). It is not a trained general-purpose image interpretation model, and it is not intended for surveillance, individual localization, targeting, or operational decision-making.
 
-## Status — v0.15 measured, Land Cover Suite 1 ready for review
+## Status — v0.15 & Land Cover Suite 1 measured
 
 Open the [self-contained Colab notebook](notebooks/colab_landcover.ipynb)
-after reading the [run guide](docs/LANDCOVER_SUITE.md). Choose `core` for ten-class
-RGB and adaptive inference, or `all` to add external transfer and spectral experiments.
-Each stage can also run independently. No new measurements yet.
+after reading the [run guide](docs/LANDCOVER_SUITE.md).
 
-> **Measured Colab results (2026-12-19):**
+> **Measured Colab results (2026-12-19 – 2026-12-20):**
 > - **v0.11.0 (initial runs):** [docs/COLAB_RESULTS_2026-12-19.md](docs/COLAB_RESULTS_2026-12-19.md) and [results/colab_2026-12-19_summary.json](results/colab_2026-12-19_summary.json) (scratch CNN, DINOv2, TerraMind, MobileNetV3, fixed dual/triple `0.928` Macro F1, uncalibrated router `0.862`).
 > - **v0.14.0 (confirmatory, calibration/routing & EuroSATSpatial):** [docs/COLAB_RESULTS_V014_2026-12-19.md](docs/COLAB_RESULTS_V014_2026-12-19.md) and [results/colab_2026-12-19_v014_summary.json](results/colab_2026-12-19_v014_summary.json) (`calibrated_triple` `0.941` Macro F1 on `EuroSATSpatial`, `calibrated_top2` ties `fixed_triple` at `0.916` with 33% fewer calls).
 > - **v0.15.0 (paired `16×16` vs `64×64` efficiency & calibration):** [docs/COLAB_RESULTS_V015_2026-12-19.md](docs/COLAB_RESULTS_V015_2026-12-19.md) and [results/colab_2026-12-19_v015_summary.json](results/colab_2026-12-19_v015_summary.json) (`primary_point_targets_met: true`; `64×64` `terramind+mobilenet` **`0.9796`** Acc/F1, `64×64` `terramind` **`0.9759`** fastest single expert).
+> - **Land Cover Suite 1 (10-class RGB, cascade, UC Merced, 13-band spectral):** [docs/COLAB_RESULTS_LANDCOVER_2026-12-20.md](docs/COLAB_RESULTS_LANDCOVER_2026-12-20.md) and [results/landcover_2026-12-20_summary.json](results/landcover_2026-12-20_summary.json) (`triple` `0.860`, `dino` `0.829` & best UC Merced transfer `0.630`/`F1=0.768`, `cascade` `targets_met: true`, 13-band `+22.0 pp` over visible `p=3.67e-35`).
 
 The [v0.15 handoff](docs/EFFICIENCY_V015.md) and [dedicated notebook](notebooks/colab_efficiency_v015.ipynb)
 cover temperature scaling, head training budgets, paired 16×16 and 64×64 inputs,
@@ -21,8 +20,8 @@ and measured inference efficiency. See the v0.15 report above.
 - [x] Initial GPU pilots, three frozen experts, ensembles and learned routing
 - [x] Confirmatory holdout, calibrated routing and geographic evaluation
 - [x] v0.15 benchmark and conclusions (balance change observed, invoice unknown)
-- [ ] Ten-class RGB, confidence cascade and spectral comparison
-- [ ] Independent external evaluation
+- [x] Ten-class RGB, confidence cascade and spectral comparison
+- [x] Independent external evaluation (UC Merced Forest/River)
 
 ## Historical v0.14 Colab suite
 

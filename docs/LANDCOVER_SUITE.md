@@ -1,6 +1,6 @@
 # Land Cover Suite 1 | Colab run guide
 
-Prepared for execution. The [notebook](../notebooks/colab_landcover.ipynb) embeds a verified snapshot of the local Python sources on the v0.15 runtime base. No source ZIP, GitHub publication or previous checkpoints required. Do not run the historical notebooks first.
+**Completed (2026-12-20).** See [measured results and conclusions](COLAB_RESULTS_LANDCOVER_2026-12-20.md) and [landcover_2026-12-20_summary.json](../results/landcover_2026-12-20_summary.json). The [notebook](../notebooks/colab_landcover.ipynb) embeds a verified snapshot of the local Python sources on the v0.15 runtime base. No source ZIP, GitHub publication or previous checkpoints required. Do not run the historical notebooks first.
 
 ## Pick a schedule
 
