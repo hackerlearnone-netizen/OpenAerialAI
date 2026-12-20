@@ -125,12 +125,27 @@ expected={action!r}
         )
         if train:
             args = args.replace(
-                "deadline-60", 'deadline-(min(240, MINUTES*15) if PROFILE in ("all","full") else 60)'
+                "deadline-60",
+                'deadline-(min(240, (deadline-started)/4) if PROFILE in ("smart","all","full") else 60)',
             )
-        if train:
+            args = args.replace(
+                '/"runs"/RUN_ID', '/("smart-runs" if PROFILE=="smart" else "runs")/RUN_ID'
+            )
+            intro += " Smart shares an estimated 80 CU limit across Smart IDs on this Drive. Use a single session at a time. Recheck your live rate on every launch."
+            ready += """    if PROFILE == "smart":
+        global deadline, reservation
+        bank = root/"arena-v1"
+        path = bank/"smart-budget.json"
+        token, deadline = reserve_budget(path,RUN_ID,torch.cuda.get_device_name(0),UNITS_PER_HOUR,started,MINUTES,time.monotonic())
+        reservation = (path,token)
+        progress = bank/"smart-runs"/RUN_ID/"progress.json"
+        if progress.exists() and json.loads(progress.read_text()).get("complete"):
+            print("Smart already completed",RUN_ID)
+            return
+"""
             settings = (
-                settings.replace("hl01", "arena01")
-                + 'PROFILE = "screen" # @param ["screen","repeat","lora","full","all"]\n'
+                settings.replace("hl01", "smart01")
+                + 'PROFILE = "smart" # @param ["smart","screen","repeat","lora","full","all"]\n'
             )
     code += launcher(
         snapshot(
@@ -154,6 +169,18 @@ expected={action!r}
         )
         code = code.replace(
             '    run([python, "-c", CHILD], input=json.dumps(args), text=True)\n', PAUSABLE
+        )
+    if arena and train:
+        budget = (ROOT / "tools" / "arena_budget.py").read_text(encoding="utf-8")
+        code = code.replace("def execute():", budget + "\nreservation = None\ndef execute():")
+        code = code.replace(
+            "    execute()\nfinally:",
+            """    try:
+        execute()
+    finally:
+        if reservation:
+            settle_budget(*reservation,time.monotonic()-started)
+finally:""",
         )
     return notebook(intro, settings, code)
 

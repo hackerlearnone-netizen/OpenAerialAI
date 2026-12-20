@@ -6,9 +6,28 @@ This is a research comparison on public data. No Arena scores have been measured
 
 1. Use a private copy and the same Drive as [D–G](DG.md). The adaptation cache, Track B data and studies-v2 TerraMind Base weights are prerequisites. See [H–L](HL.md) for the additional data and terms. H–L training is unnecessary. The CPU notebook reuses verified files and prepares missing H–L data. Allow 25 GB free as a starting estimate, more if earlier caches are incomplete. Large optimizer checkpoints can occupy several GB. Avoid concurrent writers.
 2. Open [Arena preparation](https://colab.research.google.com/github/hackerlearnone-netizen/OpenAerialAI/blob/main/notebooks/arena_prepare.ipynb) on CPU. Review sources and terms, enable SOURCE_AND_WEIGHT_REVIEW, set APPROVED_ACTION to `prepare-arena`, run all and wait for **Ready for Arena** and Drive sync. This checks pinned artifacts and tests each encoder with LoRA on CPU. A failed model blocks preparation so the candidate set cannot silently shrink.
-3. Open [Arena queue](https://colab.research.google.com/github/hackerlearnone-netizen/OpenAerialAI/blob/main/notebooks/arena_queue.ipynb) on one L4 or A100. Set APPROVED_ACTION to `arena`, enable review and enter the live units/hour, available balance and approved session allowance. Start with RUN_ID `arena01` and PROFILE `screen`. The default ceiling is 90 minutes **per session**, including setup. The session requests automatic disconnect. Check Colab for active sessions after shutdown.
+3. Open [Arena queue](https://colab.research.google.com/github/hackerlearnone-netizen/OpenAerialAI/blob/main/notebooks/arena_queue.ipynb) on one L4 or A100. Set APPROVED_ACTION to `arena`, enable review and enter the live units/hour, available balance and approved session allowance covering the selected minutes at that rate. Start with RUN_ID `smart01` and PROFILE `smart`. Choose 45, 60 or up to 90 minutes **per session**, including setup. The session requests automatic disconnect. Check Colab for active sessions after shutdown.
 4. To pause during training press Stop **once** and wait for checkpoint, sync and disconnect. Run the same notebook with the same ID and profile on either GPU to continue. Completed trials are skipped. Training saves state about every 180 seconds between updates and at controlled stops. Interrupted feature extraction, validation or inference can repeat. Forced disconnect can lose work since the last successful save. Full tuning reserves extra time for checkpoint I/O. Only resume trusted private checkpoints. A changed source snapshot, inputs or incompatible Torch version requires a new ID. Keep matched notebook copies for long runs.
-5. After screening, extend the same ID. Profiles share completed trials. Budget each session independently. Even screening may require multiple sessions.
+5. Continue Smart with the same ID until complete or out of budget. The other profiles share trials with one another in a separate directory and have only per-session limits. Keep previous notebook copies for old experiments.
+
+## Smart budget and selection
+
+Run only one Smart session at a time. The parent notebook reserves up to the entire session cost in `arena-v1/smart-budget.json` after mounting Drive and before installing dependencies. All Smart IDs on that Drive share the same estimated 80 CU ceiling. It never resets automatically. A short final session is clipped to the available units. The launcher refuses to proceed with less than 270 seconds left after mounting. On exit it records elapsed time from the start of the cell plus a minute for shutdown, capped at the reservation. A crash can leave the full reservation in place. Keep the ledger intact and wait for Drive sync between sessions.
+
+This is an estimate based on the manually entered hourly rate. Colab controls billing. GPU time before launching, failed mounts, storage sync delays and an unsuccessful disconnect can incur additional charges. Check your actual balance and update the rate every session, especially after switching hardware. Completion within 80 CU is not guaranteed.
+
+Smart prioritizes RESISC-45, spatial RGB, multispectral EuroSAT and AID. RGB starts with DINOv2 S/B/L, GeoRSCLIP, RemoteCLIP, TerraMind Tiny and ConvNeXt Tiny. Other groups retain the compatible spectral or segmentation candidates. Promotion uses minimum validation loss within each panel with ties broken by model ID. The maximum is 172 fits across 12 panels.
+
+| Stage | Selection | Fits |
+|---|---|---:|
+| Frozen | All shortlisted candidates, seed 42 | 55 |
+| Repeat | Top four or fewer, seeds 137 and 2026 | 74 |
+| LoRA | Top three by mean frozen loss across three seeds, train at 42 | 31 |
+| Full | Best LoRA candidate, train at 42 | 12 |
+
+See `arena-v1/smart-runs/<RUN_ID>/` for `promotions.json`, `progress.json`, `smart.csv` and `smart.json`. The repeat cohort includes the original seed for individual models. Repeat routing uses only the two additional seeds. At the end of each single-label panel, `<panel>-full-42/final_router.json` compares up to three experts after selecting the best seed-42 method per architecture on validation. This additional simulation stays separate from the single-model rankings. Adapted scores use one seed and are exploratory.
+
+## Fixed profiles
 
 | PROFILE | Methods | Seeds | Individual fits from scratch |
 |---|---|---|---:|
@@ -33,7 +52,7 @@ All models within a panel use identical split tensors, label order, sample permu
 
 For single-label tasks OpenAerialAI greedily selects up to three models by validation NLL, then picks confidence thresholds by validation accuracy, calls and NLL. It simulates routing on stored predictions. Compare it to the validation-selected single and inspect wins, losses and calls per image. This system has access to a larger search budget than an individual model. Its calls are simulated and do not measure end-to-end latency. Other tasks report individual models only.
 
-Results live in `MyDrive/OpenAerialAI/adaptation-v1/arena-v1/runs/<RUN_ID>/`.
+Fixed-profile results live in `MyDrive/OpenAerialAI/adaptation-v1/arena-v1/runs/<RUN_ID>/`. Smart uses the sibling `smart-runs` folder.
 
 - `<profile>.csv` ranks completed panels separately by accuracy, macro AP or mean IoU. `<profile>.json` contains means, sample standard deviations and seeds. Check `progress.json` for completion. A one-seed result is exploratory.
 - Each panel has `summary.json`. Per-model results include fit history, test metrics, memory including resident data, timed inference seconds and estimated inference units per 1,000 examples at the entered rate. Compare timing only on matching GPUs and runtime versions. Use Colab billing for actual totals. Sessions and source identity are logged. Best weights are temporary and removed after each successful trial. The benchmark produces reports, not a deployment bundle.

@@ -4,8 +4,9 @@
 
 Read the [protocol, prerequisites and model registry](docs/ARENA.md).
 Run [CPU preparation](notebooks/arena_prepare.ipynb) once, then the
-[L4 or A100 queue](notebooks/arena_queue.ipynb). Start with `screen` and
-extend the same run to repeated seeds, LoRA and full tuning.
+[L4 or A100 queue](notebooks/arena_queue.ipynb). The default `smart` profile
+automatically promotes candidates within an estimated 80 CU budget.
+Choose `screen` separately for the wider fixed benchmark.
 Results are pending. Public dataset splits and local adaptations are identified separately.
 
 ## H through L · one L4 or A100, 90 minutes per session

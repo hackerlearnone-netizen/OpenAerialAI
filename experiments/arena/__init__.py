@@ -15,6 +15,7 @@ from safetensors.torch import load_file
 
 from openaerialai.tracks.common import resident
 
+from . import smart
 from .data import dataset, prepare
 from .models import HLS, MASKS, RGB, S2, encoder
 from .trial import fit, score
@@ -53,6 +54,10 @@ def plan(profile):
 
 def route(folder, keys, data, labels):
     saved = {key: load_file(str(folder / key / "pred.safetensors")) for key in keys}
+    return route_predictions(saved, data, labels)
+
+
+def route_predictions(saved, data, labels):
     order, ts = choose(
         {k: v["validation"] for k, v in saved.items()}, data["validation"][1].cpu().long()
     )
@@ -137,14 +142,19 @@ def leaderboard(path, table):
 
 def execute(out, profile, deadline, get_data, trial):
     results = {}
-    queue = list(plan(profile))
+    if profile == "smart":
+        queue = smart.plan(out, results, PANELS)
+        total = len(smart.ORDER) * len(smart.STAGES)
+    else:
+        queue = list(plan(profile))
+        total = len(queue)
     for index, (name, task, method, seed, keys) in enumerate(queue):
         check(deadline)
         folder = out / name
         folder.mkdir(exist_ok=True)
         file = folder / "summary.json"
         if not file.exists():
-            print(index + 1, "/", len(queue), name, flush=True)
+            print(index + 1, "/", total, name, flush=True)
             data, labels = get_data(task)
             rows = {}
             for key in keys:
@@ -165,11 +175,28 @@ def execute(out, profile, deadline, get_data, trial):
                 gc.collect()
                 torch.cuda.empty_cache()
             if task not in MASKS and task != "benv2":
-                rows["OpenAerialAI"] = route(folder, keys, data, labels)
+                if profile == "smart" and method == "full":
+                    paths = smart.finalists(out, results, name, rows)
+                    saved = {k: load_file(str(p)) for k, p in paths.items()}
+                    write(folder / "final_router.json", route_predictions(saved, data, labels))
+                elif len(keys) > 1:
+                    rows["OpenAerialAI"] = route(folder, keys, data, labels)
             write(file, rows)
             del data
         results[name] = load(file)
-        table = aggregate(results)
+        if profile == "smart" and method == "frozen" and seed != 42:
+            # Keep the seven-way screen separate from the matched repeat cohort.
+            panel = name.rsplit("-", 2)[0]
+            baseline = results[panel + "-frozen-42"]
+            results[panel + "-repeat-42"] = {k: baseline[k] for k in keys}
+            results[f"{panel}-repeat-{seed}"] = results[name]
+        table = aggregate(
+            {
+                k: v
+                for k, v in results.items()
+                if profile != "smart" or not k.endswith(("-frozen-137", "-frozen-2026"))
+            }
+        )
         write(out / (profile + ".json"), table)
         leaderboard(out / (profile + ".csv"), table)
     write(out / "progress.json", dict(profile=profile, complete=True, panels=len(results)))
@@ -189,7 +216,7 @@ def run(job, root, local, deadline, source, run_id="arena01", rate=0.0, profile=
     ready = load(bank / "ready.json")
     if ready["source"] != source:
         raise ValueError("Run matching CPU preparation.")
-    out = bank / "runs" / run_id
+    out = bank / ("smart-runs" if profile == "smart" else "runs") / run_id
     out.mkdir(parents=True, exist_ok=True)
     identity = dict(ready, gpu=torch.cuda.get_device_name(0), torch=str(torch.__version__))
     path = out / "identity.json"
