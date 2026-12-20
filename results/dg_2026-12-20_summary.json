@@ -1,0 +1,71 @@
+{
+  "run_id": "dg01",
+  "commit": "658ac48",
+  "date": "2026-12-20",
+  "hardware": {
+    "prepare": "Google Colab High-RAM CPU (51.0 GB System RAM, 225.8 GB Disk)",
+    "queue": "Google Colab NVIDIA L4 High-RAM (53.0 GB System RAM, 22.5 GB GPU RAM)"
+  },
+  "runtime": {
+    "prepare_elapsed_minutes": 10.76,
+    "queue_elapsed_minutes_approx": 73,
+    "compute_units_prepare_start": 519.18,
+    "compute_units_prepare_end": 519.14,
+    "compute_units_queue_start": 519.12,
+    "compute_units_queue_end": 515.63,
+    "compute_units_queue_used_observed": 3.49,
+    "active_sessions_after_exit": 0
+  },
+  "drive_root": "MyDrive/OpenAerialAI/adaptation-v1/dg-v1/runs/dg01/",
+  "tasks": {
+    "D": {
+      "status": "completed",
+      "selected": "partial",
+      "accuracy": {
+        "policy": { "mean": 0.9829, "sd": 0.0013 },
+        "test": { "mean": 0.9591, "sd": 0.0009, "min": 0.9578, "max": 0.9600 },
+        "fresh": { "mean": 0.9700, "sd": 0.0 }
+      }
+    },
+    "E": {
+      "status": "completed",
+      "selected": "partial",
+      "accuracy": {
+        "spectral": { "test_mean": 0.9591, "test_sd": 0.0009, "test_min": 0.9578, "test_max": 0.9600, "fresh_mean": 0.9700 },
+        "rgb": { "test_mean": 0.9247, "test_sd": 0.0100, "test_min": 0.9089, "test_max": 0.9344, "fresh_mean": 0.9310 },
+        "pair": { "test_mean": 0.9631, "fresh_mean": 0.9720 },
+        "weighted": { "test_mean": 0.9598, "test_sd": 0.0009, "test_min": 0.9589, "test_max": 0.9611, "fresh_mean": 0.9700 },
+        "conditional": { "test_mean": 0.9636, "test_sd": 0.0045, "test_min": 0.9589, "test_max": 0.9700, "fresh_mean": 0.9690, "fresh_min": 0.9650, "fresh_max": 0.9750 },
+        "linear": { "test_mean": 0.9522, "test_sd": 0.0067, "test_min": 0.9456, "test_max": 0.9633, "fresh_mean": 0.9600, "fresh_min": 0.9500, "fresh_max": 0.9650 },
+        "mlp": { "test_mean": 0.9533, "test_sd": 0.0086, "test_min": 0.9444, "test_max": 0.9667, "fresh_mean": 0.9600, "fresh_min": 0.9550, "fresh_max": 0.9650 }
+      },
+      "vs_terra_base_entries": 70
+    },
+    "F-eurosat": {
+      "status": "completed",
+      "accuracy": {
+        "dino-frozen": { "mean": 0.9391, "sd": 0.0007, "min": 0.9383, "max": 0.9398 },
+        "dino-lora16": { "mean": 0.9805, "sd": 0.0009, "min": 0.9796, "max": 0.9815 }
+      }
+    },
+    "F-ms": {
+      "status": "completed",
+      "accuracy": {
+        "terra-base-lora8": { "mean": 0.9898, "sd": 0.0011, "min": 0.9885, "max": 0.9906 }
+      }
+    },
+    "F-ucmerced": {
+      "status": "completed",
+      "accuracy": {
+        "dino-frozen": { "mean": 0.9103, "sd": 0.0036, "min": 0.9071, "max": 0.9143 },
+        "mobile-frozen": { "mean": 0.9278, "sd": 0.0014, "min": 0.9262, "max": 0.9286 },
+        "terra-frozen": { "mean": 0.5452, "sd": 0.0126, "min": 0.5357, "max": 0.5595 },
+        "dino-lora16": { "mean": 0.9833, "sd": 0.0024, "min": 0.9810, "max": 0.9857 }
+      }
+    },
+    "G-resisc45": {
+      "status": "completed_in_drive_metrics_pending_extraction",
+      "note": "All 12 seed runs executed before dg_queue exited cleanly with checkmark and auto-unassigned at 18:11 UTC; aggregate summary.json is stored in Google Drive pending local readback."
+    }
+  }
+}
