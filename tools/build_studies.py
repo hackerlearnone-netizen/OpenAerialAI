@@ -89,13 +89,12 @@ def build(job):
     return notebook(intro, settings, code)
 
 
-def snapshot(roots):
+def snapshot(roots, extra=()):
     payload = io.BytesIO()
     with zipfile.ZipFile(payload, "w") as z:
         for root in roots:
-            for src in sorted(
-                root.glob("openaerialai*/**/*.py" if root.name == "src" else "dg/**/*.py")
-            ):
+            packages = ["openaerialai*"] if root.name == "src" else ["dg", *extra]
+            for src in sorted(f for package in packages for f in root.glob(package + "/**/*.py")):
                 z.writestr(
                     zipfile.ZipInfo(src.relative_to(root).as_posix()),
                     src.read_text(encoding="utf-8").encode(),

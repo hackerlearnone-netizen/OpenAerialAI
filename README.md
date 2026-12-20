@@ -1,5 +1,12 @@
 # OpenAerialAI
 
+## H through L · one L4
+
+After [D–G results](docs/COLAB_RESULTS_DG_2026-12-20.md), use
+[CPU preparation](notebooks/hl_prepare.ipynb) and the [serial queue](notebooks/hl_queue.ipynb).
+Read the [run guide](docs/HL.md) for the data, models, budget and resume procedure.
+The segmentation pilots predict land cover and burned areas. They do not detect individual vehicles.
+
 ## D through G on one L4 (measured)
 
 See the [measured `dg01` results](docs/COLAB_RESULTS_DG_2026-12-20.md) and

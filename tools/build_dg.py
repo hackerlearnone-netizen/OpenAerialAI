@@ -17,8 +17,7 @@ from build_studies import (
     snapshot,
 )
 
-
-BOOTSTRAP = '''    import shutil
+BOOTSTRAP = """    import shutil
     uv = shutil.which("uv")
     if not uv and Path("/usr/local/bin/uv").is_file():
         uv = "/usr/local/bin/uv"
@@ -30,23 +29,33 @@ BOOTSTRAP = '''    import shutil
         print("Creating environment with system pip and no ensurepip", flush=True)
         run([sys.executable, "-m", "venv", "--system-site-packages", "--without-pip", str(venv)])
     run([python, "-c", "import sys, pip; assert sys.prefix != sys.base_prefix; print('Environment ready', sys.executable, pip.__version__)"])
-'''
+"""
 
 
-def build(train):
-    job = "D-G" if train else "prepare"
-    action = "D-G" if train else "prepare-D-G"
+def build(train, *, hl=False):
+    series = "H-L" if hl else "D-G"
+    job = series if train else "prepare"
+    action = series if train else "prepare-" + series
     intro = f"""# OpenAerialAI · {"D → E → F → G on one L4" if train else "CPU preparation for D through G"}
 [Run guide and data terms](https://github.com/hackerlearnone-netizen/OpenAerialAI/blob/main/docs/DG.md).
 Use a fresh private session and review the sources. Enter `{action}` in APPROVED_ACTION.
 """
     settings = "# @title 1. Private settings\n"
+    if hl:
+        intro = (
+            intro.replace("D → E → F → G", "H → I → J → K → L")
+            .replace("D through G", "H through L")
+            .replace("DG.md", "HL.md")
+        )
     if train:
         intro += "Enter live units/hour, available balance and an allowance covering the time cap. Resume with the same RUN_ID. Automatic disconnect requested at the end."
         settings += BUDGET.replace("study01", "dg01") + 'MINUTES = 300 # @param {type:"integer"}\n'
     else:
         intro += "Use the original Drive. Allow at least 10 GB free. Wait for Ready for D through G and Drive sync."
     settings += SETTINGS
+    if hl:
+        intro = intro.replace("10 GB", "15 GB").replace("Ready for D through G", "Ready for H through L")
+        settings = settings.replace("dg01", "hl01").replace("MINUTES = 300", "MINUTES = 360")
     code = START + f"JOB={job!r}\nTRAIN={train!r}\nGPU='L4' if TRAIN else 'CPU'\nDISCONNECT_AFTER=True\n"
     code += f"""if SOURCE_AND_WEIGHT_REVIEW is not True:
     raise PermissionError("Review terms and settings first.")
@@ -66,10 +75,18 @@ expected={action!r}
         args.update(run_id=RUN_ID)
         print("Private results",root/"dg-v1"/"runs"/RUN_ID,flush=True)
 """
+    if hl:
+        ready = ready.replace("dg-v1", "hl-v1").replace("dg_prepare", "hl_prepare")
+        args = args.replace("dg-v1", "hl-v1").replace(
+            "run_id=RUN_ID", "run_id=RUN_ID,rate=UNITS_PER_HOUR"
+        )
+        pins = pins + ["open_clip_torch==2.32.0", "scikit-learn>=1.5"]
     code += launcher(
-        snapshot([ROOT / "src", ROOT / "experiments"]),
+        snapshot([ROOT / "src", ROOT / "experiments"], extra=("hl",) if hl else ()),
         pins,
-        ENTRY.replace("from openaerialai_studies import run", "from dg import run"),
+        ENTRY.replace(
+            "from openaerialai_studies import run", "from hl import run" if hl else "from dg import run"
+        ),
         ready,
         args,
         bootstrap=BOOTSTRAP,
