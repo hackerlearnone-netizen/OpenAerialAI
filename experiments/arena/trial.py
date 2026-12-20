@@ -14,6 +14,7 @@ from openaerialai.tracks.common import autocast, restore, trainable
 from openaerialai.tracks.prepare import digest
 from openaerialai_studies.public import classification
 
+from .batching import effective_batch
 from .models import MASKS, Patches, head, tune
 
 
@@ -25,7 +26,7 @@ def score(p, y, labels):
     return dict(classification(p, y, labels), ece15=float(ece))
 
 
-def fit(net, width, data, task, labels, method, seed, folder, deadline, rate):
+def fit(net, width, data, task, labels, method, seed, folder, deadline, rate, *, auto=None):
     x, y = data["train"]
     device = x.device
     dense = task in MASKS
@@ -47,6 +48,9 @@ def fit(net, width, data, task, labels, method, seed, folder, deadline, rate):
         encoder_lr={"frozen": 0, "lora": 0.0003, "full": 0.00001}[method],
     )
 
+    if auto:
+        config["batch"] = effective_batch(dense, frozen)
+
     def loss(z, t):
         if dense:
             return segment_loss(z, t.long())
@@ -54,6 +58,13 @@ def fit(net, width, data, task, labels, method, seed, folder, deadline, rate):
             F.binary_cross_entropy_with_logits(z, t.float()) if multi else F.cross_entropy(z, t.long())
         )
 
+    def infer(module, images):
+        if auto:
+            return auto.predict("inference", module, images)
+        return predict(module, images, deadline, batch)
+
+    if auto:
+        auto.select("inference", model, x, 128 if dense else 512)
     if x.is_cuda:
         torch.cuda.reset_peak_memory_stats()
     meta = folder / "fit.json"
@@ -67,8 +78,8 @@ def fit(net, width, data, task, labels, method, seed, folder, deadline, rate):
         vx, vy = data["validation"]
         start = monotonic()
         if frozen:
-            x = predict(net, x, deadline, batch)
-            vx = predict(net, vx, deadline, batch)
+            x = infer(net, x)
+            vx = infer(net, vx)
         extraction = monotonic() - start
         forward = linear if frozen else model
         groups = [dict(params=linear.parameters(), lr=config["head_lr"])]
@@ -76,14 +87,20 @@ def fit(net, width, data, task, labels, method, seed, folder, deadline, rate):
             groups.append(
                 dict(params=[p for p in net.parameters() if p.requires_grad], lr=config["encoder_lr"])
             )
-        opt = torch.optim.AdamW(groups)
+        opt = torch.optim.AdamW(groups, foreach=False if auto else None)
+        if auto:
+            auto.select("train", forward, x, config["batch"], loss, y, dense)
+            print("Samples per optimizer step", config["batch"], flush=True)
+            write(folder / "batches.json", auto.report)
 
         def step(ids):
             with autocast(x):
                 return loss(forward(x[ids]).float(), y[ids])
 
         def validate():
-            return loss(predict(forward, vx, deadline, batch), vy)
+            if auto and frozen:
+                return loss(auto.predict("train", forward, vx), vy)
+            return loss(infer(forward, vx), vy)
 
         info = train(
             model,
@@ -94,24 +111,27 @@ def fit(net, width, data, task, labels, method, seed, folder, deadline, rate):
             count=len(y),
             device=device,
             loss_fn=step,
+            backward_step=(lambda ids: auto.backward(forward, x, y, ids, loss, dense)) if auto else None,
             validate=validate,
         )
         tmp = best.with_suffix(".tmp")
         save_file(trainable(model), str(tmp))
         tmp.replace(best)
         report = dict(info, config=config, sha=digest(best), extraction_last_attempt_s=extraction)
+        if auto:
+            report["training_batch"] = auto.report["train"]
         write(meta, report)
         del opt
     (folder / "resume.pt").unlink(missing_ok=True)
     peak = torch.cuda.max_memory_allocated() if x.is_cuda else None
     tx, ty = data["test"]
     # Warm up using validation, then time the complete deployed path.
-    val = predict(model, data["validation"][0], deadline, batch)
+    val = infer(model, data["validation"][0])
     if tx.is_cuda:
         torch.cuda.synchronize()
         torch.cuda.reset_peak_memory_stats()
     start = monotonic()
-    logits = predict(model, tx, deadline, batch)
+    logits = infer(model, tx)
     if tx.is_cuda:
         torch.cuda.synchronize()
     sec = (monotonic() - start) * 1000 / len(ty)
@@ -130,6 +150,7 @@ def fit(net, width, data, task, labels, method, seed, folder, deadline, rate):
     return dict(
         test=result,
         fit=report,
+        inference_batch=auto.report["inference"] if auto else batch,
         params=sum(p.numel() for p in model.parameters()),
         trainable=sum(p.numel() for p in model.parameters() if p.requires_grad),
         seconds_per_1000=sec,

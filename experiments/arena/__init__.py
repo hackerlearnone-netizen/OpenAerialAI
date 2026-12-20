@@ -16,6 +16,7 @@ from safetensors.torch import load_file
 from openaerialai.tracks.common import resident
 
 from . import smart
+from .batching import AutoBatch
 from .data import dataset, prepare
 from .models import HLS, MASKS, RGB, S2, encoder
 from .trial import fit, score
@@ -203,6 +204,15 @@ def execute(out, profile, deadline, get_data, trial):
     print("Completed", profile, out / (profile + ".json"), flush=True)
 
 
+def prepared_identity(ready, source):
+    # c76b55e uses the same prepared tensors and weights. Keep training IDs
+    # tied to the executing snapshot even when reusing its CPU manifest.
+    previous = "457ca7b24810f436ac176ed64a095ae94550659c969c001dc59f0a2813f26c55"
+    if ready["source"] not in (source, previous):
+        raise ValueError("Run matching CPU preparation.")
+    return dict(ready, source=source)
+
+
 def run(job, root, local, deadline, source, run_id="arena01", rate=0.0, profile="screen"):
     if job == "prepare":
         if torch.cuda.is_available():
@@ -213,9 +223,7 @@ def run(job, root, local, deadline, source, run_id="arena01", rate=0.0, profile=
     if not re.fullmatch(r"[A-Za-z0-9_-]{1,48}", run_id):
         raise ValueError("Invalid ID")
     bank = root / "arena-v1"
-    ready = load(bank / "ready.json")
-    if ready["source"] != source:
-        raise ValueError("Run matching CPU preparation.")
+    ready = prepared_identity(load(bank / "ready.json"), source)
     out = bank / ("smart-runs" if profile == "smart" else "runs") / run_id
     out.mkdir(parents=True, exist_ok=True)
     identity = dict(ready, gpu=torch.cuda.get_device_name(0), torch=str(torch.__version__))
@@ -238,7 +246,14 @@ def run(job, root, local, deadline, source, run_id="arena01", rate=0.0, profile=
 
     def trial(key, dest, data, labels, task, method, seed):
         net, width = encoder(root, key, deadline)
-        report = fit(net.cuda(), width, data, task, labels, method, seed, dest, deadline, rate)
+        auto = (
+            AutoBatch(bank / "batch-cache" / source, key, task, method, deadline)
+            if profile == "smart"
+            else None
+        )
+        report = fit(
+            net.cuda(), width, data, task, labels, method, seed, dest, deadline, rate, auto=auto
+        )
         return dict(
             report,
             completed_on=identity["gpu"],

@@ -46,7 +46,8 @@ def compatible(previous, current):
             return False
         if "torch" in item:
             item["torch"] = item["torch"].split("+")[0]
-    if old.get("source") == LEGACY_SOURCE and "source" in new:
+    # The optional Smart backward callback leaves the original H–L loop unchanged.
+    if old.get("source") in (LEGACY_SOURCE, "770bc281593822d11e5debaefa86daa6cb257e65e67d62f91b6a50c6e4b113b1") and "source" in new:
         old["source"] = new["source"]
     return old == new
 

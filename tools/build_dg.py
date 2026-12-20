@@ -144,7 +144,7 @@ expected={action!r}
             return
 """
             settings = (
-                settings.replace("hl01", "smart01")
+                settings.replace("hl01", "smart02")
                 + 'PROFILE = "smart" # @param ["smart","screen","repeat","lora","full","all"]\n'
             )
     code += launcher(

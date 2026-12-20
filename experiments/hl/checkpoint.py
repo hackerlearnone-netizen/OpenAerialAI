@@ -38,7 +38,8 @@ def predict(model, x, deadline, batch=64):
     return torch.cat(results)
 
 
-def train(model, opt, folder, deadline, *, config, count, device, loss_fn, validate, maximize=False):
+def train(model, opt, folder, deadline, *, config, count, device, loss_fn, validate, maximize=False,
+          backward_step=None):
     """Save the exact permutation, next row, best model, Adam moments and RNGs."""
     folder.mkdir(exist_ok=True, parents=True)
     path = folder / "resume.pt"
@@ -95,8 +96,11 @@ def train(model, opt, folder, deadline, *, config, count, device, loss_fn, valid
                 start = state["offset"]
                 ids = order[start : start + config["batch"]]
                 opt.zero_grad(set_to_none=True)
-                loss = loss_fn(ids)
-                loss.backward()
+                if backward_step is None:
+                    loss = loss_fn(ids)
+                    loss.backward()
+                else:
+                    loss = backward_step(ids)
                 torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0, error_if_nonfinite=True)
                 opt.step()
                 state["total"] += float(loss.detach()) * len(ids)
