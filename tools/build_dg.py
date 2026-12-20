@@ -18,6 +18,21 @@ from build_studies import (
 )
 
 
+BOOTSTRAP = '''    import shutil
+    uv = shutil.which("uv")
+    if not uv and Path("/usr/local/bin/uv").is_file():
+        uv = "/usr/local/bin/uv"
+    if uv:
+        print("Creating environment with uv and the runtime Python", flush=True)
+        run([uv, "venv", "--python", sys.executable, "--system-site-packages", "--seed", str(venv)])
+    else:
+        # Colab may ship pip in system site-packages but omit ensurepip.
+        print("Creating environment with system pip and no ensurepip", flush=True)
+        run([sys.executable, "-m", "venv", "--system-site-packages", "--without-pip", str(venv)])
+    run([python, "-c", "import sys, pip; assert sys.prefix != sys.base_prefix; print('Environment ready', sys.executable, pip.__version__)"])
+'''
+
+
 def build(train):
     job = "D-G" if train else "prepare"
     action = "D-G" if train else "prepare-D-G"
@@ -57,6 +72,7 @@ expected={action!r}
         ENTRY.replace("from openaerialai_studies import run", "from dg import run"),
         ready,
         args,
+        bootstrap=BOOTSTRAP,
     )
     return notebook(intro, settings, code)
 

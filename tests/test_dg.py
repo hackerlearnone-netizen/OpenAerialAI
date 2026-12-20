@@ -35,6 +35,29 @@ def test_notebook(train, name):
     compile(child, "child", "exec")
 
 
+@pytest.mark.parametrize("use_uv", [True, False])
+def test_bootstrap_without_ensurepip(monkeypatch, tmp_path, use_uv):
+    import shutil
+    import textwrap
+    from build_dg import BOOTSTRAP
+
+    calls = []
+    monkeypatch.setattr(shutil, "which", lambda name: "/bin/uv" if use_uv else None)
+    monkeypatch.setattr(Path, "is_file", lambda self: False)
+    venv = tmp_path / "venv"
+    python = str(venv / "bin/python")
+    exec(textwrap.dedent(BOOTSTRAP), dict(sys=sys, Path=Path, venv=venv, python=python, run=calls.append))
+    create, probe = calls
+    assert "--system-site-packages" in create and create[-1] == str(venv)
+    if use_uv:
+        assert create[:4] == ["/bin/uv", "venv", "--python", sys.executable]
+        assert "--seed" in create
+    else:
+        assert create[:3] == [sys.executable, "-m", "venv"]
+        assert "--without-pip" in create
+    assert probe[:2] == [python, "-c"] and "pip" in probe[2]
+
+
 @pytest.fixture
 def dgmod():
     torch = pytest.importorskip("torch")

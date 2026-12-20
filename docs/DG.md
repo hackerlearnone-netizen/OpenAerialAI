@@ -24,6 +24,11 @@ EuroSAT_MS archive, downloading it on CPU if missing. It validates the
 EuroSAT public filenames and class order, stages multispectral tensors and
 decodes the three RESISC partitions. Allow the process to finish and Drive to
 sync after `Ready for D through G`. The CPU timeout is three hours.
+Both notebooks use the runtime Python with `uv venv --system-site-packages --seed`.
+If uv is absent, they use `venv --without-pip` with the system pip. Neither
+path needs ensurepip. Look for `Environment ready` before dependency installation.
+If an older notebook stopped during setup, reopen both updated notebooks from
+GitHub and finish CPU preparation before allocating the L4.
 If interrupted, repeat this step. Completed datasets with manifests are verified
 and reused. Keep the prepared data unchanged during the L4 run.
 

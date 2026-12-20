@@ -110,7 +110,12 @@ def colab_pins():
     ]
 
 
-def launcher(raw, pins, entry, ready, args):
+def launcher(raw, pins, entry, ready, args, *, bootstrap=None):
+    setup = BODY[BODY.index("    versions =") : BODY.index("    args = dict")]
+    if bootstrap is not None:
+        start = setup.index('    run([sys.executable, "-m", "venv"')
+        end = setup.index('    run([python, "-m", "pip"')
+        setup = setup[:start] + bootstrap + setup[end:]
     code = f"PINS={pins!r}\nSOURCE_SHA={hashlib.sha256(raw).hexdigest()!r}\nCHILD={entry!r}\n"
     code += (
         "PAYLOAD=(\n"
@@ -120,7 +125,7 @@ def launcher(raw, pins, entry, ready, args):
     code += (
         BODY[: BODY.index("    root = Path")]
         + ready
-        + BODY[BODY.index("    versions =") : BODY.index("    args = dict")]
+        + setup
         + args
         + BODY[BODY.index('    run([python, "-c", CHILD]') :]
     )
