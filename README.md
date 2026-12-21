@@ -1,5 +1,12 @@
 # OpenAerialAI
 
+## Sensors04 results and Sensors06 through Sensors08
+
+Read the [Sensors04 report](docs/KAGGLE_RESULTS_SENSORS04.md) and
+[external evaluation guide](docs/SENSORS68.md). Attach both private Sensors04
+outputs to [CPU preparation](notebooks/kaggle_sensors06_08_prepare.ipynb), then
+attach the prepared bank to the [dual-T4 queue](notebooks/kaggle_sensors06_08_queue.ipynb).
+
 ## Maps01 results and Maps02 through Maps03
 
 Read the [Maps01 measurements](docs/COLAB_RESULTS_MAPS01.md) and the
