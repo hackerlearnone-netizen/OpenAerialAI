@@ -149,6 +149,40 @@ def test_previous_manifest_only_reuses_inputs():
         prepared_identity(dict(old, source="unknown"), "new")
 
 
+def test_smart02_resume_migration():
+    from arena import prepared_identity, resume_compatible, SMART02_SOURCE
+
+    old = dict(source=SMART02_SOURCE, inputs={"land": "same"}, torch="2.14.1", gpu="NVIDIA L4")
+    new = prepared_identity(dict(old, gpu="NVIDIA A100-SXM4-40GB"), "new")
+    assert new["source"] == "new" and resume_compatible(old, new)
+    assert not resume_compatible(old, dict(new, inputs={"land": "changed"}))
+    assert not resume_compatible(old, dict(new, torch="2.15.0"))
+    assert not resume_compatible(dict(old, source="unknown"), new)
+
+
+def test_unsupported_convnext_probe_uses_only_verified_sizes():
+    def probe(n):
+        if n >= 32:
+            raise RuntimeError("CUDNN_STATUS_NOT_SUPPORTED")
+
+    def measure(fn):
+        fn()
+        return 1, 10, 100
+
+    seen = []
+    rows = benchmark([16, 32, 64], probe, measure, INF, seen.append)
+    assert seen == [16, 32] and rows[0]["safe"] and not rows[1]["safe"]
+    with pytest.raises(RuntimeError, match="NOT_SUPPORTED"):
+        benchmark([32], probe, measure, INF, seen.append)
+
+    def crash(n):
+        if n >= 32:
+            raise RuntimeError("illegal memory access")
+
+    with pytest.raises(RuntimeError, match="illegal memory"):
+        benchmark([16, 32], crash, measure, INF, seen.append)
+
+
 @pytest.mark.parametrize("method", ["frozen", "full"])
 def test_auto_fit(tmp_path, method):
     from arena.trial import fit

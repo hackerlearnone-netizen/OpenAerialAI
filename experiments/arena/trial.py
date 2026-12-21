@@ -26,6 +26,32 @@ def score(p, y, labels):
     return dict(classification(p, y, labels), ece15=float(ece))
 
 
+@torch.no_grad()
+def convnext_probe(model, x, folder, deadline):
+    from hl.checkpoint import check
+
+    sample = x[:2]
+    info = dict(
+        gpu=torch.cuda.get_device_name(),
+        torch=str(torch.__version__),
+        cuda=torch.version.cuda,
+        cudnn=torch.backends.cudnn.version(),
+        shape=list(sample.shape),
+    )
+    print("convnext_t GPU check", info, flush=True)
+    for precision in ("fp32", "bf16"):
+        check(deadline)
+        print("convnext_t forward", precision, flush=True)
+        with torch.autocast("cuda", dtype=torch.bfloat16, enabled=precision == "bf16"):
+            logits = model(sample)
+        torch.cuda.synchronize()
+        if not torch.isfinite(logits).all():
+            raise FloatingPointError(f"Non-finite convnext_t logits in {precision}")
+        info[precision] = dict(dtype=str(logits.dtype), shape=list(logits.shape))
+        write(folder / "cuda_probe.json", info)
+    print("convnext_t both forwards passed", flush=True)
+
+
 def fit(net, width, data, task, labels, method, seed, folder, deadline, rate, *, auto=None):
     x, y = data["train"]
     device = x.device
@@ -63,6 +89,9 @@ def fit(net, width, data, task, labels, method, seed, folder, deadline, rate, *,
             return auto.predict("inference", module, images)
         return predict(module, images, deadline, batch)
 
+    trace = auto is not None and getattr(net, "key", None) == "convnext_t" and x.is_cuda
+    if trace:
+        convnext_probe(model, x, folder, deadline)
     if auto:
         auto.select("inference", model, x, 128 if dense else 512)
     if x.is_cuda:
@@ -78,7 +107,11 @@ def fit(net, width, data, task, labels, method, seed, folder, deadline, rate, *,
         vx, vy = data["validation"]
         start = monotonic()
         if frozen:
+            if trace:
+                print("convnext_t extracting train", len(x), flush=True)
             x = infer(net, x)
+            if trace:
+                print("convnext_t extracting validation", len(vx), flush=True)
             vx = infer(net, vx)
         extraction = monotonic() - start
         forward = linear if frozen else model
@@ -89,6 +122,8 @@ def fit(net, width, data, task, labels, method, seed, folder, deadline, rate, *,
             )
         opt = torch.optim.AdamW(groups, foreach=False if auto else None)
         if auto:
+            if trace:
+                print("convnext_t selecting train batch", flush=True)
             auto.select("train", forward, x, config["batch"], loss, y, dense)
             print("Samples per optimizer step", config["batch"], flush=True)
             write(folder / "batches.json", auto.report)

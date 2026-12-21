@@ -204,11 +204,22 @@ def execute(out, profile, deadline, get_data, trial):
     print("Completed", profile, out / (profile + ".json"), flush=True)
 
 
+SMART02_SOURCE = "b10e0f2b2db306b6682b74849a1470ddd11850045ce4fa273b6c1fe3ff14d5a8"
+
+
+def resume_compatible(old, current):
+    # Only diagnostics and physical probe handling changed. Keep all input,
+    # Torch version and hardware checks, including for this migration.
+    if old.get("source") == SMART02_SOURCE:
+        old = dict(old, source=current["source"])
+    return compatible(old, current)
+
+
 def prepared_identity(ready, source):
     # c76b55e uses the same prepared tensors and weights. Keep training IDs
     # tied to the executing snapshot even when reusing its CPU manifest.
     previous = "457ca7b24810f436ac176ed64a095ae94550659c969c001dc59f0a2813f26c55"
-    if ready["source"] not in (source, previous):
+    if ready["source"] not in (source, previous, SMART02_SOURCE):
         raise ValueError("Run matching CPU preparation.")
     return dict(ready, source=source)
 
@@ -228,7 +239,7 @@ def run(job, root, local, deadline, source, run_id="arena01", rate=0.0, profile=
     out.mkdir(parents=True, exist_ok=True)
     identity = dict(ready, gpu=torch.cuda.get_device_name(0), torch=str(torch.__version__))
     path = out / "identity.json"
-    if path.exists() and not compatible(load(path), identity):
+    if path.exists() and not resume_compatible(load(path), identity):
         raise ValueError("Changed input or code. Use a new RUN_ID.")
     write(path, identity)
     sessions = out / "sessions.json"
@@ -245,7 +256,11 @@ def run(job, root, local, deadline, source, run_id="arena01", rate=0.0, profile=
     get_data.index = 0
 
     def trial(key, dest, data, labels, task, method, seed):
+        if key == "convnext_t":
+            print(key, "verifying SHA-256 and loading timm weights", flush=True)
         net, width = encoder(root, key, deadline)
+        if key == "convnext_t":
+            print(key, "weights loaded, moving to CUDA", flush=True)
         auto = (
             AutoBatch(bank / "batch-cache" / source, key, task, method, deadline)
             if profile == "smart"

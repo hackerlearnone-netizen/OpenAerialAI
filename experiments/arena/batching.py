@@ -58,10 +58,23 @@ def backward_group(model, x, y, ids, size, loss, dense, deadline):
     return total
 
 
-def benchmark(candidates, run, measure, deadline):
+def unsupported_plan(exc):
+    return any(
+        s in str(exc)
+        for s in (
+            "CUDNN_STATUS_NOT_SUPPORTED",
+            "GET was unable to find an engine",
+            "FIND was unable to find an engine",
+        )
+    )
+
+
+def benchmark(candidates, run, measure, deadline, trace=None):
     records = []
     for size in candidates:
         check(deadline)
+        if trace:
+            trace(size)
         try:
             run(size)
             rates = []
@@ -77,6 +90,14 @@ def benchmark(candidates, run, measure, deadline):
                 break
         except torch.cuda.OutOfMemoryError:
             records.append(dict(size=size, oom=True, safe=False))
+            break
+        except RuntimeError as exc:
+            # An unsupported larger convolution plan does not invalidate an
+            # already measured smaller batch. Never hide arbitrary CUDA faults.
+            if not trace or not unsupported_plan(exc) or not any(r["safe"] for r in records):
+                raise
+            print("Unsupported convolution batch", size, str(exc), flush=True)
+            records.append(dict(size=size, error=str(exc), safe=False))
             break
     return records
 
@@ -100,6 +121,12 @@ class AutoBatch:
 
     def select(self, phase, model, x, maximum, loss=None, y=None, dense=False):
         training = loss is not None
+        trace = None
+        if self.context["model"] == "convnext_t":
+
+            def trace(size):
+                print("convnext_t", phase, "probe batch", size, flush=True)
+
         signature = dict(
             self.context, phase=phase, shape=list(x.shape), dtype=str(x.dtype), maximum=maximum
         )
@@ -115,7 +142,7 @@ class AutoBatch:
             print(phase, "cached batch", record["size"], flush=True)
             return
         cap = min(maximum, len(x))
-        sizes = [min(cap, 4 if dense else 16)]
+        sizes = [min(cap, 2 if trace else 4 if dense else 16)]
         while sizes[-1] < cap:
             sizes.append(min(cap, 2 * sizes[-1]))
         # Leave room for Adam's two FP32 moments plus temporary allocations.
@@ -147,12 +174,12 @@ class AutoBatch:
 
         with torch.random.fork_rng(devices=[0]):
             try:
-                records = benchmark(sizes, run, measure, self.deadline)
+                records = benchmark(sizes, run, measure, self.deadline, trace)
                 while not any(r["safe"] for r in records) and sizes[0] > 1:
                     model.zero_grad(set_to_none=True)
                     torch.cuda.empty_cache()
                     sizes = [sizes[0] // 2]
-                    records.extend(benchmark(sizes, run, measure, self.deadline))
+                    records.extend(benchmark(sizes, run, measure, self.deadline, trace))
             finally:
                 model.zero_grad(set_to_none=True)
                 torch.cuda.empty_cache()

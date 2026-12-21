@@ -14,6 +14,8 @@ This is a research comparison on public data. No Arena scores have been measured
 
 The queue streams child stdout and stderr into the cell. On a nonzero exit it repeats the last 40 lines and appends a timestamped entry to the private run's `error.log` before Drive sync. For Smart the path is `MyDrive/OpenAerialAI/adaptation-v1/arena-v1/smart-runs/smart02/error.log` with the default ID. Fixed profiles use `arena-v1/runs/<RUN_ID>/error.log`. A forced VM loss can prevent logging. If you share a traceback, remove private paths and identifiers. The logging update alone requires no new CPU preparation or run ID.
 
+For a Smart run from ad0a10b or aa1bf91, open the current queue with the same ID. The updated launcher accepts the matching preparation and previous identity, preserving completed trials, promotions and the existing budget. ConvNeXt Tiny now checks two training examples on the allocated device in FP32 and BF16 and writes successful passes to the trial's `cuda_probe.json`. The cell identifies each probe size, train and validation extraction, and head tuning. If a larger ConvNeXt probe encounters an unsupported cuDNN engine after a smaller viable size, the tuner selects from measured safe candidates. Other CUDA errors still propagate. Missing `batches.json` alone does not identify the failure because frozen feature extraction precedes that file.
+
 ## Smart automatic batching
 
 Use a fresh run ID (`smart02` by default) for this protocol. The CPU manifest from c76b55e can be reused. To finish a partially trained fixed-batch Smart run, keep its original notebook. Both versions share the 80 CU ledger.

@@ -44,7 +44,9 @@ def run(job, root, local, deadline, source, run_id="maps01", rate=0.0):
         raise ValueError("Invalid ID")
     bank = root / "maps-v1" / "data"
     ready = load(bank / "ready.json")
-    if ready["source"] != source:
+    # Previous payload includes Arena modules. Maps does not use ConvNeXt probes.
+    previous = "2c578bcb18323c80a2835b2a6904d4d701962cf7653890b7e424adcf6d081634"
+    if ready["source"] not in (source, previous):
         raise ValueError("Run the matching maps_prepare notebook")
     out = bank.parent / "runs" / run_id
     out.mkdir(parents=True, exist_ok=True)
