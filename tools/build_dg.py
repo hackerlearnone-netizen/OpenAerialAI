@@ -55,9 +55,9 @@ PAUSABLE = """    # Use a separate process group so a single cell interrupt can 
 """
 
 
-def build(train, *, hl=False, arena=False):
-    hl = hl or arena
-    series = "arena" if arena else "H-L" if hl else "D-G"
+def build(train, *, hl=False, arena=False, maps=False):
+    hl = hl or arena or maps
+    series = "maps" if maps else "arena" if arena else "H-L" if hl else "D-G"
     job = series if train else "prepare"
     action = series if train else "prepare-" + series
     intro = f"""# OpenAerialAI · {"D → E → F → G on one L4" if train else "CPU preparation for D through G"}
@@ -147,15 +147,43 @@ expected={action!r}
                 settings.replace("hl01", "smart02")
                 + 'PROFILE = "smart" # @param ["smart","screen","repeat","lora","full","all"]\n'
             )
+    if maps:
+        intro = (
+            intro.replace("H → I → J → K → L", "Segmentation and object detection")
+            .replace("H through L", "Maps")
+            .replace("HL.md", "MAPS.md")
+            .replace("15 GB", "20 GB")
+        )
+        intro += " Maps has a separate per-session allowance. It does not use the Smart budget."
+        settings = settings.replace("hl01", "maps01")
+        ready = ready.replace("hl-v1", "maps-v1").replace("hl_prepare", "maps_prepare")
+        args = args.replace("hl-v1", "maps-v1").replace(
+            "deadline-60", "deadline-min(150, MINUTES*15)" if train else "deadline-60"
+        )
+        pins += ["pycocotools==2.0.11"]
+        if not train:
+            pins += ["rasterio>=1.4.3"]
     code += launcher(
         snapshot(
             [ROOT / "src", ROOT / "experiments"],
-            extra=("hl", "arena") if arena else ("hl",) if hl else (),
+            extra=("hl", "arena", "maps")
+            if maps
+            else ("hl", "arena")
+            if arena
+            else ("hl",)
+            if hl
+            else (),
         ),
         pins,
         ENTRY.replace(
             "from openaerialai_studies import run",
-            "from arena import run" if arena else "from hl import run" if hl else "from dg import run",
+            "from maps import run"
+            if maps
+            else "from arena import run"
+            if arena
+            else "from hl import run"
+            if hl
+            else "from dg import run",
         ),
         ready,
         args,

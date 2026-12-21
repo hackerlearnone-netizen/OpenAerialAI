@@ -1,5 +1,13 @@
 # OpenAerialAI
 
+## Maps · segmentation and object detection
+
+[CPU preparation](notebooks/maps_prepare.ipynb) and the independent
+[L4/A100 queue](notebooks/maps_queue.ipynb) train on LandCover.ai and
+VisDrone-DET, then reuse H–L Burn Scars when available. See the
+[run guide, evaluation protocol and inference example](docs/MAPS.md).
+Colab results are pending.
+
 ## Open-weight benchmark queue
 
 Read the [protocol, prerequisites and model registry](docs/ARENA.md).
