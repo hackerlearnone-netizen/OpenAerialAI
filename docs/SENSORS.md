@@ -25,3 +25,13 @@ Counts above were checked during local CPU preparation. Each expert starts from 
 Under `MyDrive/OpenAerialAI/adaptation-v1/sensors-v1/`, the CPU writes `data/ready.json`. The queue writes `runs/sensors01/progress.json`, `sessions.json`, a `summary.json` after each family and `error.log` on child failure. Each expert directory contains `best.safetensors`, `fit.json` with preprocessing, label order, epoch history and checksum, and `result.json`. To recreate a network, call `sensors.models.model(task, kind, len(labels))`, load the saved state dict, apply the saved channel means and standard deviations, and run in evaluation mode. Use sigmoid for thermal and softmax for the other two families.
 
 Regenerate both notebooks with `python tools/build_sensors.py`.
+
+## Alternative Kaggle workflow
+
+Run this instead of the Colab Sensors job. It can run alongside Maps on Colab. Never publish the data or private checkpoints without checking the terms.
+
+1. Import [Kaggle CPU](../notebooks/kaggle_sensors_prepare.ipynb) into a private notebook, enable Internet for downloads, choose CPU and set `REVIEWED=True`. Run and save a version with outputs. Verify that `sensors-v1/data/ready.json` and the split tensors are present.
+2. Import [Kaggle dual T4](../notebooks/kaggle_sensors_queue.ipynb) into another private notebook. Attach the CPU notebook output as input. Select T4 x2, set `REVIEWED=True` and choose `MINUTES` (90 by default). The two workers divide nine independent fits between them. Each sees one GPU. Their outputs go under `/kaggle/working/sensors-kaggle/0` and `1`. The merged `summary.json` selects by validation loss after both finish.
+3. For a controlled pause, interrupt once and wait for both workers. Save the working output privately before the session ends. Rerunning in the same live session reuses the working files. In a new session attach both the CPU output and the latest trusted training output, then set `RESUME_FROM_PRIVATE_OUTPUT=True`. The notebook copies that training output into the writable directory. A forced shutdown without saved outputs can lose progress. Colab and Kaggle have separate run directories and cannot automatically resume one another.
+
+Regenerate these notebooks with `python tools/build_kaggle_sensors.py`.

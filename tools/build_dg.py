@@ -41,9 +41,9 @@ PAUSABLE = """    # Use a separate process group so a single cell interrupt can 
 """
 
 
-def build(train, *, hl=False, arena=False, maps=False, sensors=False):
-    hl = hl or arena or maps or sensors
-    series = "sensors" if sensors else "maps" if maps else "arena" if arena else "H-L" if hl else "D-G"
+def build(train, *, hl=False, arena=False, maps=False, sensors=False, champions=False):
+    hl = hl or arena or maps or sensors or champions
+    series = "champions" if champions else "sensors" if sensors else "maps" if maps else "arena" if arena else "H-L" if hl else "D-G"
     job = series if train else "prepare"
     action = series if train else "prepare-" + series
     intro = f"""# OpenAerialAI · {"D → E → F → G on one L4" if train else "CPU preparation for D through G"}
@@ -149,6 +149,22 @@ expected={action!r}
         pins += ["pycocotools==2.0.11"]
         if not train:
             pins += ["rasterio>=1.4.3"]
+    if champions:
+        intro = (
+            intro.replace("H → I → J → K → L", "Router V2 → Champions")
+            .replace("H through L", "Router V2 and Champions")
+            .replace("HL.md", "CHAMPIONS.md")
+            .replace("15 GB", "35 GB")
+            .replace("either GPU", "any supported GPU")
+        )
+        intro += " Requires completed smart02 on this Drive. Separate session allowance. Retains best weights."
+        settings = settings.replace("hl01", "champions01")
+        ready = ready.replace("hl-v1", "champions-v1").replace("hl_prepare", "champions_prepare")
+        args = args.replace("hl-v1", "champions-v1")
+        if train:
+            args = args.replace("deadline-60", "deadline-min(240, MINUTES*15)")
+        else:
+            args += '    run_dir = root/"champions-v1"/"data"\n'
     entry = ENTRY
     if sensors:
         # These models train from scratch without the TerraMind runtime.
@@ -181,7 +197,7 @@ run(**a)
         if not train:
             pins += ["rasterio>=1.4.3"]
             args += '    run_dir = root/"sensors-v1"/"data"\n'
-    if (hl and train) or sensors:
+    if (hl and train) or sensors or champions:
         code += (ROOT / "tools" / "colab_child.py").read_text(encoding="utf-8") + "\n"
         args = args.replace('print("Private results",root/', 'run_dir = root/').replace(
             '/RUN_ID,flush=True)', '/RUN_ID\n        print("Private results",run_dir,flush=True)'
@@ -189,7 +205,9 @@ run(**a)
     code += launcher(
         snapshot(
             [ROOT / "src", ROOT / "experiments"],
-            extra=("hl", "arena", "sensors")
+            extra=("hl", "arena", "champions")
+            if champions
+            else ("hl", "arena", "sensors")
             if sensors
             else ("hl", "arena", "maps")
             if maps
@@ -202,7 +220,9 @@ run(**a)
         pins,
         entry.replace(
             "from openaerialai_studies import run",
-            "from maps import run"
+            "from champions import run"
+            if champions
+            else "from maps import run"
             if maps
             else "from arena import run"
             if arena
@@ -215,15 +235,15 @@ run(**a)
         bootstrap=BOOTSTRAP,
     )
     if hl and train:
-        devices = "('L4','A100','G4')" if arena or maps or sensors else "('L4','A100')"
-        if arena or maps or sensors:
+        devices = "('L4','A100','G4')" if champions or arena or maps or sensors else "('L4','A100')"
+        if champions or arena or maps or sensors:
             intro = intro.replace("one L4 or A100", "one L4, A100 or G4")
         code = code.replace("GPU='L4' if TRAIN else 'CPU'", f"GPU={devices}")
         code = code.replace(
             "if not gpu_matches(GPU, torch.cuda.get_device_name(0)):",
             "if not any(gpu_matches(k, torch.cuda.get_device_name(0)) for k in GPU):",
         )
-    if (hl and train) or sensors:
+    if (hl and train) or sensors or champions:
         code = code.replace(
             '    run([python, "-c", CHILD], input=json.dumps(args), text=True)\n', PAUSABLE
         )

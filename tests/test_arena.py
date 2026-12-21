@@ -78,6 +78,7 @@ def test_resume_queue(torch, method, monkeypatch, tmp_path):
     run()
     run()
     assert calls == ["a", "b", "b", "c"]
+    assert len(list(tmp_path.glob("*/*/best.safetensors"))) == 3
     rows = arena.load(tmp_path / "screen.json")
     assert "simulated routing" in (tmp_path / "screen.csv").read_text()
     assert len(rows) == 4 and any(r["model"] == "OpenAerialAI" for r in rows)

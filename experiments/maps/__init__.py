@@ -48,7 +48,8 @@ def run(job, root, local, deadline, source, run_id="maps01", rate=0.0):
     previous = "2c578bcb18323c80a2835b2a6904d4d701962cf7653890b7e424adcf6d081634"
     probe_payload = "efbd999b7a78658faf694ff0c9547224ffe7340c571265c88c81bf0230b6414d"
     fp32_payload = "445c236e2edc78cf0e3368309175e31445311ab60380fffd9fd2ffe82a024849"
-    if ready["source"] not in (source, previous, probe_payload, fp32_payload):
+    g4_payload = "b4e503bd2bf7ee1f7fcc0d5d50965a296f56b687de656b765823249e2af1a3fa"
+    if ready["source"] not in (source, previous, probe_payload, fp32_payload, g4_payload):
         raise ValueError("Run the matching maps_prepare notebook")
     out = bank.parent / "runs" / run_id
     out.mkdir(parents=True, exist_ok=True)

@@ -1,11 +1,21 @@
 # OpenAerialAI
 
+## Router V2 and Champions
+
+After Smart02, [prepare on CPU](notebooks/champions_prepare.ipynb) and run
+[Router V2 followed by Champions](notebooks/champions_queue.ipynb) on one L4,
+A100 or G4. The queue retains the best training weights for each new seed.
+See the [run guide](docs/CHAMPIONS.md).
+
 ## Sensors · SAR, thermal and satellite time series
 
 [Prepare data on CPU](notebooks/sensors_prepare.ipynb), then run the
 [resumable L4/A100/G4 queue](notebooks/sensors_queue.ipynb). Three small
 specialists per family train from scratch in sequence. See the
 [run guide, data sources and limitations](docs/SENSORS.md).
+
+For Kaggle, use [Sensors CPU](notebooks/kaggle_sensors_prepare.ipynb) and
+[Sensors T4 x2](notebooks/kaggle_sensors_queue.ipynb) with private outputs.
 
 ## Maps · segmentation and object detection
 

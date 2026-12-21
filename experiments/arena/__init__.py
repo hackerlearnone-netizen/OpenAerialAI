@@ -167,8 +167,6 @@ def execute(out, profile, deadline, get_data, trial):
                     print(name, key, flush=True)
                     write(result, trial(key, dest, data, labels, task, method, seed))
                 rows[key] = load(result)
-                # Only the current trial needs its best checkpoint for recovery.
-                (dest / "best.safetensors").unlink(missing_ok=True)
                 write(
                     out / "progress.json",
                     dict(profile=profile, panel=name, finished=list(rows), total=len(keys)),
@@ -209,7 +207,8 @@ PROBE_SOURCE = "68e3228183232454be24b0669cdf6eee46a51e8eb2eccb7714f73781bc2e6e68
 
 
 FP32_SOURCE = "34186d527b20417a141ad7690d33f6b3e7df87d8369507a98a47a4eb5b11ba9e"
-RESUMABLE_SOURCES = (SMART02_SOURCE, PROBE_SOURCE, FP32_SOURCE)
+G4_SOURCE = "5efe21b6e75e60cdde7f20786613f6db91a49000527aa63bbab39c463379d34c"
+RESUMABLE_SOURCES = (SMART02_SOURCE, PROBE_SOURCE, FP32_SOURCE, G4_SOURCE)
 
 
 def resume_compatible(old, current):
