@@ -9,8 +9,15 @@ automatically promotes candidates within an estimated 80 CU budget.
 Choose `screen` separately for the wider fixed benchmark.
 Results are pending. Public dataset splits and local adaptations are identified separately.
 
-## H through L · one L4 or A100, 90 minutes per session
+## H through L · one L4 or A100, 90 minutes per session (measured)
 
+See the [measured `hl01` results](docs/COLAB_RESULTS_HL_2026-12-21.md) and
+[summary JSON](results/hl_2026-12-21_summary.json) (`H` `TerraMind Base aug2` **`0.9919 ± 0.0007`**, peak **`0.9924`**;
+`I` `base-partial` `0.9508` / `large-lora` `0.9487`;
+`J` conditional 3-expert **`0.9648`** at `6.23 s/1k`;
+`K-aid` zero-shot router `0.8967` / linear probe **`0.9620`**;
+`K-benv2` `0.5690` macro AP / `0.6552` micro F1;
+`L-land` `0.2064` mIoU; `L-burn` **`0.8426` mIoU / `0.9098` Dice**).
 After [D–G results](docs/COLAB_RESULTS_DG_2026-12-20.md), use
 [CPU preparation](notebooks/hl_prepare.ipynb) and the [serial queue](notebooks/hl_queue.ipynb).
 Read the [run guide](docs/HL.md) for the data, models, budget and resume procedure.
