@@ -1,5 +1,12 @@
 # OpenAerialAI
 
+## Sensors · SAR, thermal and satellite time series
+
+[Prepare data on CPU](notebooks/sensors_prepare.ipynb), then run the
+[resumable L4/A100/G4 queue](notebooks/sensors_queue.ipynb). Three small
+specialists per family train from scratch in sequence. See the
+[run guide, data sources and limitations](docs/SENSORS.md).
+
 ## Maps · segmentation and object detection
 
 [CPU preparation](notebooks/maps_prepare.ipynb) and the independent

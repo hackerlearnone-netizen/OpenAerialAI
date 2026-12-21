@@ -41,9 +41,9 @@ PAUSABLE = """    # Use a separate process group so a single cell interrupt can 
 """
 
 
-def build(train, *, hl=False, arena=False, maps=False):
-    hl = hl or arena or maps
-    series = "maps" if maps else "arena" if arena else "H-L" if hl else "D-G"
+def build(train, *, hl=False, arena=False, maps=False, sensors=False):
+    hl = hl or arena or maps or sensors
+    series = "sensors" if sensors else "maps" if maps else "arena" if arena else "H-L" if hl else "D-G"
     job = series if train else "prepare"
     action = series if train else "prepare-" + series
     intro = f"""# OpenAerialAI · {"D → E → F → G on one L4" if train else "CPU preparation for D through G"}
@@ -149,7 +149,39 @@ expected={action!r}
         pins += ["pycocotools==2.0.11"]
         if not train:
             pins += ["rasterio>=1.4.3"]
-    if hl and train:
+    entry = ENTRY
+    if sensors:
+        # These models train from scratch without the TerraMind runtime.
+        entry = """from importlib.metadata import version
+from pathlib import Path
+import json, sys
+a = json.load(sys.stdin)
+if any(version(k) != v for k, v in a.pop("versions").items()):
+    raise RuntimeError("Runtime Torch or torchvision changed during setup.")
+a["root"], a["local"] = Path(a["root"]), Path(a["local"])
+from sensors import run
+run(**a)
+"""
+        intro = (
+            intro.replace("H → I → J → K → L", "SAR → thermal → temporal")
+            .replace("H through L", "Sensors")
+            .replace("HL.md", "SENSORS.md")
+            .replace("15 GB", "3 GB")
+            .replace("either GPU", "any supported GPU")
+        )
+        intro += " Independent pilot. No Smart budget or previous data cache required."
+        settings = settings.replace("hl01", "sensors01")
+        ready = READY.splitlines(keepends=True)[0] + """    if TRAIN and not (root/"sensors-v1/data/ready.json").is_file():
+        raise RuntimeError("Complete sensors_prepare on CPU first.")
+"""
+        args = args.replace("hl-v1", "sensors-v1")
+        if train:
+            args = args.replace("deadline-60", "deadline-min(120, MINUTES*15)")
+        pins = ["safetensors==0.8.0", "pillow>=10", "scikit-learn>=1.5", "numpy>=1.26"]
+        if not train:
+            pins += ["rasterio>=1.4.3"]
+            args += '    run_dir = root/"sensors-v1"/"data"\n'
+    if (hl and train) or sensors:
         code += (ROOT / "tools" / "colab_child.py").read_text(encoding="utf-8") + "\n"
         args = args.replace('print("Private results",root/', 'run_dir = root/').replace(
             '/RUN_ID,flush=True)', '/RUN_ID\n        print("Private results",run_dir,flush=True)'
@@ -157,7 +189,9 @@ expected={action!r}
     code += launcher(
         snapshot(
             [ROOT / "src", ROOT / "experiments"],
-            extra=("hl", "arena", "maps")
+            extra=("hl", "arena", "sensors")
+            if sensors
+            else ("hl", "arena", "maps")
             if maps
             else ("hl", "arena")
             if arena
@@ -166,7 +200,7 @@ expected={action!r}
             else (),
         ),
         pins,
-        ENTRY.replace(
+        entry.replace(
             "from openaerialai_studies import run",
             "from maps import run"
             if maps
@@ -181,14 +215,15 @@ expected={action!r}
         bootstrap=BOOTSTRAP,
     )
     if hl and train:
-        devices = "('L4','A100','G4')" if arena or maps else "('L4','A100')"
-        if arena or maps:
+        devices = "('L4','A100','G4')" if arena or maps or sensors else "('L4','A100')"
+        if arena or maps or sensors:
             intro = intro.replace("one L4 or A100", "one L4, A100 or G4")
         code = code.replace("GPU='L4' if TRAIN else 'CPU'", f"GPU={devices}")
         code = code.replace(
             "if not gpu_matches(GPU, torch.cuda.get_device_name(0)):",
             "if not any(gpu_matches(k, torch.cuda.get_device_name(0)) for k in GPU):",
         )
+    if (hl and train) or sensors:
         code = code.replace(
             '    run([python, "-c", CHILD], input=json.dumps(args), text=True)\n', PAUSABLE
         )
