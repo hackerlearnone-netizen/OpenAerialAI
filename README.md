@@ -1,5 +1,12 @@
 # OpenAerialAI
 
+## Sensors01 measured results and Sensors02
+
+All nine [Sensors01 fits](docs/KAGGLE_RESULTS_SENSORS01.md) finished on Kaggle.
+The [Sensors02 notebook](notebooks/kaggle_sensors02.ipynb) continues the saved
+weights on two T4s and compares validation-selected routing with individual
+experts. See the [input and resume guide](docs/SENSORS02.md).
+
 ## Router V2 and Champions
 
 After Smart02, [prepare on CPU](notebooks/champions_prepare.ipynb) and run

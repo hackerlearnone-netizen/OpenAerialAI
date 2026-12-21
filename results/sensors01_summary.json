@@ -1,0 +1,128 @@
+{
+  "run": "sensors01",
+  "platform": "Kaggle",
+  "identity": {
+    "source": "caf86e8d3f9e7e16e312cd4b6c0b13ce82c947e98ac331171a0e2818977c138e",
+    "ready": "cd93bc39eb0377fe5fa2df6e3a14f9f3e988e4fb0946e5392ba35995378e480d",
+    "torch": "2.11.0+cu130"
+  },
+  "tasks": {
+    "sar": {
+      "selected": "cnn",
+      "experts": {
+        "cnn": {
+          "validation_loss": 0.5680336356163025,
+          "epoch": 12,
+          "test": {
+            "accuracy": 0.7991120976692564,
+            "macro_f1": 0.7851014362805568
+          },
+          "sha256": "5a7904be6c537c17f1f2e13361bb6bd120e7d73c483e4fbb017a3bb64011c8fb"
+        },
+        "dilated": {
+          "validation_loss": 0.5947186350822449,
+          "epoch": 12,
+          "test": {
+            "accuracy": 0.7961524232334444,
+            "macro_f1": 0.7916694914231306
+          },
+          "sha256": "ae7a5cb474597b4d341c62175c3bbeb4e93deccfcf777e6fdc712ce0c6571bf4"
+        },
+        "residual": {
+          "validation_loss": 0.5767473578453064,
+          "epoch": 11,
+          "test": {
+            "accuracy": 0.7972623011468738,
+            "macro_f1": 0.7879259592673276
+          },
+          "sha256": "c06c3defc61b7553750b727bc22b0e40fcc9d719c83fd42e75c9213649640015"
+        }
+      }
+    },
+    "thermal": {
+      "selected": "dilated",
+      "experts": {
+        "residual": {
+          "validation_loss": 0.27981722354888916,
+          "epoch": 11,
+          "test": {
+            "macro_ap": 0.5938819665890163,
+            "ap": [
+              0.94172876225402,
+              0.8846932323005922,
+              0.40180798313437543,
+              0.14729788866707733
+            ]
+          },
+          "sha256": "4ede43922dc8479637dc4fd61fa1c7f78c87a365dcf46ef0c6b93d3726846c04"
+        },
+        "cnn": {
+          "validation_loss": 0.28629523515701294,
+          "epoch": 10,
+          "test": {
+            "macro_ap": 0.631978862120012,
+            "ap": [
+              0.9534649083264193,
+              0.9119908140609386,
+              0.5383661082178716,
+              0.12409361787481848
+            ]
+          },
+          "sha256": "dec94a132a5ca2cfcad204fd677e431e486d3b4ee85f57de47919c78c8000c7e"
+        },
+        "dilated": {
+          "validation_loss": 0.2564532458782196,
+          "epoch": 12,
+          "test": {
+            "macro_ap": 0.6394188761962807,
+            "ap": [
+              0.95828736633041,
+              0.9043660155449319,
+              0.5669317617207394,
+              0.12809036118904168
+            ]
+          },
+          "sha256": "3e4e6da3ba92c7d9c820ef1db3c09eeb71a0e39a0e5ca145b039f193bacd34d2"
+        }
+      }
+    },
+    "temporal": {
+      "selected": "conv1d",
+      "experts": {
+        "conv1d": {
+          "validation_loss": 0.9618402719497681,
+          "epoch": 12,
+          "test": {
+            "accuracy": 0.6683928571428571,
+            "macro_f1": 0.6595404458530392,
+            "unseen_n": 14047,
+            "unseen_accuracy": 0.6370755321420944
+          },
+          "sha256": "eed7f04a7d7ec953595603636168b2de6a9c551df13f62695856a95925e9f9fa"
+        },
+        "transformer": {
+          "validation_loss": 0.9990354180335999,
+          "epoch": 12,
+          "test": {
+            "accuracy": 0.634702380952381,
+            "macro_f1": 0.6157879114349639,
+            "unseen_n": 14047,
+            "unseen_accuracy": 0.5940770271232292
+          },
+          "sha256": "abc87ba1ade47f08ef75a4a7eba3f700becae3cb8763ea427e6e1afff5bc3a93"
+        },
+        "gru": {
+          "validation_loss": 1.2688910961151123,
+          "epoch": 12,
+          "test": {
+            "accuracy": 0.5700595238095238,
+            "macro_f1": 0.5557642974223082,
+            "unseen_n": 14047,
+            "unseen_accuracy": 0.5329963693315298
+          },
+          "sha256": "21dd6e630bc71934fe7d0df653a831d8b6e513b76ec914ba040f77ee3c04f9a0"
+        }
+      }
+    }
+  }
+}
