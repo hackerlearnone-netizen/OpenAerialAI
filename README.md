@@ -15,14 +15,20 @@ VisDrone-DET, then reuse H–L Burn Scars when available. See the
 [run guide, evaluation protocol and inference example](docs/MAPS.md).
 Colab results are pending.
 
-## Open-weight benchmark queue
+## Open-weight benchmark queue (`smart02` measured)
 
+See the [measured `smart02` results](docs/COLAB_RESULTS_SMART02_2026-12-21.md),
+[full CSV](results/smart02_2026-12-21.csv) and [router bundle](results/smart02_2026-12-21_bundle.json)
+(`complete: true`, `60` panel dirs, **`30.854 / 80 CU`**;
+`ucmerced` **`0.9929`**, `ms13` `terra_base-lora` **`0.9911`**, `aid` router **`0.9890`**,
+`eurosat` router **`0.9865`**, `ms6` `prithvi_300-full` **`0.9837`**,
+`resisc45` router **`0.9649`**, `burn` `prithvi_300-full` **`0.8951` mIoU**, `benv2` `large-lora` **`0.6755` mAP**).
 Read the [protocol, prerequisites and model registry](docs/ARENA.md).
 Run [CPU preparation](notebooks/arena_prepare.ipynb) once, then the
 [L4, A100 or G4 queue](notebooks/arena_queue.ipynb). The default `smart` profile
 automatically promotes candidates within an estimated 80 CU budget.
 Choose `screen` separately for the wider fixed benchmark.
-Results are pending. Public dataset splits and local adaptations are identified separately.
+Public dataset splits and local adaptations are identified separately.
 
 ## H through L · one L4 or A100, 90 minutes per session (measured)
 
