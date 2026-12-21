@@ -149,15 +149,48 @@ def test_previous_manifest_only_reuses_inputs():
         prepared_identity(dict(old, source="unknown"), "new")
 
 
-def test_smart02_resume_migration():
-    from arena import prepared_identity, resume_compatible, SMART02_SOURCE
+@pytest.mark.parametrize("revision", ["SMART02_SOURCE", "PROBE_SOURCE"])
+def test_smart02_resume_migration(revision):
+    import arena
+    from arena import prepared_identity, resume_compatible
 
-    old = dict(source=SMART02_SOURCE, inputs={"land": "same"}, torch="2.14.1", gpu="NVIDIA L4")
+    old = dict(source=getattr(arena, revision), inputs={"land": "same"}, torch="2.14.1", gpu="NVIDIA L4")
     new = prepared_identity(dict(old, gpu="NVIDIA A100-SXM4-40GB"), "new")
     assert new["source"] == "new" and resume_compatible(old, new)
     assert not resume_compatible(old, dict(new, inputs={"land": "changed"}))
     assert not resume_compatible(old, dict(new, torch="2.15.0"))
     assert not resume_compatible(dict(old, source="unknown"), new)
+
+
+@pytest.mark.parametrize("method", ["frozen", "lora", "full"])
+def test_convnext_fp32_inside_amp(method):
+    from arena.models import RGBEncoder, FP32Linear, tune
+    from torch import nn
+
+    class Tiny(nn.Module):
+        pretrained_cfg = dict(mean=(0.5,) * 3, std=(0.25,) * 3)
+
+        def __init__(self):
+            super().__init__()
+            self.conv_dw = nn.Conv2d(3, 3, 3, groups=3)
+            self.fc1 = nn.Linear(3, 4)
+
+        def forward(self, x):
+            assert not torch.is_autocast_enabled("cpu")
+            return self.fc1(self.conv_dw(x).mean((2, 3)))
+
+    net = RGBEncoder("convnext_t", Tiny())
+    tune(net, method)
+    head = FP32Linear(4, 2)
+    with torch.autocast("cpu", dtype=torch.bfloat16):
+        features = net(torch.randint(256, (2, 3, 32, 32), dtype=torch.uint8))
+        logits = head(features)
+        assert features.dtype == logits.dtype == torch.float32
+        assert torch.is_autocast_enabled("cpu")
+        assert nn.Linear(4, 2)(features).dtype == torch.bfloat16
+    logits.sum().backward()
+    assert head.weight.grad is not None
+    assert any(p.grad is not None for p in net.parameters()) == (method != "frozen")
 
 
 def test_unsupported_convnext_probe_uses_only_verified_sizes():

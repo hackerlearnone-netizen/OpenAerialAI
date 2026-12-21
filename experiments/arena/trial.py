@@ -15,7 +15,7 @@ from openaerialai.tracks.prepare import digest
 from openaerialai_studies.public import classification
 
 from .batching import effective_batch
-from .models import MASKS, Patches, head, tune
+from .models import FP32Linear, MASKS, Patches, head, tune
 
 
 def score(p, y, labels):
@@ -39,17 +39,16 @@ def convnext_probe(model, x, folder, deadline):
         shape=list(sample.shape),
     )
     print("convnext_t GPU check", info, flush=True)
-    for precision in ("fp32", "bf16"):
-        check(deadline)
-        print("convnext_t forward", precision, flush=True)
-        with torch.autocast("cuda", dtype=torch.bfloat16, enabled=precision == "bf16"):
-            logits = model(sample)
-        torch.cuda.synchronize()
-        if not torch.isfinite(logits).all():
-            raise FloatingPointError(f"Non-finite convnext_t logits in {precision}")
-        info[precision] = dict(dtype=str(logits.dtype), shape=list(logits.shape))
-        write(folder / "cuda_probe.json", info)
-    print("convnext_t both forwards passed", flush=True)
+    check(deadline)
+    print("convnext_t forward fp32 (BF16 disabled)", flush=True)
+    with torch.autocast("cuda", enabled=False):
+        logits = model(sample)
+    torch.cuda.synchronize()
+    if logits.dtype != torch.float32 or not torch.isfinite(logits).all():
+        raise FloatingPointError("Invalid convnext_t FP32 logits")
+    info["fp32"] = dict(dtype=str(logits.dtype), shape=list(logits.shape))
+    write(folder / "cuda_probe.json", info)
+    print("convnext_t FP32 check passed", flush=True)
 
 
 def fit(net, width, data, task, labels, method, seed, folder, deadline, rate, *, auto=None):
@@ -62,7 +61,8 @@ def fit(net, width, data, task, labels, method, seed, folder, deadline, rate, *,
         net = Patches(net, task)
     torch.manual_seed(seed)
     tune(net, method)
-    linear = head(width, len(labels), dense).to(device)
+    fp32 = getattr(net, "key", None) == "convnext_t"
+    linear = (FP32Linear(width, len(labels)) if fp32 else head(width, len(labels), dense)).to(device)
     model = nn.Sequential(net, linear).eval()
     frozen = method == "frozen"
     config = dict(
@@ -89,7 +89,7 @@ def fit(net, width, data, task, labels, method, seed, folder, deadline, rate, *,
             return auto.predict("inference", module, images)
         return predict(module, images, deadline, batch)
 
-    trace = auto is not None and getattr(net, "key", None) == "convnext_t" and x.is_cuda
+    trace = auto is not None and fp32 and x.is_cuda
     if trace:
         convnext_probe(model, x, folder, deadline)
     if auto:
@@ -186,6 +186,7 @@ def fit(net, width, data, task, labels, method, seed, folder, deadline, rate, *,
         test=result,
         fit=report,
         inference_batch=auto.report["inference"] if auto else batch,
+        precision="fp32" if fp32 or not x.is_cuda else "bf16_autocast",
         params=sum(p.numel() for p in model.parameters()),
         trainable=sum(p.numel() for p in model.parameters() if p.requires_grad),
         seconds_per_1000=sec,

@@ -33,12 +33,28 @@ class RGBEncoder(nn.Module):
         self.key = key
 
     def forward(self, x):
+        # L4 with cuDNN 92400 rejects ConvNeXt's BF16 depthwise convolution.
+        # Keep this boundary inside the generic AMP loops, including frozen extraction.
+        if self.key == "convnext_t":
+            with torch.autocast(x.device.type, enabled=False):
+                return self._encode(x.float())
+        return self._encode(x)
+
+    def _encode(self, x):
         x = F.interpolate(x.float(), 224, mode="bilinear", align_corners=False)
         if self.key not in TIMM:
             return aerial_features(self.key, self.net, x)
         cfg = self.net.pretrained_cfg
         mean, std = (x.new_tensor(cfg[k])[None, :, None, None] for k in ("mean", "std"))
         return F.normalize(self.net((x / 255 - mean) / std).float(), dim=1)
+
+
+class FP32Linear(nn.Linear):
+    """Keep the same state keys even when training the frozen-feature head separately."""
+
+    def forward(self, x):
+        with torch.autocast(x.device.type, enabled=False):
+            return super().forward(x.float())
 
 
 def encoder(root, key, deadline):

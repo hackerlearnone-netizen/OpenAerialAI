@@ -205,12 +205,12 @@ def execute(out, profile, deadline, get_data, trial):
 
 
 SMART02_SOURCE = "b10e0f2b2db306b6682b74849a1470ddd11850045ce4fa273b6c1fe3ff14d5a8"
+PROBE_SOURCE = "68e3228183232454be24b0669cdf6eee46a51e8eb2eccb7714f73781bc2e6e68"
 
 
 def resume_compatible(old, current):
-    # Only diagnostics and physical probe handling changed. Keep all input,
-    # Torch version and hardware checks, including for this migration.
-    if old.get("source") == SMART02_SOURCE:
+    # The ConvNeXt FP32 fix preserves tensor keys, optimizer state and splits.
+    if old.get("source") in (SMART02_SOURCE, PROBE_SOURCE):
         old = dict(old, source=current["source"])
     return compatible(old, current)
 
@@ -219,7 +219,7 @@ def prepared_identity(ready, source):
     # c76b55e uses the same prepared tensors and weights. Keep training IDs
     # tied to the executing snapshot even when reusing its CPU manifest.
     previous = "457ca7b24810f436ac176ed64a095ae94550659c969c001dc59f0a2813f26c55"
-    if ready["source"] not in (source, previous, SMART02_SOURCE):
+    if ready["source"] not in (source, previous, SMART02_SOURCE, PROBE_SOURCE):
         raise ValueError("Run matching CPU preparation.")
     return dict(ready, source=source)
 
