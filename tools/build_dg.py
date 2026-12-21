@@ -41,9 +41,12 @@ PAUSABLE = """    # Use a separate process group so a single cell interrupt can 
 """
 
 
-def build(train, *, hl=False, arena=False, maps=False, sensors=False, champions=False):
+def build(train, *, hl=False, arena=False, maps=False, maps23=False, sensors=False, champions=False):
+    maps = maps or maps23
     hl = hl or arena or maps or sensors or champions
     series = "champions" if champions else "sensors" if sensors else "maps" if maps else "arena" if arena else "H-L" if hl else "D-G"
+    if maps23:
+        series = "maps23"
     job = series if train else "prepare"
     action = series if train else "prepare-" + series
     intro = f"""# OpenAerialAI · {"D → E → F → G on one L4" if train else "CPU preparation for D through G"}
@@ -149,6 +152,16 @@ expected={action!r}
         pins += ["pycocotools==2.0.11"]
         if not train:
             pins += ["rasterio>=1.4.3"]
+    if maps23:
+        intro = (intro.replace("Segmentation and object detection", "Maps02 then Maps03")
+                 .replace("for Maps", "for Maps23").replace("MAPS.md", "MAPS23.md")
+                 .replace("20 GB", "10 GB"))
+        intro += " Requires the original Maps01 Drive run and data."
+        settings = settings.replace("maps01", "maps23")
+        ready = ready.replace("maps-v1", "maps23-v1").replace("maps_prepare", "maps23_prepare")
+        args = args.replace("maps-v1", "maps23-v1").replace("min(150,", "min(240,")
+        if not train:
+            args += '    run_dir = root/"maps23-v1"/"data"\n'
     if champions:
         intro = (
             intro.replace("H → I → J → K → L", "Router V2 → Champions")
@@ -197,7 +210,7 @@ run(**a)
         if not train:
             pins += ["rasterio>=1.4.3"]
             args += '    run_dir = root/"sensors-v1"/"data"\n'
-    if (hl and train) or sensors or champions:
+    if (hl and train) or sensors or champions or maps23:
         code += (ROOT / "tools" / "colab_child.py").read_text(encoding="utf-8") + "\n"
         args = args.replace('print("Private results",root/', 'run_dir = root/').replace(
             '/RUN_ID,flush=True)', '/RUN_ID\n        print("Private results",run_dir,flush=True)'
@@ -209,6 +222,8 @@ run(**a)
             if champions
             else ("hl", "arena", "sensors")
             if sensors
+            else ("hl", "arena", "maps", "maps23")
+            if maps23
             else ("hl", "arena", "maps")
             if maps
             else ("hl", "arena")
@@ -222,6 +237,8 @@ run(**a)
             "from openaerialai_studies import run",
             "from champions import run"
             if champions
+            else "from maps23 import run"
+            if maps23
             else "from maps import run"
             if maps
             else "from arena import run"
@@ -236,14 +253,16 @@ run(**a)
     )
     if hl and train:
         devices = "('L4','A100','G4')" if champions or arena or maps or sensors else "('L4','A100')"
-        if champions or arena or maps or sensors:
+        if maps23:
+            devices = "('L4','A100')"
+        elif champions or arena or maps or sensors:
             intro = intro.replace("one L4 or A100", "one L4, A100 or G4")
         code = code.replace("GPU='L4' if TRAIN else 'CPU'", f"GPU={devices}")
         code = code.replace(
             "if not gpu_matches(GPU, torch.cuda.get_device_name(0)):",
             "if not any(gpu_matches(k, torch.cuda.get_device_name(0)) for k in GPU):",
         )
-    if (hl and train) or sensors or champions:
+    if (hl and train) or sensors or champions or maps23:
         code = code.replace(
             '    run([python, "-c", CHILD], input=json.dumps(args), text=True)\n', PAUSABLE
         )

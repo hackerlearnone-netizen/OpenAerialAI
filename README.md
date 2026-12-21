@@ -1,5 +1,11 @@
 # OpenAerialAI
 
+## Maps01 results and Maps02 through Maps03
+
+Read the [Maps01 measurements](docs/COLAB_RESULTS_MAPS01.md) and the
+[continuation guide](docs/MAPS23.md). Run [CPU preparation](https://colab.research.google.com/github/hackerlearnone-netizen/OpenAerialAI/blob/main/notebooks/maps23_prepare.ipynb)
+before the [L4 or A100 queue](https://colab.research.google.com/github/hackerlearnone-netizen/OpenAerialAI/blob/main/notebooks/maps23_queue.ipynb).
+
 ## Sensors03 results and Sensors05
 
 The [Sensors03 report](docs/KAGGLE_RESULTS_SENSORS03.md) covers all nine measured
