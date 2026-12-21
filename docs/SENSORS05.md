@@ -1,0 +1,15 @@
+# Sensors05 on Kaggle
+
+[Download the notebook](https://raw.githubusercontent.com/hackerlearnone-netizen/OpenAerialAI/main/notebooks/kaggle_sensors05.ipynb) and import it privately. Sensors04 is independent and can keep running.
+
+1. Attach **both** original private Sensors03 outputs via Add Input. The CPU output must contain the original sensors03-data/ready.json and tensors. The training output must contain sensors03-kaggle/weights.json and the 42 subdirectories including fit.json and best.safetensors. Attach each only once. No new CPU preparation is needed.
+2. Select T4 x2. Enable Internet for the first run to download the [ImageNet ResNet18 weights](https://download.pytorch.org/models/resnet18-f37072fd.pth) (about 47 MB, SHA-256 checked). Review the [data terms](SENSORS34.md) and model terms. Set REVIEWED = True and run all. MINUTES defaults to 90 per session, adjustable from 5 to 360. This is a soft time limit.
+3. To pause, interrupt the running cell once and wait for both workers to exit, or wait for the timer. Checkpoints include optimizer, model, RNG, sample order, next row and best state. Training saves each epoch and after roughly two minutes between updates. A forced session shutdown can lose unsaved work. Validation or prediction may repeat.
+4. In the same session rerun the cells. Before leaving, **save the actual working files privately**. In another session attach the two original inputs plus the latest trusted Sensors05 output, use the same notebook and Torch version and set RESUME_FROM_PRIVATE_OUTPUT = True. This copies the saved output to writable storage. Completed fits are checked and skipped.
+5. Keep the entire /kaggle/working/sensors05-kaggle directory. Look for both lane files marked complete, weights.json and summary.json. Each seed/task/model has full epoch snapshots, best.safetensors, resume.pt, fit.json, pred.safetensors and result.json. Allow several GB for snapshots. Keep the original Sensors03 outputs too. Share only summary.json for analysis.
+
+## Protocol
+
+Two independent queues cover 21 fits. Seeds 42, 137 and 2026 each start from the same six [Sensors03](KAGGLE_RESULTS_SENSORS03.md) checkpoints (three LiDAR and three PAN) with fresh AdamW state. A separate PAN control adapts the last ResNet18 block and classifier, with a summed single-channel stem and fixed batch statistics. Only the six continuation runs per seed can select epoch zero. The control starts with a new classifier.
+
+Train up to 15 additional epochs with patience six, using inverse square root training frequencies capped at a 4x ratio. PAN uses random horizontal flips. No LiDAR point reordering is applied. The highest validation macro F1 selects the checkpoint and one model per family per seed. Ties keep the first. The summary reports test confusion matrices (true rows), recalls in label order, mean and sample standard deviation, and differences from the single-seed Sensors03 router in fractional units. Check ground and water recall alongside macro F1. Repeated starts measure continuation variability on the same data. For independent confirmation reserve new sites.

@@ -1,0 +1,730 @@
+{
+  "cpu_source": "a76c8c311bcb1a75d59f1e61036ba8135c36d2a903eb5e6ab135c5deb7f0ec3c",
+  "tasks": {
+    "hyper": {
+      "metric": "accuracy",
+      "stats": {
+        "mlp": {
+          "mean": 0.928478697037649,
+          "sd": null
+        },
+        "spectral": {
+          "mean": 0.8667532160981942,
+          "sd": null
+        },
+        "wide": {
+          "mean": 0.9074707895668594,
+          "sd": null
+        },
+        "router": {
+          "mean": 0.9309571580313939,
+          "sd": null
+        }
+      },
+      "runs": {
+        "42": {
+          "mlp": {
+            "test": {
+              "accuracy": 0.928478697037649,
+              "macro_f1": 0.9084029625903588
+            },
+            "epoch": 20,
+            "validation": 0.11538408696651459,
+            "sha256": "2f2c0f3fe532bd0350e528c16ef703eb4a82697ae5c71d3419bb884623e2d22c",
+            "predictions": "d1773b4a5d7f0951af7ce34117dce8a7286a9d777e217ed20370240fe552335c",
+            "confusion": [
+              [
+                933,
+                0,
+                2,
+                0,
+                0,
+                1,
+                3,
+                7,
+                0
+              ],
+              [
+                0,
+                4139,
+                0,
+                42,
+                0,
+                64,
+                0,
+                1,
+                0
+              ],
+              [
+                34,
+                0,
+                503,
+                0,
+                0,
+                0,
+                0,
+                70,
+                0
+              ],
+              [
+                0,
+                19,
+                0,
+                396,
+                0,
+                3,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                336,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                94,
+                0,
+                1,
+                0,
+                616,
+                0,
+                6,
+                0
+              ],
+              [
+                97,
+                0,
+                0,
+                0,
+                0,
+                0,
+                313,
+                0,
+                0
+              ],
+              [
+                74,
+                3,
+                78,
+                0,
+                0,
+                7,
+                0,
+                491,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                140
+              ]
+            ]
+          },
+          "spectral": {
+            "test": {
+              "accuracy": 0.8667532160981942,
+              "macro_f1": 0.8153091762483083
+            },
+            "epoch": 20,
+            "validation": 0.22815299034118652,
+            "sha256": "54d40e201f9078b51531448fa99876721d7f180d2f89f3b70164213966076b31",
+            "predictions": "0630eb898944bbfda51f3d2a420a0168ec16114eb64aaae6ecd006370cd38dfa",
+            "confusion": [
+              [
+                922,
+                1,
+                8,
+                0,
+                0,
+                6,
+                1,
+                8,
+                0
+              ],
+              [
+                0,
+                4110,
+                3,
+                31,
+                0,
+                101,
+                0,
+                1,
+                0
+              ],
+              [
+                82,
+                0,
+                450,
+                0,
+                0,
+                0,
+                0,
+                75,
+                0
+              ],
+              [
+                0,
+                46,
+                0,
+                370,
+                0,
+                2,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                336,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                306,
+                0,
+                3,
+                0,
+                390,
+                0,
+                18,
+                0
+              ],
+              [
+                280,
+                0,
+                0,
+                0,
+                0,
+                0,
+                130,
+                0,
+                0
+              ],
+              [
+                53,
+                3,
+                91,
+                0,
+                0,
+                10,
+                0,
+                496,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                140
+              ]
+            ]
+          },
+          "wide": {
+            "test": {
+              "accuracy": 0.9074707895668594,
+              "macro_f1": 0.8875691048876493
+            },
+            "epoch": 20,
+            "validation": 0.16991472244262695,
+            "sha256": "b00b3d8b0af4994ff2b8b0fef9e6f76d581360d10ad71732141205eb771e0d4d",
+            "predictions": "d93ab416332e1a54e9e5b3ada7bc2da862c4f4e5c069f2877961d6ced52dfd3f",
+            "confusion": [
+              [
+                897,
+                1,
+                10,
+                0,
+                0,
+                4,
+                18,
+                16,
+                0
+              ],
+              [
+                0,
+                4084,
+                2,
+                40,
+                0,
+                119,
+                0,
+                1,
+                0
+              ],
+              [
+                42,
+                0,
+                488,
+                0,
+                0,
+                0,
+                1,
+                76,
+                0
+              ],
+              [
+                0,
+                23,
+                0,
+                394,
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                336,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                2,
+                178,
+                0,
+                1,
+                0,
+                528,
+                0,
+                8,
+                0
+              ],
+              [
+                112,
+                0,
+                0,
+                0,
+                0,
+                0,
+                298,
+                0,
+                0
+              ],
+              [
+                30,
+                2,
+                87,
+                0,
+                0,
+                10,
+                0,
+                524,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                140
+              ]
+            ]
+          },
+          "router": {
+            "order": [
+              "mlp",
+              "wide"
+            ],
+            "weights": [
+              2,
+              1
+            ],
+            "threshold": 0.8,
+            "calls": [
+              8473,
+              1131
+            ],
+            "test": {
+              "accuracy": 0.9309571580313939,
+              "macro_f1": 0.9102200083078008
+            }
+          }
+        }
+      },
+      "labels": [
+        "Asphalt",
+        "Meadows",
+        "Gravel",
+        "Trees",
+        "Painted metal sheets",
+        "Bare soil",
+        "Bitumen",
+        "Self-blocking bricks",
+        "Shadows"
+      ],
+      "counts": {
+        "train": 29626,
+        "validation": 4677,
+        "test": 8473
+      },
+      "support": {
+        "train": [
+          4489,
+          12613,
+          1326,
+          1976,
+          839,
+          4247,
+          758,
+          2694,
+          684
+        ],
+        "validation": [
+          1196,
+          1790,
+          166,
+          670,
+          170,
+          65,
+          162,
+          335,
+          123
+        ],
+        "test": [
+          946,
+          4246,
+          607,
+          418,
+          336,
+          717,
+          410,
+          653,
+          140
+        ]
+      }
+    },
+    "lidar": {
+      "metric": "accuracy",
+      "stats": {
+        "pointnet": {
+          "mean": 0.8698249993361128,
+          "sd": null
+        },
+        "local": {
+          "mean": 0.8812969700188544,
+          "sd": null
+        },
+        "flat": {
+          "mean": 0.847199723822928,
+          "sd": null
+        },
+        "router": {
+          "mean": 0.8698249993361128,
+          "sd": null
+        }
+      },
+      "runs": {
+        "42": {
+          "pointnet": {
+            "test": {
+              "accuracy": 0.8698249993361128,
+              "macro_f1": 0.6279368670660664
+            },
+            "epoch": 20,
+            "validation": 0.017435956746339798,
+            "sha256": "f6f621d8e98c182d2f14e43752cff629cae52eb712e57118608c34cea096c6b3",
+            "predictions": "f37727af17d4fde32d92394fc2b4cbcfb367bb63ffacb4bbb38f916aafb4c266",
+            "confusion": [
+              [
+                31559,
+                278
+              ],
+              [
+                4624,
+                1196
+              ]
+            ]
+          },
+          "local": {
+            "test": {
+              "accuracy": 0.8812969700188544,
+              "macro_f1": 0.6880406989943099
+            },
+            "epoch": 20,
+            "validation": 0.02116607129573822,
+            "sha256": "dd4958f68cdc95adaab67588ffc652c3fc26f506a09b3391e2ada441dd10097e",
+            "predictions": "de6e7de797431c9b4b797e3eaa9fdf66f459d38c6efdfd7202a513a6cc774fc5",
+            "confusion": [
+              [
+                31413,
+                424
+              ],
+              [
+                4046,
+                1774
+              ]
+            ]
+          },
+          "flat": {
+            "test": {
+              "accuracy": 0.847199723822928,
+              "macro_f1": 0.48339362233065475
+            },
+            "epoch": 5,
+            "validation": 0.1215541735291481,
+            "sha256": "cd2e95852e1a2277ee7028ead62cb3a08dea75bd6e98b80ffde42c6f0266623c",
+            "predictions": "3d1b4d3a843107aeab1e9d06fcb57d77dc2ce2d26ef2f26de365b43889e7fae0",
+            "confusion": [
+              [
+                31752,
+                85
+              ],
+              [
+                5669,
+                151
+              ]
+            ]
+          },
+          "router": {
+            "order": [
+              "pointnet"
+            ],
+            "weights": [
+              1
+            ],
+            "threshold": 0.0,
+            "calls": [
+              37657
+            ],
+            "test": {
+              "accuracy": 0.8698249993361128,
+              "macro_f1": 0.6279368670660664
+            }
+          }
+        }
+      },
+      "labels": [
+        "other",
+        "ground"
+      ],
+      "counts": {
+        "train": 65271,
+        "validation": 16319,
+        "test": 37657
+      },
+      "support": {
+        "train": [
+          59255,
+          6016
+        ],
+        "validation": [
+          14946,
+          1373
+        ],
+        "test": [
+          31837,
+          5820
+        ]
+      }
+    },
+    "pan": {
+      "metric": "accuracy",
+      "stats": {
+        "cnn": {
+          "mean": 0.7280701754385965,
+          "sd": null
+        },
+        "residual": {
+          "mean": 0.5555555555555556,
+          "sd": null
+        },
+        "dilated": {
+          "mean": 0.6842105263157895,
+          "sd": null
+        },
+        "router": {
+          "mean": 0.7280701754385965,
+          "sd": null
+        }
+      },
+      "runs": {
+        "42": {
+          "cnn": {
+            "test": {
+              "accuracy": 0.7280701754385965,
+              "macro_f1": 0.7233949248147115
+            },
+            "epoch": 19,
+            "validation": 0.09200531244277954,
+            "sha256": "9d20b87daab515c400a1756ba95a0287853c0a6961d0069f22d98e2181139c31",
+            "predictions": "fa67cb8829671b77902364512f6e8d19344801a852ea70cb108f9fb9768de640",
+            "confusion": [
+              [
+                53,
+                7,
+                59
+              ],
+              [
+                0,
+                86,
+                6
+              ],
+              [
+                0,
+                21,
+                110
+              ]
+            ]
+          },
+          "residual": {
+            "test": {
+              "accuracy": 0.5555555555555556,
+              "macro_f1": 0.5512952777292747
+            },
+            "epoch": 19,
+            "validation": 0.11415092647075653,
+            "sha256": "b6708d5c256aef728f7e3d1c61b586489be63e9852280e1caedd8bfe7d3df3e1",
+            "predictions": "53d66dc8881c5de2428946d691c58a9fb66f87ee41d626db58bd92c457cf5d73",
+            "confusion": [
+              [
+                47,
+                30,
+                42
+              ],
+              [
+                0,
+                89,
+                3
+              ],
+              [
+                0,
+                77,
+                54
+              ]
+            ]
+          },
+          "dilated": {
+            "test": {
+              "accuracy": 0.6842105263157895,
+              "macro_f1": 0.6734928735602085
+            },
+            "epoch": 19,
+            "validation": 0.10393412411212921,
+            "sha256": "52ee7b87b28c5c6b5332ded1dbdef90e8cb1e734565ec1b8f363a93a0e9d155e",
+            "predictions": "dc5ce9fc04c70cb61793689786829ad00cffc3f037d1dc97bac1a8f625001e7a",
+            "confusion": [
+              [
+                43,
+                7,
+                69
+              ],
+              [
+                0,
+                88,
+                4
+              ],
+              [
+                0,
+                28,
+                103
+              ]
+            ]
+          },
+          "router": {
+            "order": [
+              "cnn"
+            ],
+            "weights": [
+              1
+            ],
+            "threshold": 0.0,
+            "calls": [
+              342
+            ],
+            "test": {
+              "accuracy": 0.7280701754385965,
+              "macro_f1": 0.7233949248147115
+            }
+          }
+        }
+      },
+      "labels": [
+        "water",
+        "urban",
+        "vegetation"
+      ],
+      "counts": {
+        "train": 331,
+        "validation": 74,
+        "test": 342
+      },
+      "support": {
+        "train": [
+          167,
+          92,
+          72
+        ],
+        "validation": [
+          37,
+          18,
+          19
+        ],
+        "test": [
+          119,
+          92,
+          131
+        ]
+      }
+    }
+  },
+  "weights": {
+    "42/hyper/mlp/best.safetensors": "2f2c0f3fe532bd0350e528c16ef703eb4a82697ae5c71d3419bb884623e2d22c",
+    "42/hyper/spectral/best.safetensors": "54d40e201f9078b51531448fa99876721d7f180d2f89f3b70164213966076b31",
+    "42/hyper/wide/best.safetensors": "b00b3d8b0af4994ff2b8b0fef9e6f76d581360d10ad71732141205eb771e0d4d",
+    "42/lidar/pointnet/best.safetensors": "f6f621d8e98c182d2f14e43752cff629cae52eb712e57118608c34cea096c6b3",
+    "42/lidar/local/best.safetensors": "dd4958f68cdc95adaab67588ffc652c3fc26f506a09b3391e2ada441dd10097e",
+    "42/lidar/flat/best.safetensors": "cd2e95852e1a2277ee7028ead62cb3a08dea75bd6e98b80ffde42c6f0266623c",
+    "42/pan/cnn/best.safetensors": "9d20b87daab515c400a1756ba95a0287853c0a6961d0069f22d98e2181139c31",
+    "42/pan/residual/best.safetensors": "b6708d5c256aef728f7e3d1c61b586489be63e9852280e1caedd8bfe7d3df3e1",
+    "42/pan/dilated/best.safetensors": "52ee7b87b28c5c6b5332ded1dbdef90e8cb1e734565ec1b8f363a93a0e9d155e"
+  },
+  "lanes": [
+    {
+      "complete": true,
+      "done": 5,
+      "total": 5
+    },
+    {
+      "complete": true,
+      "done": 4,
+      "total": 4
+    }
+  ],
+  "cpu_sha256": "791696c3020949fbe105ab43ee81082018aa0a4070eb49f4e361659bbc748771"
+}

@@ -1,5 +1,11 @@
 # OpenAerialAI
 
+## Sensors03 results and Sensors05
+
+The [Sensors03 report](docs/KAGGLE_RESULTS_SENSORS03.md) covers all nine measured
+fits. [Sensors05](docs/SENSORS05.md) reuses the two private Sensors03 outputs for
+LiDAR and panchromatic continuation on two T4s. [Import the Kaggle notebook](notebooks/kaggle_sensors05.ipynb).
+
 ## Sensors02 results and the next Kaggle runs
 
 The [measured Sensors02 report](docs/KAGGLE_RESULTS_SENSORS02.md) compares
