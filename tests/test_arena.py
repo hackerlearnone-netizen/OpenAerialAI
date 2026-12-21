@@ -22,7 +22,7 @@ def test_snapshot(train, name):
         exec(code, env)
     assert "from arena import run" in code and "--seed" in code
     if train:
-        assert env["GPU"] == ("L4", "A100") and env["MINUTES"] == 90
+        assert env["GPU"] == ("L4", "A100", "G4") and env["MINUTES"] == 90
         assert "HL_PAUSE" in code and "arena-v1/ready.json" in code
         assert env["PROFILE"] == "smart" and "profile=PROFILE" in code
         assert "settle_budget(*reservation" in code and "smart-budget.json" in code

@@ -24,10 +24,29 @@ def test_snapshot(name):
     assert "from maps import run" in code and "smart-budget" not in code
     assert "maps-v1/data/ready.json" in code and "pycocotools" in code
     if train:
-        assert env["GPU"] == ("L4", "A100") and env["RUN_ID"] == "maps01"
+        assert env["GPU"] == ("L4", "A100", "G4") and env["RUN_ID"] == "maps01"
         assert env["MINUTES"] == 90 and "HL_PAUSE" in code and "runtime.unassign()" in code
     else:
         assert "rasterio" in code and env["GPU"] == "CPU"
+
+
+def test_maps_g4_resume(tmp_path, monkeypatch, torch):
+    import maps
+
+    data = tmp_path / "maps-v1" / "data"
+    data.mkdir(parents=True)
+    ready = dict(source="445c236e2edc78cf0e3368309175e31445311ab60380fffd9fd2ffe82a024849")
+    maps.write(data / "ready.json", ready)
+    monkeypatch.setattr(torch.cuda, "device_count", lambda: 1)
+    devices = ["NVIDIA L4", "NVIDIA RTX PRO 6000 Blackwell Server Edition", "NVIDIA A100-SXM4-40GB"]
+    for name in devices:
+        monkeypatch.setattr(torch.cuda, "get_device_name", lambda index: name)
+        maps.run("maps", tmp_path, tmp_path, float("inf"), "new")
+    sessions = maps.load(data.parent / "runs" / "maps01" / "sessions.json")
+    assert [s["gpu"] for s in sessions] == devices
+    maps.write(data / "ready.json", dict(ready, land="changed"))
+    with pytest.raises(ValueError, match="Incompatible run ID"):
+        maps.run("maps", tmp_path, tmp_path, float("inf"), "new")
 
 
 @pytest.fixture

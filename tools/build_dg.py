@@ -181,7 +181,10 @@ expected={action!r}
         bootstrap=BOOTSTRAP,
     )
     if hl and train:
-        code = code.replace("GPU='L4' if TRAIN else 'CPU'", "GPU=('L4','A100')")
+        devices = "('L4','A100','G4')" if arena or maps else "('L4','A100')"
+        if arena or maps:
+            intro = intro.replace("one L4 or A100", "one L4, A100 or G4")
+        code = code.replace("GPU='L4' if TRAIN else 'CPU'", f"GPU={devices}")
         code = code.replace(
             "if not gpu_matches(GPU, torch.cuda.get_device_name(0)):",
             "if not any(gpu_matches(k, torch.cuda.get_device_name(0)) for k in GPU):",

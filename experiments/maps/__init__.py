@@ -4,7 +4,7 @@ import gc
 import re
 
 import torch
-from hl import compatible, supported
+from arena.hardware import compatible, supported
 from hl.checkpoint import Pause, check
 from hl.data import load, write
 
@@ -39,7 +39,7 @@ def run(job, root, local, deadline, source, run_id="maps01", rate=0.0):
             raise RuntimeError("Choose CPU")
         return prepare(root, local, deadline, source)
     if job != "maps" or torch.cuda.device_count() != 1 or not supported(torch.cuda.get_device_name(0)):
-        raise RuntimeError("Choose a single L4 or A100")
+        raise RuntimeError("Choose a single L4, A100 or G4")
     if not re.fullmatch(r"[A-Za-z0-9_-]{1,48}", run_id):
         raise ValueError("Invalid ID")
     bank = root / "maps-v1" / "data"
@@ -47,7 +47,8 @@ def run(job, root, local, deadline, source, run_id="maps01", rate=0.0):
     # Previous payload includes Arena modules. Maps does not use ConvNeXt probes.
     previous = "2c578bcb18323c80a2835b2a6904d4d701962cf7653890b7e424adcf6d081634"
     probe_payload = "efbd999b7a78658faf694ff0c9547224ffe7340c571265c88c81bf0230b6414d"
-    if ready["source"] not in (source, previous, probe_payload):
+    fp32_payload = "445c236e2edc78cf0e3368309175e31445311ab60380fffd9fd2ffe82a024849"
+    if ready["source"] not in (source, previous, probe_payload, fp32_payload):
         raise ValueError("Run the matching maps_prepare notebook")
     out = bank.parent / "runs" / run_id
     out.mkdir(parents=True, exist_ok=True)

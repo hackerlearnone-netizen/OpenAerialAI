@@ -149,17 +149,20 @@ def test_previous_manifest_only_reuses_inputs():
         prepared_identity(dict(old, source="unknown"), "new")
 
 
-@pytest.mark.parametrize("revision", ["SMART02_SOURCE", "PROBE_SOURCE"])
-def test_smart02_resume_migration(revision):
+@pytest.mark.parametrize("revision", ["SMART02_SOURCE", "PROBE_SOURCE", "FP32_SOURCE"])
+@pytest.mark.parametrize("gpu", ["NVIDIA A100-SXM4-40GB", "NVIDIA RTX PRO 6000 Blackwell Server Edition"])
+def test_smart02_resume_migration(revision, gpu):
     import arena
     from arena import prepared_identity, resume_compatible
 
     old = dict(source=getattr(arena, revision), inputs={"land": "same"}, torch="2.14.1", gpu="NVIDIA L4")
-    new = prepared_identity(dict(old, gpu="NVIDIA A100-SXM4-40GB"), "new")
+    new = prepared_identity(dict(old, gpu=gpu), "new")
     assert new["source"] == "new" and resume_compatible(old, new)
     assert not resume_compatible(old, dict(new, inputs={"land": "changed"}))
     assert not resume_compatible(old, dict(new, torch="2.15.0"))
     assert not resume_compatible(dict(old, source="unknown"), new)
+    assert not resume_compatible(old, dict(new, gpu="NVIDIA RTX 6000 Ada Generation"))
+    assert resume_compatible(new, dict(new, gpu="NVIDIA L4"))
 
 
 @pytest.mark.parametrize("method", ["frozen", "lora", "full"])

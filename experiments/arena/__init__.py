@@ -7,7 +7,7 @@ import statistics
 from collections import defaultdict
 
 import torch
-from hl import compatible, supported
+from arena.hardware import compatible, supported
 from hl.checkpoint import Pause, check
 from hl.data import load, write
 from hl.stages import cascade, choose
@@ -208,9 +208,13 @@ SMART02_SOURCE = "b10e0f2b2db306b6682b74849a1470ddd11850045ce4fa273b6c1fe3ff14d5
 PROBE_SOURCE = "68e3228183232454be24b0669cdf6eee46a51e8eb2eccb7714f73781bc2e6e68"
 
 
+FP32_SOURCE = "34186d527b20417a141ad7690d33f6b3e7df87d8369507a98a47a4eb5b11ba9e"
+RESUMABLE_SOURCES = (SMART02_SOURCE, PROBE_SOURCE, FP32_SOURCE)
+
+
 def resume_compatible(old, current):
     # The ConvNeXt FP32 fix preserves tensor keys, optimizer state and splits.
-    if old.get("source") in (SMART02_SOURCE, PROBE_SOURCE):
+    if old.get("source") in RESUMABLE_SOURCES:
         old = dict(old, source=current["source"])
     return compatible(old, current)
 
@@ -219,7 +223,7 @@ def prepared_identity(ready, source):
     # c76b55e uses the same prepared tensors and weights. Keep training IDs
     # tied to the executing snapshot even when reusing its CPU manifest.
     previous = "457ca7b24810f436ac176ed64a095ae94550659c969c001dc59f0a2813f26c55"
-    if ready["source"] not in (source, previous, SMART02_SOURCE, PROBE_SOURCE):
+    if ready["source"] not in (source, previous, *RESUMABLE_SOURCES):
         raise ValueError("Run matching CPU preparation.")
     return dict(ready, source=source)
 
@@ -230,7 +234,7 @@ def run(job, root, local, deadline, source, run_id="arena01", rate=0.0, profile=
             raise RuntimeError("Choose CPU.")
         return prepare(root, local, deadline, source)
     if job != "arena" or torch.cuda.device_count() != 1 or not supported(torch.cuda.get_device_name(0)):
-        raise RuntimeError("Choose one L4 or A100.")
+        raise RuntimeError("Choose one L4, A100 or G4.")
     if not re.fullmatch(r"[A-Za-z0-9_-]{1,48}", run_id):
         raise ValueError("Invalid ID")
     bank = root / "arena-v1"

@@ -3,7 +3,7 @@
 ## Maps · segmentation and object detection
 
 [CPU preparation](notebooks/maps_prepare.ipynb) and the independent
-[L4/A100 queue](notebooks/maps_queue.ipynb) train on LandCover.ai and
+[L4/A100/G4 queue](notebooks/maps_queue.ipynb) train on LandCover.ai and
 VisDrone-DET, then reuse H–L Burn Scars when available. See the
 [run guide, evaluation protocol and inference example](docs/MAPS.md).
 Colab results are pending.
@@ -12,7 +12,7 @@ Colab results are pending.
 
 Read the [protocol, prerequisites and model registry](docs/ARENA.md).
 Run [CPU preparation](notebooks/arena_prepare.ipynb) once, then the
-[L4 or A100 queue](notebooks/arena_queue.ipynb). The default `smart` profile
+[L4, A100 or G4 queue](notebooks/arena_queue.ipynb). The default `smart` profile
 automatically promotes candidates within an estimated 80 CU budget.
 Choose `screen` separately for the wider fixed benchmark.
 Results are pending. Public dataset splits and local adaptations are identified separately.
