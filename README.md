@@ -1,5 +1,11 @@
 # OpenAerialAI
 
+## Sensors02 results and the next Kaggle runs
+
+The [measured Sensors02 report](docs/KAGGLE_RESULTS_SENSORS02.md) compares
+continued fits and simulated routing. Start [Sensors03 or Sensors04](docs/SENSORS34.md)
+independently. Each has a CPU preparation notebook and a resumable dual-T4 queue.
+
 ## Sensors01 measured results and Sensors02
 
 All nine [Sensors01 fits](docs/KAGGLE_RESULTS_SENSORS01.md) finished on Kaggle.

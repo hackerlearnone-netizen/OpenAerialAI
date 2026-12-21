@@ -1,0 +1,299 @@
+{
+  "identity": {
+    "source": "b5e2faf2a920819cb293f185ab92cba036c59bacaca76bc3f195c225728cef2a",
+    "torch": "2.11.0+cu130",
+    "transfer": true
+  },
+  "lanes": [
+    {
+      "complete": true,
+      "done": 5,
+      "total": 5
+    },
+    {
+      "complete": true,
+      "done": 5,
+      "total": 5
+    }
+  ],
+  "weights": {
+    "sar/cnn/best.safetensors": "d4498d70792592f409a22157771f3abba0711084ca9d4fd9ef4b2d4c97fc6094",
+    "sar/residual/best.safetensors": "7dc9422531fb1afcf48ecfa281ea7c29c5afc448a033982e205f91b35f84b876",
+    "sar/dilated/best.safetensors": "a482ece81ebe84a741bdb34bdc19bc8f7cba801996c13b30c6eea4d1dca5220e",
+    "sar/moco/best.safetensors": "668a9a649264876f3970182bad2897ff2cbeb6b99ce6efe9efb843392971228e",
+    "thermal/cnn/best.safetensors": "0e58a44de9e3b41bce2035cd2c8eee3280236c22da74f5c981531370e967f43c",
+    "thermal/residual/best.safetensors": "dd145013636e3fbe0fa9cb4930bfc985946f3c6ea2095045ffa719b763378ff5",
+    "thermal/dilated/best.safetensors": "d6221be8863b57f66a671635d390f35a2d8e8afb821d48158d427ce6124efc13",
+    "temporal/conv1d/best.safetensors": "43c323d2c80dd9468895f2cd5e2ad0885b788ad4fc8fae908a0d8a01207f915a",
+    "temporal/gru/best.safetensors": "e2eb7088886114af2baf3a05553981f188d27a3c7d312b1611e636b37f1ddc42",
+    "temporal/transformer/best.safetensors": "ec993899927ede39e3667d470fbd0e6dc8fff4cbedd8b735dec83cb5c8e98dc1",
+    "moco.pth": "906e4356da0ff06ce0388cba50dd4f310ba6abbee706c5303c129d8aead98082"
+  },
+  "tasks": {
+    "sar": {
+      "selected": "residual",
+      "experts": {
+        "cnn": {
+          "test": {
+            "accuracy": 0.8316685164631891,
+            "macro_f1": 0.824372022956584
+          },
+          "validation_loss": 0.48635542392730713,
+          "epoch": 17,
+          "sha256": "d4498d70792592f409a22157771f3abba0711084ca9d4fd9ef4b2d4c97fc6094",
+          "pred_sha": "71582df002f8734d4b48e2b34101f0ec8b85fce68b2e99cc906710756c24b7df",
+          "parent": "5a7904be6c537c17f1f2e13361bb6bd120e7d73c483e4fbb017a3bb64011c8fb",
+          "last_epoch": 23
+        },
+        "residual": {
+          "test": {
+            "accuracy": 0.8442471328153903,
+            "macro_f1": 0.837996468068766
+          },
+          "validation_loss": 0.4755685031414032,
+          "epoch": 36,
+          "sha256": "7dc9422531fb1afcf48ecfa281ea7c29c5afc448a033982e205f91b35f84b876",
+          "pred_sha": "0344e79e1c930f5da58109541b065cc585b8eff33941287f0c19d69687ffd30c",
+          "parent": "c06c3defc61b7553750b727bc22b0e40fcc9d719c83fd42e75c9213649640015",
+          "last_epoch": 40
+        },
+        "dilated": {
+          "test": {
+            "accuracy": 0.830928597854236,
+            "macro_f1": 0.8242859763151728
+          },
+          "validation_loss": 0.4926072657108307,
+          "epoch": 25,
+          "sha256": "a482ece81ebe84a741bdb34bdc19bc8f7cba801996c13b30c6eea4d1dca5220e",
+          "pred_sha": "4f484857e82a2695114f903227b044b49c3df268dbe63bdc11c18a88ec2b7c55",
+          "parent": "ae7a5cb474597b4d341c62175c3bbeb4e93deccfcf777e6fdc712ce0c6571bf4",
+          "last_epoch": 31
+        },
+        "moco": {
+          "test": {
+            "accuracy": 0.6392896781354052,
+            "macro_f1": 0.6216196921072858
+          },
+          "validation_loss": 1.0721187591552734,
+          "epoch": 40,
+          "sha256": "668a9a649264876f3970182bad2897ff2cbeb6b99ce6efe9efb843392971228e",
+          "pred_sha": "6dfe0d9cf87bc35d195bbd7f982e3f00eef449edd8d977b0c3e9c276363a5d5c",
+          "parent": "906e4356da0ff06ce0388cba50dd4f310ba6abbee706c5303c129d8aead98082",
+          "last_epoch": 40
+        }
+      },
+      "router": {
+        "policy": {
+          "order": [
+            "cnn",
+            "residual",
+            "dilated"
+          ],
+          "thresholds": [
+            1.01,
+            0.95
+          ],
+          "baseline": "cnn"
+        },
+        "calls": [
+          2703,
+          2703,
+          1506
+        ],
+        "test": {
+          "accuracy": 0.8442471328153903,
+          "macro_f1": 0.8372325547386168
+        }
+      },
+      "previous": {
+        "accuracy": 0.7991120976692564,
+        "macro_f1": 0.7851014362805568
+      },
+      "single_delta": {
+        "accuracy": 0.04513503514613393,
+        "macro_f1": 0.0528950317882092
+      },
+      "router_delta": {
+        "accuracy": 0.04513503514613393,
+        "macro_f1": 0.052131118458059955
+      }
+    },
+    "thermal": {
+      "selected": "dilated",
+      "experts": {
+        "cnn": {
+          "test": {
+            "macro_ap": 0.8041758746903505,
+            "ap": [
+              0.9655603493295319,
+              0.9556677402818896,
+              0.8158828733547556,
+              0.47959253579522426
+            ]
+          },
+          "validation_loss": 0.19139866530895233,
+          "epoch": 37,
+          "sha256": "0e58a44de9e3b41bce2035cd2c8eee3280236c22da74f5c981531370e967f43c",
+          "pred_sha": "6172abf33cef2ae314b65e4752ea8b642a07ea9b984611b6637ba2d6169d5668",
+          "parent": "dec94a132a5ca2cfcad204fd677e431e486d3b4ee85f57de47919c78c8000c7e",
+          "last_epoch": 40
+        },
+        "residual": {
+          "test": {
+            "macro_ap": 0.7440552962403146,
+            "ap": [
+              0.9640960872820814,
+              0.9543731944949893,
+              0.7539934299299662,
+              0.30375847325422195
+            ]
+          },
+          "validation_loss": 0.21046778559684753,
+          "epoch": 37,
+          "sha256": "dd145013636e3fbe0fa9cb4930bfc985946f3c6ea2095045ffa719b763378ff5",
+          "pred_sha": "783cf63108115214cb3743876523587c1f55433f0a4108af0c43cd0caae4d563",
+          "parent": "4ede43922dc8479637dc4fd61fa1c7f78c87a365dcf46ef0c6b93d3726846c04",
+          "last_epoch": 40
+        },
+        "dilated": {
+          "test": {
+            "macro_ap": 0.8114692026904538,
+            "ap": [
+              0.9696594273146371,
+              0.9559979796867974,
+              0.8123470097954927,
+              0.5078723939648878
+            ]
+          },
+          "validation_loss": 0.1831793487071991,
+          "epoch": 39,
+          "sha256": "d6221be8863b57f66a671635d390f35a2d8e8afb821d48158d427ce6124efc13",
+          "pred_sha": "2621dc88ea20773d4ab52139650f49e454ceafb9f151c10d7af6169364d36ce9",
+          "parent": "3e4e6da3ba92c7d9c820ef1db3c09eeb71a0e39a0e5ca145b039f193bacd34d2",
+          "last_epoch": 40
+        }
+      },
+      "router": {
+        "policy": {
+          "order": [
+            "dilated"
+          ],
+          "thresholds": [],
+          "baseline": "dilated"
+        },
+        "calls": [
+          579
+        ],
+        "test": {
+          "macro_ap": 0.8114692026904538,
+          "ap": [
+            0.9696594273146371,
+            0.9559979796867974,
+            0.8123470097954927,
+            0.5078723939648878
+          ]
+        }
+      },
+      "previous": {
+        "macro_ap": 0.6394188761962807,
+        "ap": [
+          0.95828736633041,
+          0.9043660155449319,
+          0.5669317617207394,
+          0.12809036118904168
+        ]
+      },
+      "single_delta": {
+        "macro_ap": 0.17205032649417307
+      },
+      "router_delta": {
+        "macro_ap": 0.17205032649417307
+      }
+    },
+    "temporal": {
+      "selected": "transformer",
+      "experts": {
+        "conv1d": {
+          "test": {
+            "accuracy": 0.6952380952380952,
+            "macro_f1": 0.6902894382950601,
+            "unseen_n": 14047,
+            "unseen_accuracy": 0.6639140029899623
+          },
+          "validation_loss": 0.899030327796936,
+          "epoch": 24,
+          "sha256": "43c323d2c80dd9468895f2cd5e2ad0885b788ad4fc8fae908a0d8a01207f915a",
+          "pred_sha": "f42b1d6b350823cea8f14d719237c3567d5c13458287866bcfa9775525f0b81d",
+          "parent": "eed7f04a7d7ec953595603636168b2de6a9c551df13f62695856a95925e9f9fa",
+          "last_epoch": 30
+        },
+        "gru": {
+          "test": {
+            "accuracy": 0.6050595238095238,
+            "macro_f1": 0.5940113030770163,
+            "unseen_n": 14047,
+            "unseen_accuracy": 0.5704420872784225
+          },
+          "validation_loss": 1.160154104232788,
+          "epoch": 39,
+          "sha256": "e2eb7088886114af2baf3a05553981f188d27a3c7d312b1611e636b37f1ddc42",
+          "pred_sha": "1489f2434ef7c9da5abf92265158c753e1cedcab89abf2f786c993e507475db5",
+          "parent": "21dd6e630bc71934fe7d0df653a831d8b6e513b76ec914ba040f77ee3c04f9a0",
+          "last_epoch": 40
+        },
+        "transformer": {
+          "test": {
+            "accuracy": 0.6954166666666667,
+            "macro_f1": 0.6891655027413089,
+            "unseen_n": 14047,
+            "unseen_accuracy": 0.6636292446785791
+          },
+          "validation_loss": 0.8526661396026611,
+          "epoch": 40,
+          "sha256": "ec993899927ede39e3667d470fbd0e6dc8fff4cbedd8b735dec83cb5c8e98dc1",
+          "pred_sha": "3f7749f3036ee5237de63aa6eb99e023cbf82295f0f5b0a94fa92cb30d08e313",
+          "parent": "abc87ba1ade47f08ef75a4a7eba3f700becae3cb8763ea427e6e1afff5bc3a93",
+          "last_epoch": 40
+        }
+      },
+      "router": {
+        "policy": {
+          "order": [
+            "conv1d",
+            "transformer"
+          ],
+          "thresholds": [
+            1.01
+          ],
+          "baseline": "transformer"
+        },
+        "calls": [
+          16800,
+          16800
+        ],
+        "test": {
+          "accuracy": 0.713452380952381,
+          "macro_f1": 0.7075961734826176,
+          "unseen_n": 14047,
+          "unseen_accuracy": 0.6809283120951093
+        }
+      },
+      "previous": {
+        "accuracy": 0.6683928571428571,
+        "macro_f1": 0.6595404458530392,
+        "unseen_n": 14047,
+        "unseen_accuracy": 0.6370755321420944
+      },
+      "single_delta": {
+        "accuracy": 0.02702380952380956,
+        "macro_f1": 0.029625056888269774,
+        "unseen_accuracy": 0.02655371253648464
+      },
+      "router_delta": {
+        "accuracy": 0.04505952380952383,
+        "macro_f1": 0.04805572762957844,
+        "unseen_accuracy": 0.04385277995301484
+      }
+    }
+  }
+}
