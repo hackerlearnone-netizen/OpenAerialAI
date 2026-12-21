@@ -10,6 +10,10 @@ This is a research comparison on public data. No Arena scores have been measured
 4. To pause during training press Stop **once** and wait for checkpoint, sync and disconnect. Run the same notebook with the same ID and profile on either GPU to continue. Completed trials are skipped. Training saves state about every 180 seconds between updates and at controlled stops. Interrupted feature extraction, validation or inference can repeat. Forced disconnect can lose work since the last successful save. Full tuning reserves extra time for checkpoint I/O. Only resume trusted private checkpoints. A changed source snapshot, inputs or incompatible Torch version requires a new ID. Keep matched notebook copies for long runs.
 5. Continue Smart with the same ID until complete or out of budget. The other profiles share trials with one another in a separate directory and have only per-session limits. Keep previous notebook copies for old experiments.
 
+## GPU diagnostics
+
+The queue streams child stdout and stderr into the cell. On a nonzero exit it repeats the last 40 lines and appends a timestamped entry to the private run's `error.log` before Drive sync. For Smart the path is `MyDrive/OpenAerialAI/adaptation-v1/arena-v1/smart-runs/smart02/error.log` with the default ID. Fixed profiles use `arena-v1/runs/<RUN_ID>/error.log`. A forced VM loss can prevent logging. If you share a traceback, remove private paths and identifiers. The logging update alone requires no new CPU preparation or run ID.
+
 ## Smart automatic batching
 
 Use a fresh run ID (`smart02` by default) for this protocol. The CPU manifest from c76b55e can be reused. To finish a partially trained fixed-batch Smart run, keep its original notebook. Both versions share the 80 CU ledger.

@@ -37,21 +37,7 @@ PAUSABLE = """    # Use a separate process group so a single cell interrupt can 
     request = work / "request.json"
     request.write_text(json.dumps(args))
     with request.open() as stdin:
-        child = subprocess.Popen([python, "-c", CHILD], env=dict(env, HL_PAUSE=str(marker)),
-                                 stdin=stdin, start_new_session=True)
-        try:
-            try:
-                status = child.wait(timeout=remaining())
-            except KeyboardInterrupt:
-                marker.touch()
-                print("Pause requested. Wait for checkpoint and Drive sync.", flush=True)
-                status = child.wait(timeout=remaining())
-            if status:
-                raise subprocess.CalledProcessError(status, child.args)
-        finally:
-            if child.poll() is None:
-                child.kill()
-                child.wait()
+        run_logged([python, "-u", "-c", CHILD], env, stdin, marker, run_dir, remaining)
 """
 
 
@@ -163,6 +149,11 @@ expected={action!r}
         pins += ["pycocotools==2.0.11"]
         if not train:
             pins += ["rasterio>=1.4.3"]
+    if hl and train:
+        code += (ROOT / "tools" / "colab_child.py").read_text(encoding="utf-8") + "\n"
+        args = args.replace('print("Private results",root/', 'run_dir = root/').replace(
+            '/RUN_ID,flush=True)', '/RUN_ID\n        print("Private results",run_dir,flush=True)'
+        )
     code += launcher(
         snapshot(
             [ROOT / "src", ROOT / "experiments"],
