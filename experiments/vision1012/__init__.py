@@ -51,7 +51,7 @@ def prepare(bank, source, deadline, parent):
     print("CPU complete. Save private output.", flush=True)
 
 
-def fit(bank, folder, kind, device, deadline, parent):
+def fit(bank, folder, kind, device, deadline, parent, *, factory=None):
     folder.mkdir(exist_ok=True)
     best = folder / "best.safetensors"
     meta = folder / "fit.json"
@@ -64,7 +64,7 @@ def fit(bank, folder, kind, device, deadline, parent):
         "lr": 2e-5 if parent else 5e-5,
     }
     torch.manual_seed(cfg["seed"])
-    net = Detector(bank, kind).to(device)
+    net = (factory or Detector)(bank, kind).to(device)
     if meta.exists():
         record = load(meta)
         if record["config"] != cfg or record["sha"] != digest(best):
