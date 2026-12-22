@@ -1,0 +1,1709 @@
+{
+  "schema_version": 1,
+  "recorded_on": "2026-12-22",
+  "repository": "https://github.com/hackerlearnone-netizen/OpenAerialAI",
+  "baseline_commit": "1f734be8ac8fc981f84c6beb9c5f981d4dfec553",
+  "git_tree": "74d067b1920beb76cfced3e67f6301ea45060d9f",
+  "hash_type": "Git blob object ID (SHA-1), not raw file SHA-256",
+  "file_count": 283,
+  "files": [
+    {
+      "path": ".gitignore",
+      "git_blob_sha": "3a4be3a1cb4161d45864a88b94e6d695d5e9576d",
+      "size_bytes": 177,
+      "mode": "100644"
+    },
+    {
+      "path": "CITATION.cff",
+      "git_blob_sha": "9305aac9c6e1aec3e26c08afa4eed2dba563418e",
+      "size_bytes": 231,
+      "mode": "100644"
+    },
+    {
+      "path": "LICENSE",
+      "git_blob_sha": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+      "size_bytes": 11358,
+      "mode": "100644"
+    },
+    {
+      "path": "NOTICE",
+      "git_blob_sha": "99b8600e37506f89f268359c7d0b5f3fc606491d",
+      "size_bytes": 2448,
+      "mode": "100644"
+    },
+    {
+      "path": "README.md",
+      "git_blob_sha": "c2539414fc65456474782c3ebb85ac461f232324",
+      "size_bytes": 18964,
+      "mode": "100644"
+    },
+    {
+      "path": "configs/experiment.toml",
+      "git_blob_sha": "7a0726750cc065efa20c13e13cde9214f180e96c",
+      "size_bytes": 343,
+      "mode": "100644"
+    },
+    {
+      "path": "data/example-summary.json",
+      "git_blob_sha": "f73ee6ff4d259304404a8b27a55a4889b2b9df9d",
+      "size_bytes": 83,
+      "mode": "100644"
+    },
+    {
+      "path": "data/sources.json",
+      "git_blob_sha": "dddbd1ad8050453c7a21e860311e7e43ef4974c0",
+      "size_bytes": 2220,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/ADAPTATION.md",
+      "git_blob_sha": "ed1902d8325ecdc8650deee8836ce9390befa4f8",
+      "size_bytes": 7055,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/ARENA.md",
+      "git_blob_sha": "fb9c6fb6168a7785aac5e737e75638fba7a8815d",
+      "size_bytes": 13022,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/CALIBRATION_ROUTER.md",
+      "git_blob_sha": "34c906dce5cb0efcbbbe9335387efd0ba375909e",
+      "size_bytes": 5937,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/CHAMPIONS.md",
+      "git_blob_sha": "ba4284aa560560b0e2a463d9fa5a18fdfb5e2ce9",
+      "size_bytes": 4505,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/COLAB_RESULTS_2026-12-19.md",
+      "git_blob_sha": "0fd1825a6b5439b65da429c00c8798fcea4ce5b6",
+      "size_bytes": 8097,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/COLAB_RESULTS_ADAPTATION_2026-12-20.md",
+      "git_blob_sha": "8269bb8aa550ed717ffea1f0efa2856f09e76f18",
+      "size_bytes": 4849,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/COLAB_RESULTS_DG_2026-12-20.md",
+      "git_blob_sha": "267a66fa456e8d717ac2bc3869d31eb2f899fc4f",
+      "size_bytes": 7196,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/COLAB_RESULTS_HL_2026-12-21.md",
+      "git_blob_sha": "2bd2a7bb8975fed068f740cb4f50d131d17c7d02",
+      "size_bytes": 6348,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/COLAB_RESULTS_LANDCOVER_2026-12-20.md",
+      "git_blob_sha": "d2bff76ec4c2ff79e100e3a959f935355ce68d73",
+      "size_bytes": 6030,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/COLAB_RESULTS_MAPS01.md",
+      "git_blob_sha": "31070cca3c5d39133f8affaa6770a866a24f4732",
+      "size_bytes": 2071,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/COLAB_RESULTS_SMART02_2026-12-21.md",
+      "git_blob_sha": "7aba1508c5786268958bd6ae5656a55511cf3cf0",
+      "size_bytes": 5596,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/COLAB_RESULTS_STUDIES_V2_2026-12-20.md",
+      "git_blob_sha": "c31f7dd7d5d84da6137402a3bc91c2b3edb15adf",
+      "size_bytes": 4421,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/COLAB_RESULTS_TRACKS_AB_2026-12-20.md",
+      "git_blob_sha": "b88c00fa56dad926226e301a68d88f72e4b234b8",
+      "size_bytes": 4607,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/COLAB_RESULTS_V014_2026-12-19.md",
+      "git_blob_sha": "78c62bfd4439f7946965d095a5cadf565094e292",
+      "size_bytes": 6741,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/COLAB_RESULTS_V015_2026-12-19.md",
+      "git_blob_sha": "679e58acf1575e4fca5f0e861b2dc6afe146e8b0",
+      "size_bytes": 6987,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/COLAB_SUITE.md",
+      "git_blob_sha": "785a9b860e8fdb926e2177ba74e875fa278236b1",
+      "size_bytes": 7976,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/COMPUTE_PROVIDERS.md",
+      "git_blob_sha": "e063e98ff6983b7a886a28afb35096423f88f159",
+      "size_bytes": 3186,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/CONFIRMATORY_EVALUATION.md",
+      "git_blob_sha": "e10ecee6fa9bdd1bd017addb3d924951e2873b9f",
+      "size_bytes": 4476,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/DATA_GOVERNANCE.md",
+      "git_blob_sha": "c5345d73b974c9c8d46da432ebbb5fe831cfcc9f",
+      "size_bytes": 882,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/DG.md",
+      "git_blob_sha": "fac1e1c333717431787ce10371e361ab10677514",
+      "size_bytes": 6112,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/EFFICIENCY_V015.md",
+      "git_blob_sha": "f1bcc45b9f1b28d647fe956eac7e24013a878624",
+      "size_bytes": 5726,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/ENVIRONMENT_ADDITIONAL_EXPERTS.md",
+      "git_blob_sha": "d85cbc1fd927eb79a969c0690f2a0540620b56e1",
+      "size_bytes": 7187,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/ENVIRONMENT_ENSEMBLE.md",
+      "git_blob_sha": "3abd86ad87320be337c17333fc91a37f61b329cd",
+      "size_bytes": 6996,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/ENVIRONMENT_GPU_PILOT.md",
+      "git_blob_sha": "bc1767b5904bd828f002cb612a992f5f0145e3b0",
+      "size_bytes": 4469,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/ENVIRONMENT_LEARNED_ROUTER.md",
+      "git_blob_sha": "961667847f91ef1956f08228be132b23ce1b3587",
+      "size_bytes": 7604,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/ENVIRONMENT_MODEL_COMPARISON.md",
+      "git_blob_sha": "b44c61560f686f018e0626a86a50432210ec2019",
+      "size_bytes": 7250,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/ENVIRONMENT_TRANSFER_PILOT.md",
+      "git_blob_sha": "dbf1c7c1128b57a65c547340e3b785c7543dfaa3",
+      "size_bytes": 7232,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/EXECUTION_APPROVAL.md",
+      "git_blob_sha": "f9652e975bd2ff4d11f5e1ffd124cc3b5cabfe4b",
+      "size_bytes": 5384,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/FIRST_TRAINING.md",
+      "git_blob_sha": "c655c9a18463c3f1699480b138f9bd918baba2ef",
+      "size_bytes": 4354,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/HL.md",
+      "git_blob_sha": "279702b864d5dab912fd973d6c9ac52a963421b2",
+      "size_bytes": 7859,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/KAGGLE_RESULTS_SENSORS01.md",
+      "git_blob_sha": "89e0145b3572e5343aaa65948edf43b32082e468",
+      "size_bytes": 2150,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/KAGGLE_RESULTS_SENSORS02.md",
+      "git_blob_sha": "f8856cdd9e4abacf3a69693fa032ec3937150a1a",
+      "size_bytes": 2489,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/KAGGLE_RESULTS_SENSORS03.md",
+      "git_blob_sha": "302aa3cff2a6a35b5a5ab5b33d177785c3cc73c9",
+      "size_bytes": 1963,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/KAGGLE_RESULTS_SENSORS04.md",
+      "git_blob_sha": "85d7da34edde3967428a5ff212415a6a4fda3af4",
+      "size_bytes": 2770,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/LANDCOVER_SUITE.md",
+      "git_blob_sha": "c1065b1bf9dd1a2a2c178d9cac1dc1e2cb75151c",
+      "size_bytes": 7530,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/MAPS.md",
+      "git_blob_sha": "2d9728628acc64d0da27f94a8d1b3c0d83a11709",
+      "size_bytes": 6862,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/MAPS23.md",
+      "git_blob_sha": "c36971f35c8de7211b6a6e123ca7ee762c561de9",
+      "size_bytes": 3883,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/MODEL_CARD.md",
+      "git_blob_sha": "69842dbd5fb625ae3da67ab00787fa2196b20eb2",
+      "size_bytes": 3536,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/RESEARCH.md",
+      "git_blob_sha": "33f2e0dbaaf7f8fc3dfb22375f92a3a6106b2b6c",
+      "size_bytes": 22447,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/SENSORS.md",
+      "git_blob_sha": "07609004d32eebfcbb0d22baffb63d4a313f58a5",
+      "size_bytes": 6424,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/SENSORS02.md",
+      "git_blob_sha": "df624f0850d7fceb7c42cb3c8f7dcd6e9bb1447b",
+      "size_bytes": 4392,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/SENSORS05.md",
+      "git_blob_sha": "ce30389a633e31e25fa5b869ae104afb4d630a47",
+      "size_bytes": 3113,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/SENSORS34.md",
+      "git_blob_sha": "4f956dcbf843aa71d3d2f83b7a64eaacdad78046",
+      "size_bytes": 7070,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/SENSORS68.md",
+      "git_blob_sha": "af1ec9168239b4aaaa7a873c1a4bdfbfbba07763",
+      "size_bytes": 7024,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/SPATIAL_EVALUATION.md",
+      "git_blob_sha": "f3f39acca93cde43d3d01ec3e8d4979927083764",
+      "size_bytes": 6231,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/STATIC_REVIEW.md",
+      "git_blob_sha": "d3e2bc27a5228433677aec7ed20d03af4a001a2d",
+      "size_bytes": 3281,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/STUDIES_V2.md",
+      "git_blob_sha": "ba04c30f0a0ca5d9910f2ca1431e4ed26706ae7b",
+      "size_bytes": 6079,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/TRACKS.md",
+      "git_blob_sha": "2d46eeb1524fa46aa64da735860ff55a4d5d06b2",
+      "size_bytes": 7890,
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/arena/__init__.py",
+      "git_blob_sha": "c44538a3efe2157d454614817c1dd161ad797363",
+      "size_bytes": 10806,
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/arena/batching.py",
+      "git_blob_sha": "541846d92811d236d62d66f8d2a8e33f608623b5",
+      "size_bytes": 8051,
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/arena/data.py",
+      "git_blob_sha": "37077e302d8d8b07665f60576ecf22c4430d2ff7",
+      "size_bytes": 2699,
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/arena/hardware.py",
+      "git_blob_sha": "ff82ce8865d2bf12a0d0974595d4c7b565250f84",
+      "size_bytes": 485,
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/arena/models.py",
+      "git_blob_sha": "88682ed416e4750308b9f79e4ea702cd88a592e7",
+      "size_bytes": 6065,
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/arena/smart.py",
+      "git_blob_sha": "f22e54aba10469f17a813f3fdd7badcfa273a4fd",
+      "size_bytes": 2887,
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/arena/trial.py",
+      "git_blob_sha": "34e47fd42986f7ff86e3376dd56f039d7fb7d693",
+      "size_bytes": 7231,
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/arena/weights.py",
+      "git_blob_sha": "d4e1c0f0a76d44217e45cae8d9ebcaa3e6870521",
+      "size_bytes": 2148,
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/champions/__init__.py",
+      "git_blob_sha": "7046cd31a721ac1c796f739cb275bcbb68277ce0",
+      "size_bytes": 7892,
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/champions/data.py",
+      "git_blob_sha": "edfb02c12efcf4ab3c827d86abb2949b6cc18fff",
+      "size_bytes": 4504,
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/champions/router.py",
+      "git_blob_sha": "04ff845c4e3bb1e3fcea23ee99703cb4567fbf30",
+      "size_bytes": 2828,
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/dg/__init__.py",
+      "git_blob_sha": "27ea6873d3b2360dce2ff27591874495bfc2b184",
+      "size_bytes": 3626,
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/dg/data.py",
+      "git_blob_sha": "22d8d3d2902f3faff2dabc6b5830b10972cae610",
+      "size_bytes": 6947,
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/dg/public.py",
+      "git_blob_sha": "b640a666bcb2b147252b520e81c2b4e344851946",
+      "size_bytes": 3682,
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/dg/spatial.py",
+      "git_blob_sha": "30abeedfedf2feaa67859ca5b635d46bd719a2d7",
+      "size_bytes": 6055,
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/hl/__init__.py",
+      "git_blob_sha": "85f30004628f54a0c41f26938c30fd5609faecb5",
+      "size_bytes": 5221,
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/hl/checkpoint.py",
+      "git_blob_sha": "04fa5bd71e5dce9a21c5c164d950dee215e1d73f",
+      "size_bytes": 6561,
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/hl/data.py",
+      "git_blob_sha": "ca35bfd2c4c7ed7c944c38cf1fb3f8a6399ed23d",
+      "size_bytes": 12175,
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/hl/models.py",
+      "git_blob_sha": "2d3f5da0480834bca9efcd6cc7222c66a31ca345",
+      "size_bytes": 4179,
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/hl/seg.py",
+      "git_blob_sha": "24a51d0acba94b0284f817c33fada380de9f1520",
+      "size_bytes": 4399,
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/hl/stages.py",
+      "git_blob_sha": "f09d91490b4931c5c42335d9da39594ef4d565f4",
+      "size_bytes": 6658,
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/hl/transfer.py",
+      "git_blob_sha": "a9ff37053d2996b44ef899a37b1e059c94b1f9c2",
+      "size_bytes": 5652,
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/maps/__init__.py",
+      "git_blob_sha": "2b984250a0dabc5c4194eed47292f9060c77773e",
+      "size_bytes": 3037,
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/maps/data.py",
+      "git_blob_sha": "0bc4cc4f131b03bd4d42920cfb1af24059e5b7c0",
+      "size_bytes": 8243,
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/maps/evaluation.py",
+      "git_blob_sha": "6cff6c1dd19c50237376d56b2f652813df4aa8ef",
+      "size_bytes": 5187,
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/maps/inference.py",
+      "git_blob_sha": "b96fd2701a5e5dc03443fa8b61c2942a4dfc7411",
+      "size_bytes": 1818,
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/maps/models.py",
+      "git_blob_sha": "a0d1458258eeaa8800d8439ff4086712339860fa",
+      "size_bytes": 3937,
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/maps/runner.py",
+      "git_blob_sha": "24ba0e3ea325303ab6e61ae65645540a3e998a5c",
+      "size_bytes": 6808,
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/maps23/__init__.py",
+      "git_blob_sha": "c2c130e139a59bf7e3f6a528c30aa61bfb83451b",
+      "size_bytes": 3552,
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/maps23/data.py",
+      "git_blob_sha": "de47a6b909ca337f28728df44772b00bcedd9c01",
+      "size_bytes": 7327,
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/maps23/runner.py",
+      "git_blob_sha": "8776e1473b9941986c4ea2c7a425faad61b1939c",
+      "size_bytes": 6561,
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/sensors/__init__.py",
+      "git_blob_sha": "7c27fd56ef4bff32b7f67fdb1d75fdbe005d5e90",
+      "size_bytes": 7256,
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/sensors/data.py",
+      "git_blob_sha": "dc3e188fe8be071b3bed791b430d954048c6eacf",
+      "size_bytes": 6327,
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/sensors/models.py",
+      "git_blob_sha": "91503708d721d302e8c5a5791f7b7bb2d165acea",
+      "size_bytes": 2598,
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/sensors02/__init__.py",
+      "git_blob_sha": "1162197230dfef634a8d117a3e81ce7c0bda22cd",
+      "size_bytes": 6729,
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/sensors02/routing.py",
+      "git_blob_sha": "c12d8974fc783f6622c9acf913224bd7b1b8591c",
+      "size_bytes": 2168,
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/sensors02/training.py",
+      "git_blob_sha": "942ab5f2ac4ffe39a43e158c2cb8713a8220d86f",
+      "size_bytes": 7113,
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/sensors05/__init__.py",
+      "git_blob_sha": "337cb6310ea14554ae7e788cb286a81bd0d360fe",
+      "size_bytes": 11903,
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/sensors34/__init__.py",
+      "git_blob_sha": "ca2ebbac4f3da2ba9122a117554d8cb314f6440d",
+      "size_bytes": 7253,
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/sensors34/data.py",
+      "git_blob_sha": "cf2d14a732d7dd6192bfed7d300b7019fd3765f8",
+      "size_bytes": 8768,
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/sensors34/detection.py",
+      "git_blob_sha": "7b50f0e7d1847956e99d9331c6021bd1c464cb29",
+      "size_bytes": 3114,
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/sensors34/models.py",
+      "git_blob_sha": "72b1fa80913db9ee50c967152bc064fdfdb12a4f",
+      "size_bytes": 2588,
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/sensors34/report.py",
+      "git_blob_sha": "f841f4edfbd21465b0d1a16de8bb8043298d9155",
+      "size_bytes": 5243,
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/sensors68/__init__.py",
+      "git_blob_sha": "9f508e1d1ee03167a630e7a9beddb6a789901757",
+      "size_bytes": 10019,
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/sensors68/data.py",
+      "git_blob_sha": "a45991336de4363ba628040e17c18bc757b883a3",
+      "size_bytes": 10221,
+      "mode": "100644"
+    },
+    {
+      "path": "experiments/sensors68/models.py",
+      "git_blob_sha": "f9c4b81f942c294ba3314d54e559d57250106d3b",
+      "size_bytes": 2938,
+      "mode": "100644"
+    },
+    {
+      "path": "notebooks/adapt_01_prepare_cpu.ipynb",
+      "git_blob_sha": "bd60f0b17b923061ed3de0494a5ae13354b3a098",
+      "size_bytes": 197024,
+      "mode": "100644"
+    },
+    {
+      "path": "notebooks/adapt_02_train_gpu.ipynb",
+      "git_blob_sha": "01eb8f2fce5e0d1a0bcff5bd8f32861c1a566dfb",
+      "size_bytes": 197620,
+      "mode": "100644"
+    },
+    {
+      "path": "notebooks/arena_prepare.ipynb",
+      "git_blob_sha": "bef72dd8125e0d8714bfac800ef6284cf332ff23",
+      "size_bytes": 280305,
+      "mode": "100644"
+    },
+    {
+      "path": "notebooks/arena_queue.ipynb",
+      "git_blob_sha": "a8a490763e5384910d668649b526fdd36d2802a5",
+      "size_bytes": 288100,
+      "mode": "100644"
+    },
+    {
+      "path": "notebooks/champions_prepare.ipynb",
+      "git_blob_sha": "d090d53a47ede988d8a601496e462714f2b61f36",
+      "size_bytes": 293108,
+      "mode": "100644"
+    },
+    {
+      "path": "notebooks/champions_queue.ipynb",
+      "git_blob_sha": "d4d6b60f3fdf412acd28218b18a4a815ab904fac",
+      "size_bytes": 293506,
+      "mode": "100644"
+    },
+    {
+      "path": "notebooks/colab_all_experiments.ipynb",
+      "git_blob_sha": "bf874b30f656562d06fdb7094f703c2cbc98d2fd",
+      "size_bytes": 39667,
+      "mode": "100644"
+    },
+    {
+      "path": "notebooks/colab_efficiency_v015.ipynb",
+      "git_blob_sha": "0df85178b4c1041f38e40075c41a62bb936f153c",
+      "size_bytes": 21877,
+      "mode": "100644"
+    },
+    {
+      "path": "notebooks/colab_environment_ensemble.ipynb",
+      "git_blob_sha": "8348d9410eb7434a76324ac6bf8e4e8fecb1908f",
+      "size_bytes": 8203,
+      "mode": "100644"
+    },
+    {
+      "path": "notebooks/colab_environment_gpu.ipynb",
+      "git_blob_sha": "6d361b55207dc109073a02f66e3f855101e84ac9",
+      "size_bytes": 7481,
+      "mode": "100644"
+    },
+    {
+      "path": "notebooks/colab_environment_mobilenet.ipynb",
+      "git_blob_sha": "103364293cdee2ecdcfe5763d60b185f529fc53c",
+      "size_bytes": 8105,
+      "mode": "100644"
+    },
+    {
+      "path": "notebooks/colab_environment_router.ipynb",
+      "git_blob_sha": "6e2a485bb5076edb43a457e1f32ecd3a553039e8",
+      "size_bytes": 9245,
+      "mode": "100644"
+    },
+    {
+      "path": "notebooks/colab_environment_terramind.ipynb",
+      "git_blob_sha": "61cc60a6f27bb95ef3b03d6c86147505015d9484",
+      "size_bytes": 8970,
+      "mode": "100644"
+    },
+    {
+      "path": "notebooks/colab_environment_threeway.ipynb",
+      "git_blob_sha": "74688fe4ac98e070f0cad6e56716b40aa41b1bfe",
+      "size_bytes": 8477,
+      "mode": "100644"
+    },
+    {
+      "path": "notebooks/colab_environment_transfer.ipynb",
+      "git_blob_sha": "b541ff8c83d3d7732e4c233c7b8587a5e8d56d2e",
+      "size_bytes": 8063,
+      "mode": "100644"
+    },
+    {
+      "path": "notebooks/colab_first_training.ipynb",
+      "git_blob_sha": "574c188cc6ff4bba64dad17b29da7020badd3393",
+      "size_bytes": 7281,
+      "mode": "100644"
+    },
+    {
+      "path": "notebooks/colab_landcover.ipynb",
+      "git_blob_sha": "3512be3839d6f162a1af081810fa2f2c9d7c230d",
+      "size_bytes": 178027,
+      "mode": "100644"
+    },
+    {
+      "path": "notebooks/dg_prepare.ipynb",
+      "git_blob_sha": "41bbfee6d6cfd9411b37549bcdc882b6ca89f2f5",
+      "size_bytes": 229225,
+      "mode": "100644"
+    },
+    {
+      "path": "notebooks/dg_queue.ipynb",
+      "git_blob_sha": "810b81d15172bc3ac175d8c30af2d2ad795307cd",
+      "size_bytes": 229528,
+      "mode": "100644"
+    },
+    {
+      "path": "notebooks/hl_prepare.ipynb",
+      "git_blob_sha": "77ee7fb51724c15edb3ff98da74b4b53d0df7e71",
+      "size_bytes": 256401,
+      "mode": "100644"
+    },
+    {
+      "path": "notebooks/hl_queue.ipynb",
+      "git_blob_sha": "5bf9733e0543c67b6d5b189b4cc540ebe88ecd71",
+      "size_bytes": 260617,
+      "mode": "100644"
+    },
+    {
+      "path": "notebooks/kaggle_first_training.ipynb",
+      "git_blob_sha": "2a8d3e7324db183b644af85a2af51fe5a8374bd6",
+      "size_bytes": 7223,
+      "mode": "100644"
+    },
+    {
+      "path": "notebooks/kaggle_sensors02.ipynb",
+      "git_blob_sha": "02a8695066329ccaf92f2996e43fe208b68be1e9",
+      "size_bytes": 303576,
+      "mode": "100644"
+    },
+    {
+      "path": "notebooks/kaggle_sensors03_prepare.ipynb",
+      "git_blob_sha": "020f51e6ce5ffc17d32552a2fcf49d03026e0707",
+      "size_bytes": 336602,
+      "mode": "100644"
+    },
+    {
+      "path": "notebooks/kaggle_sensors03_queue.ipynb",
+      "git_blob_sha": "ee2d13970823cae7d56cc783ada09ef8557cda71",
+      "size_bytes": 336500,
+      "mode": "100644"
+    },
+    {
+      "path": "notebooks/kaggle_sensors04_prepare.ipynb",
+      "git_blob_sha": "d929c10cf1c85720e5962f5f0f88728e6ba0ffb5",
+      "size_bytes": 344459,
+      "mode": "100644"
+    },
+    {
+      "path": "notebooks/kaggle_sensors04_queue.ipynb",
+      "git_blob_sha": "ce299a8a0d9d5d4eaa628b480f457fb5cdf5df44",
+      "size_bytes": 344424,
+      "mode": "100644"
+    },
+    {
+      "path": "notebooks/kaggle_sensors05.ipynb",
+      "git_blob_sha": "c624e843f2cc8306be8266f098190f9b19c60b7b",
+      "size_bytes": 358820,
+      "mode": "100644"
+    },
+    {
+      "path": "notebooks/kaggle_sensors06_08_prepare.ipynb",
+      "git_blob_sha": "880206e4265447c858855b9017aec04e6f1bf2cb",
+      "size_bytes": 377541,
+      "mode": "100644"
+    },
+    {
+      "path": "notebooks/kaggle_sensors06_08_queue.ipynb",
+      "git_blob_sha": "c124e4cf42d4f668aa3b1ae65e3cf281286754a2",
+      "size_bytes": 377508,
+      "mode": "100644"
+    },
+    {
+      "path": "notebooks/kaggle_sensors_prepare.ipynb",
+      "git_blob_sha": "0196ead7e1a86b8b8ade5af0cdf706b5d9eb42ec",
+      "size_bytes": 290475,
+      "mode": "100644"
+    },
+    {
+      "path": "notebooks/kaggle_sensors_queue.ipynb",
+      "git_blob_sha": "7cc3e904c4e46772539e3a5f5cfe067c98a2bf16",
+      "size_bytes": 290475,
+      "mode": "100644"
+    },
+    {
+      "path": "notebooks/maps23_prepare.ipynb",
+      "git_blob_sha": "fd51b54c6d917bd3bcb24170960057f355e5deec",
+      "size_bytes": 313298,
+      "mode": "100644"
+    },
+    {
+      "path": "notebooks/maps23_queue.ipynb",
+      "git_blob_sha": "9af8c957738044538a2bd4c57f1ef5dba0e33aaa",
+      "size_bytes": 313682,
+      "mode": "100644"
+    },
+    {
+      "path": "notebooks/maps_prepare.ipynb",
+      "git_blob_sha": "375c2e10465df167719c265ff83dda259af5e3ea",
+      "size_bytes": 298936,
+      "mode": "100644"
+    },
+    {
+      "path": "notebooks/maps_queue.ipynb",
+      "git_blob_sha": "f9da445364c927ca1de327cde87bd0d67ee4cbce",
+      "size_bytes": 303173,
+      "mode": "100644"
+    },
+    {
+      "path": "notebooks/sensors_prepare.ipynb",
+      "git_blob_sha": "7b97e1dea7d5476e3bb1e3800c191ff4dbb9d15a",
+      "size_bytes": 293871,
+      "mode": "100644"
+    },
+    {
+      "path": "notebooks/sensors_queue.ipynb",
+      "git_blob_sha": "bbe26cb81e0e33671a51f0d7ae3589692d0e6773",
+      "size_bytes": 294304,
+      "mode": "100644"
+    },
+    {
+      "path": "notebooks/study_benchmark.ipynb",
+      "git_blob_sha": "9518ab621264b4c7b3c89f66224b532685e1976f",
+      "size_bytes": 217177,
+      "mode": "100644"
+    },
+    {
+      "path": "notebooks/study_fusion.ipynb",
+      "git_blob_sha": "f58081b5a96bdf0e336039663c2b92d5757ae02d",
+      "size_bytes": 217186,
+      "mode": "100644"
+    },
+    {
+      "path": "notebooks/study_prepare.ipynb",
+      "git_blob_sha": "8d5613f3058419f4507ed8f6fecdb204291b274b",
+      "size_bytes": 217039,
+      "mode": "100644"
+    },
+    {
+      "path": "notebooks/study_screen.ipynb",
+      "git_blob_sha": "c495622cb2b521919de6cfb17b14e2cbda14bacb",
+      "size_bytes": 217049,
+      "mode": "100644"
+    },
+    {
+      "path": "notebooks/study_stability.ipynb",
+      "git_blob_sha": "e75b46794a05d740d0241d57a2f17203b7e8daca",
+      "size_bytes": 217052,
+      "mode": "100644"
+    },
+    {
+      "path": "notebooks/track_A.ipynb",
+      "git_blob_sha": "8a8a8e982acdbf702435548966ca626c1ae664ef",
+      "size_bytes": 197779,
+      "mode": "100644"
+    },
+    {
+      "path": "notebooks/track_B.ipynb",
+      "git_blob_sha": "a6a7ce9e4063d0fd9e5db459070ea75bb7540b98",
+      "size_bytes": 197649,
+      "mode": "100644"
+    },
+    {
+      "path": "notebooks/track_C_large.ipynb",
+      "git_blob_sha": "3793b1a798275b6bfbd78b4ae1ad67c99e7ef4f1",
+      "size_bytes": 197697,
+      "mode": "100644"
+    },
+    {
+      "path": "notebooks/track_C_pilot.ipynb",
+      "git_blob_sha": "0a7ebf10203d8b0b4f1e0c6a33bed22395c4ba93",
+      "size_bytes": 197679,
+      "mode": "100644"
+    },
+    {
+      "path": "notebooks/track_prepare.ipynb",
+      "git_blob_sha": "4808ade05a7e0143bebbe5621cb79b3f40eccb43",
+      "size_bytes": 197514,
+      "mode": "100644"
+    },
+    {
+      "path": "pyproject.toml",
+      "git_blob_sha": "310d328f9c8fdd1efc6cc6b586f8d3996a901be0",
+      "size_bytes": 883,
+      "mode": "100644"
+    },
+    {
+      "path": "results/adaptation_2026-12-20_summary.json",
+      "git_blob_sha": "f97b5df5381f9c6cc12cdaba6183086a4ca64f48",
+      "size_bytes": 5097,
+      "mode": "100644"
+    },
+    {
+      "path": "results/colab_2026-12-19_summary.json",
+      "git_blob_sha": "5053c75b9a5f461826e7c537e0df782436bf118c",
+      "size_bytes": 5370,
+      "mode": "100644"
+    },
+    {
+      "path": "results/colab_2026-12-19_v014_summary.json",
+      "git_blob_sha": "3e9630247d568b1ff49d2454b13ee285e10573c0",
+      "size_bytes": 5272,
+      "mode": "100644"
+    },
+    {
+      "path": "results/colab_2026-12-19_v015_summary.json",
+      "git_blob_sha": "5b5cb482fb0034af245eb3a117efca63359f8a92",
+      "size_bytes": 14414,
+      "mode": "100644"
+    },
+    {
+      "path": "results/dg_2026-12-20_summary.json",
+      "git_blob_sha": "6ca6e03a86fb110cdd955618ce58d532bf86dd54",
+      "size_bytes": 6852,
+      "mode": "100644"
+    },
+    {
+      "path": "results/hl_2026-12-21_summary.json",
+      "git_blob_sha": "16250990702d7046ddaf851028c53b6a6407070b",
+      "size_bytes": 5782,
+      "mode": "100644"
+    },
+    {
+      "path": "results/landcover_2026-12-20_summary.json",
+      "git_blob_sha": "308b2b3b451909ac95471a1bcee43e70d0f611ad",
+      "size_bytes": 4921,
+      "mode": "100644"
+    },
+    {
+      "path": "results/maps01_summary.json",
+      "git_blob_sha": "67e3ffe0fc53e04a4f4c0536986c3c46c276ef02",
+      "size_bytes": 7004,
+      "mode": "100644"
+    },
+    {
+      "path": "results/sensors01_summary.json",
+      "git_blob_sha": "2b7cfdcb5a8fa80c568b8a2bc268c2ab5d3bd122",
+      "size_bytes": 3923,
+      "mode": "100644"
+    },
+    {
+      "path": "results/sensors02_summary.json",
+      "git_blob_sha": "f07c0862aee4e13a2d3064b91dabd6305ff4a8f0",
+      "size_bytes": 10092,
+      "mode": "100644"
+    },
+    {
+      "path": "results/sensors03_summary.json",
+      "git_blob_sha": "43645c29af3c022da89125d2a296f18e386b1364",
+      "size_bytes": 16567,
+      "mode": "100644"
+    },
+    {
+      "path": "results/sensors04_summary.json",
+      "git_blob_sha": "3f108e5e127d81dfc9f7baa382f649c6270f7fd9",
+      "size_bytes": 25414,
+      "mode": "100644"
+    },
+    {
+      "path": "results/smart02_2026-12-21.csv",
+      "git_blob_sha": "a7a7db9a74aaef82a474162516e9ca4675139b43",
+      "size_bytes": 16362,
+      "mode": "100644"
+    },
+    {
+      "path": "results/smart02_2026-12-21_bundle.json",
+      "git_blob_sha": "0d544a7c069102eff597e3edfdcd81a5e90940d8",
+      "size_bytes": 78433,
+      "mode": "100644"
+    },
+    {
+      "path": "results/studies_v2_2026-12-20_summary.json",
+      "git_blob_sha": "652cdfcf894906e6d23dbeaf00fd0ac80bfe5571",
+      "size_bytes": 4029,
+      "mode": "100644"
+    },
+    {
+      "path": "results/tracks_AB_2026-12-20_summary.json",
+      "git_blob_sha": "cbf2a9f05fd35670dc205b9f495292d5634f50a7",
+      "size_bytes": 5608,
+      "mode": "100644"
+    },
+    {
+      "path": "src/openaerialai/__init__.py",
+      "git_blob_sha": "3a8cfc03cce1dcff07b9d8cac3e0d9efeb2e8fd3",
+      "size_bytes": 97,
+      "mode": "100644"
+    },
+    {
+      "path": "src/openaerialai/adaptation/__init__.py",
+      "git_blob_sha": "d7e6346286e033a253e23e265272674ec7cafd5f",
+      "size_bytes": 2621,
+      "mode": "100644"
+    },
+    {
+      "path": "src/openaerialai/adaptation/cache.py",
+      "git_blob_sha": "f9e0ea9d0dc51dd5a9b1a3fc4c5b84ed51caa4e3",
+      "size_bytes": 6207,
+      "mode": "100644"
+    },
+    {
+      "path": "src/openaerialai/adaptation/models.py",
+      "git_blob_sha": "0a3b7830167f895a15e39e39f9f4323df83716cb",
+      "size_bytes": 4667,
+      "mode": "100644"
+    },
+    {
+      "path": "src/openaerialai/adaptation/train.py",
+      "git_blob_sha": "1ef3255a024faf06566d855fd3752e6f19069356",
+      "size_bytes": 10752,
+      "mode": "100644"
+    },
+    {
+      "path": "src/openaerialai/budget.py",
+      "git_blob_sha": "4bc8d3f5e589e11ccf3aa40230634dc3b1f1fe2b",
+      "size_bytes": 1557,
+      "mode": "100644"
+    },
+    {
+      "path": "src/openaerialai/cli.py",
+      "git_blob_sha": "47d0cc527262c602a32a8a5d2d997ae47e1c7129",
+      "size_bytes": 1193,
+      "mode": "100644"
+    },
+    {
+      "path": "src/openaerialai/colab_suite.py",
+      "git_blob_sha": "54519453c10e351f8082268400b03626d7417be0",
+      "size_bytes": 14595,
+      "mode": "100644"
+    },
+    {
+      "path": "src/openaerialai/colab_suite_plan.py",
+      "git_blob_sha": "7986a53efe173359f4634efdeab906de5a255c61",
+      "size_bytes": 4090,
+      "mode": "100644"
+    },
+    {
+      "path": "src/openaerialai/environment_artifacts.py",
+      "git_blob_sha": "df5250c211c91e198715bda50348142ac133ad07",
+      "size_bytes": 2158,
+      "mode": "100644"
+    },
+    {
+      "path": "src/openaerialai/environment_calibrated_router.py",
+      "git_blob_sha": "c317ba97012e37acddf970daef8d82ce316c028a",
+      "size_bytes": 18986,
+      "mode": "100644"
+    },
+    {
+      "path": "src/openaerialai/environment_calibration_math.py",
+      "git_blob_sha": "8221cde4ceab48339c3608b00968c7c58cbafa48",
+      "size_bytes": 6782,
+      "mode": "100644"
+    },
+    {
+      "path": "src/openaerialai/environment_calibration_plan.py",
+      "git_blob_sha": "37af980887229887bd0516c35435ed539a8000dd",
+      "size_bytes": 1913,
+      "mode": "100644"
+    },
+    {
+      "path": "src/openaerialai/environment_comparison.py",
+      "git_blob_sha": "2a00ea161e202fffa405c96c0b14f0df366fb220",
+      "size_bytes": 5420,
+      "mode": "100644"
+    },
+    {
+      "path": "src/openaerialai/environment_confirmatory.py",
+      "git_blob_sha": "455c8fafddd47d450befe50f1b455552f4ef7f44",
+      "size_bytes": 12533,
+      "mode": "100644"
+    },
+    {
+      "path": "src/openaerialai/environment_efficiency.py",
+      "git_blob_sha": "ef1267b240db6018645ffd86961245d290eb980c",
+      "size_bytes": 11172,
+      "mode": "100644"
+    },
+    {
+      "path": "src/openaerialai/environment_ensemble.py",
+      "git_blob_sha": "f0a1db99eefffa9a02d418a08c6405c4827b0e55",
+      "size_bytes": 12736,
+      "mode": "100644"
+    },
+    {
+      "path": "src/openaerialai/environment_ensemble_plan.py",
+      "git_blob_sha": "2c98c1ca38ce586c6c81142e191d608e553a1ed0",
+      "size_bytes": 2471,
+      "mode": "100644"
+    },
+    {
+      "path": "src/openaerialai/environment_gpu.py",
+      "git_blob_sha": "2b8450149660584ce3323fda7138c8b9918da495",
+      "size_bytes": 12667,
+      "mode": "100644"
+    },
+    {
+      "path": "src/openaerialai/environment_gpu_plan.py",
+      "git_blob_sha": "aff84c0501a87ccd8a6c05369775a88544665f49",
+      "size_bytes": 2462,
+      "mode": "100644"
+    },
+    {
+      "path": "src/openaerialai/environment_mobilenet.py",
+      "git_blob_sha": "9d49872bd9300d0ccae57519a65684ab05afd204",
+      "size_bytes": 9079,
+      "mode": "100644"
+    },
+    {
+      "path": "src/openaerialai/environment_mobilenet_plan.py",
+      "git_blob_sha": "8f5740ff07179fe12ab34ab4eed7ece2910259aa",
+      "size_bytes": 2360,
+      "mode": "100644"
+    },
+    {
+      "path": "src/openaerialai/environment_router.py",
+      "git_blob_sha": "b6238184b45326ffc62955a0a399a3e89ba18ff1",
+      "size_bytes": 19474,
+      "mode": "100644"
+    },
+    {
+      "path": "src/openaerialai/environment_router_plan.py",
+      "git_blob_sha": "4044ce3c6b459e6f74e82fe39ba4897af6d960a6",
+      "size_bytes": 2967,
+      "mode": "100644"
+    },
+    {
+      "path": "src/openaerialai/environment_runtime.py",
+      "git_blob_sha": "9825d5ca5c83401051d5fa303f05ec50024d9dc4",
+      "size_bytes": 1227,
+      "mode": "100644"
+    },
+    {
+      "path": "src/openaerialai/environment_spatial.py",
+      "git_blob_sha": "d7ac116ff3792bfa13a5769009522540690c3b28",
+      "size_bytes": 18209,
+      "mode": "100644"
+    },
+    {
+      "path": "src/openaerialai/environment_spatial_data.py",
+      "git_blob_sha": "4766b2aa1792d20da560fb4bd74d1443b6626f81",
+      "size_bytes": 7114,
+      "mode": "100644"
+    },
+    {
+      "path": "src/openaerialai/environment_spatial_plan.py",
+      "git_blob_sha": "a0875d7cb3979380cd06641826a702e4a677d1b5",
+      "size_bytes": 2260,
+      "mode": "100644"
+    },
+    {
+      "path": "src/openaerialai/environment_terramind.py",
+      "git_blob_sha": "8a9f89799d021471d25f6482a8fdfd9b90b171ac",
+      "size_bytes": 10208,
+      "mode": "100644"
+    },
+    {
+      "path": "src/openaerialai/environment_terramind_plan.py",
+      "git_blob_sha": "f05dbab7e8b406cab054a3208ef577e796788925",
+      "size_bytes": 2481,
+      "mode": "100644"
+    },
+    {
+      "path": "src/openaerialai/environment_threeway.py",
+      "git_blob_sha": "0eaabaa24c314c372b617a84922e1656dce5f1a3",
+      "size_bytes": 8749,
+      "mode": "100644"
+    },
+    {
+      "path": "src/openaerialai/environment_threeway_plan.py",
+      "git_blob_sha": "dd08e23581bc7b954914a9efdc3479ccab99ecf4",
+      "size_bytes": 2689,
+      "mode": "100644"
+    },
+    {
+      "path": "src/openaerialai/environment_training_common.py",
+      "git_blob_sha": "bdaf6e730d8d88744796b76242cb777f8a851404",
+      "size_bytes": 5198,
+      "mode": "100644"
+    },
+    {
+      "path": "src/openaerialai/environment_transfer.py",
+      "git_blob_sha": "e644480653bc2038d8689fc1d72b79443d90b3ae",
+      "size_bytes": 9091,
+      "mode": "100644"
+    },
+    {
+      "path": "src/openaerialai/environment_transfer_plan.py",
+      "git_blob_sha": "be996cf7feff8d55eeb135441d9c68237e8bdd5d",
+      "size_bytes": 2186,
+      "mode": "100644"
+    },
+    {
+      "path": "src/openaerialai/first_experiment.py",
+      "git_blob_sha": "a864d0a7a727df45a1ca738560e483516ee7c636",
+      "size_bytes": 2843,
+      "mode": "100644"
+    },
+    {
+      "path": "src/openaerialai/landcover_data.py",
+      "git_blob_sha": "061f65b63eb44b8090fd48d66408f37321fddce5",
+      "size_bytes": 6962,
+      "mode": "100644"
+    },
+    {
+      "path": "src/openaerialai/landcover_suite.py",
+      "git_blob_sha": "87e3f8b236ca03cc0451c9b3e62b760d67914d0d",
+      "size_bytes": 12031,
+      "mode": "100644"
+    },
+    {
+      "path": "src/openaerialai/local_runner.py",
+      "git_blob_sha": "fb26e9a7abb26beb08c24926ec953b72d9434aa2",
+      "size_bytes": 4302,
+      "mode": "100644"
+    },
+    {
+      "path": "src/openaerialai/modal_job.py",
+      "git_blob_sha": "c3ac99ba73d249be100d32ee9ae147cbb297a07a",
+      "size_bytes": 1021,
+      "mode": "100644"
+    },
+    {
+      "path": "src/openaerialai/modal_runner.py",
+      "git_blob_sha": "9d0c98fb520e9fdad55ace7e0ba0d5838db2473c",
+      "size_bytes": 3457,
+      "mode": "100644"
+    },
+    {
+      "path": "src/openaerialai/planning.py",
+      "git_blob_sha": "952d6547c2c6e2f5a5d67f4e7a45553dbeb7646a",
+      "size_bytes": 2536,
+      "mode": "100644"
+    },
+    {
+      "path": "src/openaerialai/registry.py",
+      "git_blob_sha": "321647933d73bb5c0e82ce7870cfa1aebaa7a9bd",
+      "size_bytes": 2220,
+      "mode": "100644"
+    },
+    {
+      "path": "src/openaerialai/spectral.py",
+      "git_blob_sha": "4d5d181f58c47a811db64659c8202d1600fb03b5",
+      "size_bytes": 2012,
+      "mode": "100644"
+    },
+    {
+      "path": "src/openaerialai/synthetic_training.py",
+      "git_blob_sha": "ed3c196069b69eb6ee328960862136ff0dd53798",
+      "size_bytes": 6760,
+      "mode": "100644"
+    },
+    {
+      "path": "src/openaerialai/tracks/__init__.py",
+      "git_blob_sha": "b4d71835555895dcf773a52e9307026da69d3d13",
+      "size_bytes": 56,
+      "mode": "100644"
+    },
+    {
+      "path": "src/openaerialai/tracks/common.py",
+      "git_blob_sha": "cd74d558ae0535c6d42863bee1d038caad2d87a7",
+      "size_bytes": 6129,
+      "mode": "100644"
+    },
+    {
+      "path": "src/openaerialai/tracks/fusion.py",
+      "git_blob_sha": "a6c13615ac9af65758c3b642cc243209a61a9c30",
+      "size_bytes": 6719,
+      "mode": "100644"
+    },
+    {
+      "path": "src/openaerialai/tracks/prepare.py",
+      "git_blob_sha": "b89d37bd142f7330628b1606527f6a60380989a4",
+      "size_bytes": 8063,
+      "mode": "100644"
+    },
+    {
+      "path": "src/openaerialai/tracks/rgb.py",
+      "git_blob_sha": "4d4f6f61832467529cf351c79774fab421d0fb63",
+      "size_bytes": 7111,
+      "mode": "100644"
+    },
+    {
+      "path": "src/openaerialai/tracks/spectral.py",
+      "git_blob_sha": "34f50a618af40b102b6f37af20a38170af0a3b47",
+      "size_bytes": 7936,
+      "mode": "100644"
+    },
+    {
+      "path": "src/openaerialai_studies/__init__.py",
+      "git_blob_sha": "c9059541919364bc718a3887804ff290deecbe28",
+      "size_bytes": 3419,
+      "mode": "100644"
+    },
+    {
+      "path": "src/openaerialai_studies/compare.py",
+      "git_blob_sha": "f0ba8b8733fe175efd45256ee601f7f17b47e6e5",
+      "size_bytes": 8341,
+      "mode": "100644"
+    },
+    {
+      "path": "src/openaerialai_studies/engine.py",
+      "git_blob_sha": "1538afde1e3793b9c2b50cf3bacbac48ad13dcca",
+      "size_bytes": 6540,
+      "mode": "100644"
+    },
+    {
+      "path": "src/openaerialai_studies/large.py",
+      "git_blob_sha": "9f60a187999c21a3330d9615683805b8b7196861",
+      "size_bytes": 4305,
+      "mode": "100644"
+    },
+    {
+      "path": "src/openaerialai_studies/public.py",
+      "git_blob_sha": "eaf3defcc94103dd5f708ced990cd42ea38c998b",
+      "size_bytes": 9088,
+      "mode": "100644"
+    },
+    {
+      "path": "tests/test_adaptation.py",
+      "git_blob_sha": "61d20ac5aeea9a6de24b2d654941a7ff6e79c7f4",
+      "size_bytes": 5311,
+      "mode": "100644"
+    },
+    {
+      "path": "tests/test_arena.py",
+      "git_blob_sha": "31a6232f144f312dec4860e5f4908458002c60b0",
+      "size_bytes": 3891,
+      "mode": "100644"
+    },
+    {
+      "path": "tests/test_batching.py",
+      "git_blob_sha": "6869369926d9a5aff4a984a36171f9169892d94e",
+      "size_bytes": 8276,
+      "mode": "100644"
+    },
+    {
+      "path": "tests/test_champions.py",
+      "git_blob_sha": "b3445a0d17fe46361e395340b6d0d8cb8e470ab6",
+      "size_bytes": 5515,
+      "mode": "100644"
+    },
+    {
+      "path": "tests/test_colab_child.py",
+      "git_blob_sha": "d69e3fb0ca4e0d581e91b1cb748746a73aa7eb95",
+      "size_bytes": 3012,
+      "mode": "100644"
+    },
+    {
+      "path": "tests/test_colab_suite_plan.py",
+      "git_blob_sha": "dfa84d3dbde9568842ee5b90c9b18e914923c754",
+      "size_bytes": 2232,
+      "mode": "100644"
+    },
+    {
+      "path": "tests/test_dg.py",
+      "git_blob_sha": "bbd8d1068637298b203769c2f5b1d624b168e905",
+      "size_bytes": 6227,
+      "mode": "100644"
+    },
+    {
+      "path": "tests/test_environment_calibration.py",
+      "git_blob_sha": "faea06c960cac1bccc5ee4cc106acd65e9947df8",
+      "size_bytes": 2456,
+      "mode": "100644"
+    },
+    {
+      "path": "tests/test_environment_comparison.py",
+      "git_blob_sha": "9b1da1688a4259c3226fb2add8f90db9c14de161",
+      "size_bytes": 3630,
+      "mode": "100644"
+    },
+    {
+      "path": "tests/test_environment_confirmatory.py",
+      "git_blob_sha": "65429fb71f8d35ecaedadbff2a0166d4f1873cf8",
+      "size_bytes": 758,
+      "mode": "100644"
+    },
+    {
+      "path": "tests/test_environment_efficiency.py",
+      "git_blob_sha": "7c551c9839b1b825ba6212a27a93ebd737ed4c78",
+      "size_bytes": 6438,
+      "mode": "100644"
+    },
+    {
+      "path": "tests/test_environment_ensemble.py",
+      "git_blob_sha": "102cd18b3bd6c848788a0b864f7c0b18e0455958",
+      "size_bytes": 2664,
+      "mode": "100644"
+    },
+    {
+      "path": "tests/test_environment_gpu_plan.py",
+      "git_blob_sha": "c975808165a85d651691beed8e5d98639f1a9564",
+      "size_bytes": 1696,
+      "mode": "100644"
+    },
+    {
+      "path": "tests/test_environment_router.py",
+      "git_blob_sha": "1162453623d0dad4d68d488f1f4df2cd5e6cfcd5",
+      "size_bytes": 3647,
+      "mode": "100644"
+    },
+    {
+      "path": "tests/test_environment_runtime.py",
+      "git_blob_sha": "c2209ec7222245c3e0f42255b2a638c49984c08d",
+      "size_bytes": 454,
+      "mode": "100644"
+    },
+    {
+      "path": "tests/test_environment_spatial.py",
+      "git_blob_sha": "685a155f2e07ec199ec73a2bd7509c0f78eae5bb",
+      "size_bytes": 1550,
+      "mode": "100644"
+    },
+    {
+      "path": "tests/test_environment_threeway.py",
+      "git_blob_sha": "5134fd06272ef278000cff06dbe76210a8e09335",
+      "size_bytes": 2640,
+      "mode": "100644"
+    },
+    {
+      "path": "tests/test_environment_transfer_plan.py",
+      "git_blob_sha": "55a5a1caa251a3768711fdd2f956cadd023d4438",
+      "size_bytes": 1492,
+      "mode": "100644"
+    },
+    {
+      "path": "tests/test_first_experiment.py",
+      "git_blob_sha": "43e25913dbdc487653bf9bb0f8793f11d77e0c87",
+      "size_bytes": 1212,
+      "mode": "100644"
+    },
+    {
+      "path": "tests/test_hl.py",
+      "git_blob_sha": "d0b8fd7822b8c38960d532ddd7e36ca3c247b798",
+      "size_bytes": 6399,
+      "mode": "100644"
+    },
+    {
+      "path": "tests/test_landcover.py",
+      "git_blob_sha": "e241fcde4710ea5a318f3b8d55096ddd7a472778",
+      "size_bytes": 6813,
+      "mode": "100644"
+    },
+    {
+      "path": "tests/test_local_runner.py",
+      "git_blob_sha": "e3265b7a287e7fbf9ee64b962ddcb72ded8f836e",
+      "size_bytes": 2355,
+      "mode": "100644"
+    },
+    {
+      "path": "tests/test_maps.py",
+      "git_blob_sha": "5796af870d2b5fba1c7ced5b13984e29e5831a1f",
+      "size_bytes": 6701,
+      "mode": "100644"
+    },
+    {
+      "path": "tests/test_maps23.py",
+      "git_blob_sha": "50fd54e92acb921865691673a8edc14650a15d43",
+      "size_bytes": 5499,
+      "mode": "100644"
+    },
+    {
+      "path": "tests/test_planning.py",
+      "git_blob_sha": "ebf112012e87f08e4580d65c84a789d98912255a",
+      "size_bytes": 1343,
+      "mode": "100644"
+    },
+    {
+      "path": "tests/test_registry.py",
+      "git_blob_sha": "9c26d41adc44b175026cc3831ad50da59e83cddf",
+      "size_bytes": 825,
+      "mode": "100644"
+    },
+    {
+      "path": "tests/test_sensors.py",
+      "git_blob_sha": "81a54bbf70d52fd5ee703094ba81b7bf046ab1fa",
+      "size_bytes": 3835,
+      "mode": "100644"
+    },
+    {
+      "path": "tests/test_sensors02.py",
+      "git_blob_sha": "1e97f6c6cc695a87458a1ab9350c9ff81e67a75b",
+      "size_bytes": 4906,
+      "mode": "100644"
+    },
+    {
+      "path": "tests/test_sensors05.py",
+      "git_blob_sha": "1ab38b21527dc68675fbbdc4e8c5ae6171207cec",
+      "size_bytes": 2259,
+      "mode": "100644"
+    },
+    {
+      "path": "tests/test_sensors34.py",
+      "git_blob_sha": "064fede4380e73174aa1e52bd5adbe4818bf3e60",
+      "size_bytes": 4385,
+      "mode": "100644"
+    },
+    {
+      "path": "tests/test_sensors68.py",
+      "git_blob_sha": "56af82f9564458949e5c708cad5587843812b59e",
+      "size_bytes": 4538,
+      "mode": "100644"
+    },
+    {
+      "path": "tests/test_smart.py",
+      "git_blob_sha": "87049f72ea79bb7f046556f8565d3fb1e9ce9e34",
+      "size_bytes": 3193,
+      "mode": "100644"
+    },
+    {
+      "path": "tests/test_spectral.py",
+      "git_blob_sha": "9e75746164166e8b3112a1b7c4eaa46e9661fbbc",
+      "size_bytes": 1285,
+      "mode": "100644"
+    },
+    {
+      "path": "tests/test_studies.py",
+      "git_blob_sha": "0b51387e5aa3bbd701ee5224bedf3f3bc46321b8",
+      "size_bytes": 5849,
+      "mode": "100644"
+    },
+    {
+      "path": "tests/test_synthetic_training.py",
+      "git_blob_sha": "347740c41278a4d2a434c51c0ddbdbf325bb7c15",
+      "size_bytes": 1326,
+      "mode": "100644"
+    },
+    {
+      "path": "tests/test_tracks.py",
+      "git_blob_sha": "bef372fbcfaee4e2b84327678bbcad4975fd7a25",
+      "size_bytes": 5989,
+      "mode": "100644"
+    },
+    {
+      "path": "tools/arena_budget.py",
+      "git_blob_sha": "efbed11cb1341d2d28f075dee12f1dc95b10700d",
+      "size_bytes": 1872,
+      "mode": "100644"
+    },
+    {
+      "path": "tools/build_adaptation.py",
+      "git_blob_sha": "afefc91c35fd2cc75f91ce167ff84ce8042aad8d",
+      "size_bytes": 8617,
+      "mode": "100644"
+    },
+    {
+      "path": "tools/build_arena.py",
+      "git_blob_sha": "49c9c91f4b87a21e8930fbff44849d56025bb1b6",
+      "size_bytes": 367,
+      "mode": "100644"
+    },
+    {
+      "path": "tools/build_champions.py",
+      "git_blob_sha": "b2d3b0512fe5301dc89ae2534d6ff7314ca07bf6",
+      "size_bytes": 362,
+      "mode": "100644"
+    },
+    {
+      "path": "tools/build_dg.py",
+      "git_blob_sha": "86e3bff7283fbf5b06cdec5282ad65b007bc56a9",
+      "size_bytes": 12816,
+      "mode": "100644"
+    },
+    {
+      "path": "tools/build_hl.py",
+      "git_blob_sha": "bf09a6a3cd1f52e5594ee95f4c10d669c944f28f",
+      "size_bytes": 357,
+      "mode": "100644"
+    },
+    {
+      "path": "tools/build_kaggle_sensors.py",
+      "git_blob_sha": "4645eb6bc516086ddb2f1f75e452b677c71efc39",
+      "size_bytes": 2726,
+      "mode": "100644"
+    },
+    {
+      "path": "tools/build_kaggle_sensors02.py",
+      "git_blob_sha": "f2c1ceacf5b67d5d5f49ca014cd66ae280c651e6",
+      "size_bytes": 3074,
+      "mode": "100644"
+    },
+    {
+      "path": "tools/build_kaggle_sensors05.py",
+      "git_blob_sha": "19bef8db0b2c0af279009f906b72da6cf1f9fabf",
+      "size_bytes": 2987,
+      "mode": "100644"
+    },
+    {
+      "path": "tools/build_kaggle_sensors34.py",
+      "git_blob_sha": "e29251fbea8c7d0b92fa8109d1306a9027385e8a",
+      "size_bytes": 3843,
+      "mode": "100644"
+    },
+    {
+      "path": "tools/build_kaggle_sensors68.py",
+      "git_blob_sha": "432b39a1f5daa3ce2b1128a80f6834300f5806ac",
+      "size_bytes": 3446,
+      "mode": "100644"
+    },
+    {
+      "path": "tools/build_landcover_notebook.py",
+      "git_blob_sha": "c8fa41689dd0b64d752908b50a4d7225360bcf26",
+      "size_bytes": 7697,
+      "mode": "100644"
+    },
+    {
+      "path": "tools/build_maps.py",
+      "git_blob_sha": "f1c2ebbe825076f694d7539835033c79eb836dc2",
+      "size_bytes": 347,
+      "mode": "100644"
+    },
+    {
+      "path": "tools/build_maps23.py",
+      "git_blob_sha": "c55e3d6c6dffbc664618acdf108838d19205df01",
+      "size_bytes": 351,
+      "mode": "100644"
+    },
+    {
+      "path": "tools/build_sensors.py",
+      "git_blob_sha": "bf7453df7ed44391592f518e4b647db297ef9e15",
+      "size_bytes": 356,
+      "mode": "100644"
+    },
+    {
+      "path": "tools/build_studies.py",
+      "git_blob_sha": "3afb1823d60ec390037325897bc8bc014420f8fe",
+      "size_bytes": 5873,
+      "mode": "100644"
+    },
+    {
+      "path": "tools/build_tracks.py",
+      "git_blob_sha": "4d48e71ff3b3dafbcbb8175e2484801c21cdab66",
+      "size_bytes": 6734,
+      "mode": "100644"
+    },
+    {
+      "path": "tools/colab_child.py",
+      "git_blob_sha": "aab202a6c4648a25bd35bb2da064087a56a50e04",
+      "size_bytes": 2675,
+      "mode": "100644"
+    },
+    {
+      "path": "tools/kaggle_sensors.py",
+      "git_blob_sha": "148df09d205988df3a2ee37c63a9fc127e80c2e7",
+      "size_bytes": 4872,
+      "mode": "100644"
+    },
+    {
+      "path": "tools/kaggle_sensors02.py",
+      "git_blob_sha": "bd7f849a92ce707a3a701de3bd924377fb128b3f",
+      "size_bytes": 3976,
+      "mode": "100644"
+    },
+    {
+      "path": "tools/kaggle_sensors05.py",
+      "git_blob_sha": "cef9fcd7940d1c6299654e7f2d9f36dcc412477f",
+      "size_bytes": 3956,
+      "mode": "100644"
+    },
+    {
+      "path": "tools/kaggle_sensors34.py",
+      "git_blob_sha": "302a63d591ae85a50e80484be0897b1205bf484f",
+      "size_bytes": 6091,
+      "mode": "100644"
+    },
+    {
+      "path": "tools/kaggle_sensors68.py",
+      "git_blob_sha": "75db1ef5787a0ec18cca32f038a03da905694f16",
+      "size_bytes": 5545,
+      "mode": "100644"
+    },
+    {
+      "path": "tools/merge_landcover.py",
+      "git_blob_sha": "ad7e8390ae372ffa857a0bdb00a95b22f755e865",
+      "size_bytes": 2852,
+      "mode": "100644"
+    }
+  ]
+}

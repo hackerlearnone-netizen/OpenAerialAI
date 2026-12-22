@@ -1,0 +1,468 @@
+{
+  "schema_version": 1,
+  "recorded_on": "2026-12-22",
+  "repository": "https://github.com/hackerlearnone-netizen/OpenAerialAI",
+  "baseline_commit": "1f734be8ac8fc981f84c6beb9c5f981d4dfec553",
+  "notes": "Public default-branch history as returned by GitHub. Timestamps/identities do not prove title; no private email copied.",
+  "commits": [
+    {
+      "sha": "1f734be8ac8fc981f84c6beb9c5f981d4dfec553",
+      "author_account": "yehuda-rubin",
+      "author_date_utc": "2026-12-21T21:32:58Z",
+      "committer_date_utc": "2026-12-21T21:32:58Z",
+      "signature_verified": false,
+      "signature_reason": "unsigned",
+      "subject": "Publish Sensors04 metrics and add resumable dual-T4 Sensors06 to Sensors08 external evaluations"
+    },
+    {
+      "sha": "290c61f107d2969ccb43102727f5057c7974a965",
+      "author_account": "yehuda-rubin",
+      "author_date_utc": "2026-12-21T21:08:19Z",
+      "committer_date_utc": "2026-12-21T21:08:19Z",
+      "signature_verified": false,
+      "signature_reason": "unsigned",
+      "subject": "Report Maps01 and queue resumable Maps02 detection and Maps03 segmentation from Drive checkpoints"
+    },
+    {
+      "sha": "dc9540d9de8d9a21076c01a85ca85e4052a6a1c5",
+      "author_account": "yehuda-rubin",
+      "author_date_utc": "2026-12-21T20:58:38Z",
+      "committer_date_utc": "2026-12-21T20:58:38Z",
+      "signature_verified": false,
+      "signature_reason": "unsigned",
+      "subject": "Report Sensors03 results and add resumable dual-T4 Sensors05 warm starts and PAN transfer"
+    },
+    {
+      "sha": "fc7a976bb6a15a8b0933e9ae522dd41ddb15a5f2",
+      "author_account": "yehuda-rubin",
+      "author_date_utc": "2026-12-21T19:52:52Z",
+      "committer_date_utc": "2026-12-21T19:52:52Z",
+      "signature_verified": false,
+      "signature_reason": "unsigned",
+      "subject": "Record Sensors02 results and add dual-T4 Sensors03 and Sensors04 pilots with CPU staging and resume"
+    },
+    {
+      "sha": "fdb7b388dacb11613227d4cd64013645fc898705",
+      "author_account": "yehuda-rubin",
+      "author_date_utc": "2026-12-21T19:21:04Z",
+      "committer_date_utc": "2026-12-21T19:21:04Z",
+      "signature_verified": false,
+      "signature_reason": "unsigned",
+      "subject": "Record Sensors01 and continue its nine experts with resumable dual-T4 Sensors02"
+    },
+    {
+      "sha": "f8b8f70b3f39e157906e226d13051461d6a8d275",
+      "author_account": "yehuda-rubin",
+      "author_date_utc": "2026-12-21T18:32:49Z",
+      "committer_date_utc": "2026-12-21T18:32:49Z",
+      "signature_verified": false,
+      "signature_reason": "unsigned",
+      "subject": "Replay Router V2, repeat Champions with saved weights and add dual-T4 Sensors notebooks"
+    },
+    {
+      "sha": "8db240b07b5fbfe014f97a0cc870f3c941f936eb",
+      "author_account": "yehuda-rubin",
+      "author_date_utc": "2026-12-21T17:11:35Z",
+      "committer_date_utc": "2026-12-21T17:11:35Z",
+      "signature_verified": false,
+      "signature_reason": "unsigned",
+      "subject": "Record complete Colab results for Arena smart02 (2026-12-21)"
+    },
+    {
+      "sha": "b3ca630873b6e71aa2a27f9a3e56539ea7b63c17",
+      "author_account": "yehuda-rubin",
+      "author_date_utc": "2026-12-21T17:02:14Z",
+      "committer_date_utc": "2026-12-21T17:02:14Z",
+      "signature_verified": false,
+      "signature_reason": "unsigned",
+      "subject": "Add resumable Colab pilots for SAR, thermal UAV and satellite time series"
+    },
+    {
+      "sha": "ab741ccdb2305b1f4642255f06c18e88f06b279c",
+      "author_account": "yehuda-rubin",
+      "author_date_utc": "2026-12-21T15:11:31Z",
+      "committer_date_utc": "2026-12-21T15:11:31Z",
+      "signature_verified": false,
+      "signature_reason": "unsigned",
+      "subject": "Support Colab G4 in Smart02 and Maps with existing Drive checkpoints"
+    },
+    {
+      "sha": "eaa7cb56bdae35e47d6fbeff7eee378b1dd0eb9f",
+      "author_account": "yehuda-rubin",
+      "author_date_utc": "2026-12-21T09:34:21Z",
+      "committer_date_utc": "2026-12-21T09:34:21Z",
+      "signature_verified": false,
+      "signature_reason": "unsigned",
+      "subject": "Keep ConvNeXt Tiny in FP32 across Arena probes, training and inference on Smart02 resume"
+    },
+    {
+      "sha": "c9b0f9b245fe9c20abba3d70554ac2f8c202af07",
+      "author_account": "yehuda-rubin",
+      "author_date_utc": "2026-12-21T09:09:33Z",
+      "committer_date_utc": "2026-12-21T09:09:33Z",
+      "signature_verified": false,
+      "signature_reason": "unsigned",
+      "subject": "Probe ConvNeXt CUDA forwards and preserve Smart02 resume across diagnostics update"
+    },
+    {
+      "sha": "aa1bf912ff2a76ead40bbb61c6c0ecb3350c26b6",
+      "author_account": "yehuda-rubin",
+      "author_date_utc": "2026-12-21T08:57:07Z",
+      "committer_date_utc": "2026-12-21T08:57:07Z",
+      "signature_verified": false,
+      "signature_reason": "unsigned",
+      "subject": "Stream Colab child output and preserve failure tails in private run logs"
+    },
+    {
+      "sha": "58334b86a00256fedb6aea254b9586af5a484b54",
+      "author_account": "yehuda-rubin",
+      "author_date_utc": "2026-12-21T08:18:28Z",
+      "committer_date_utc": "2026-12-21T08:18:28Z",
+      "signature_verified": false,
+      "signature_reason": "unsigned",
+      "subject": "Add resumable Maps queue for full LandCover.ai, VisDrone detection and burn segmentation"
+    },
+    {
+      "sha": "e58bb1622f40c3ddc8c21fe1208ec1371b9e6ed2",
+      "author_account": "yehuda-rubin",
+      "author_date_utc": "2026-12-21T08:00:48Z",
+      "committer_date_utc": "2026-12-21T08:00:48Z",
+      "signature_verified": false,
+      "signature_reason": "unsigned",
+      "subject": "Record measured Colab A100->L4 results for H-L (hl01, 2026-12-21)"
+    },
+    {
+      "sha": "ad0a10bcefd9b4e78faa03ccbc9eeb77bfa29d1c",
+      "author_account": "yehuda-rubin",
+      "author_date_utc": "2026-12-20T20:30:15Z",
+      "committer_date_utc": "2026-12-20T20:30:15Z",
+      "signature_verified": false,
+      "signature_reason": "unsigned",
+      "subject": "Tune Smart GPU batches by throughput with fixed effective updates and portable resume"
+    },
+    {
+      "sha": "c76b55ec292d4886198e5c16ad6307cda77da616",
+      "author_account": "yehuda-rubin",
+      "author_date_utc": "2026-12-20T20:15:29Z",
+      "committer_date_utc": "2026-12-20T20:15:29Z",
+      "signature_verified": false,
+      "signature_reason": "unsigned",
+      "subject": "Add Smart validation-based promotion and shared 80 CU Colab budget across L4 and A100 sessions"
+    },
+    {
+      "sha": "2de765781f311ff91d4844efe696f58b398df48e",
+      "author_account": "yehuda-rubin",
+      "author_date_utc": "2026-12-20T20:04:15Z",
+      "committer_date_utc": "2026-12-20T20:04:15Z",
+      "signature_verified": false,
+      "signature_reason": "unsigned",
+      "subject": "Add reproducible open-weight benchmark panels and resumable Colab CPU/GPU queue"
+    },
+    {
+      "sha": "c0e47c45ec8662e51502f9d17dab5a41e1c4d1de",
+      "author_account": "yehuda-rubin",
+      "author_date_utc": "2026-12-20T19:27:09Z",
+      "committer_date_utc": "2026-12-20T19:27:09Z",
+      "signature_verified": false,
+      "signature_reason": "unsigned",
+      "subject": "Resume H-L across L4 and A100 at batch boundaries with a 90-minute cap"
+    },
+    {
+      "sha": "a9ad58b37c2d6ddc059842196a884c99cb17fa6d",
+      "author_account": "yehuda-rubin",
+      "author_date_utc": "2026-12-20T19:15:17Z",
+      "committer_date_utc": "2026-12-20T19:15:17Z",
+      "signature_verified": false,
+      "signature_reason": "unsigned",
+      "subject": "Add serial H-L L4 queue with CPU staging, expert routing, external transfer and segmentation"
+    },
+    {
+      "sha": "f9b0f2667bfa1fb551c38995362177292f6480a1",
+      "author_account": "yehuda-rubin",
+      "author_date_utc": "2026-12-20T18:51:01Z",
+      "committer_date_utc": "2026-12-20T18:51:01Z",
+      "signature_verified": false,
+      "signature_reason": "unsigned",
+      "subject": "Complete dg01 results with G-resisc45, full D table, and F/E NLL metrics"
+    },
+    {
+      "sha": "4de35897c34f20add58673e990838d1467f57562",
+      "author_account": "yehuda-rubin",
+      "author_date_utc": "2026-12-20T18:16:28Z",
+      "committer_date_utc": "2026-12-20T18:16:28Z",
+      "signature_verified": false,
+      "signature_reason": "unsigned",
+      "subject": "Record measured Colab L4 results for D-G (dg01, 2026-12-20)"
+    },
+    {
+      "sha": "658ac4844fde9ae4f73fdf44dba956214f1267d9",
+      "author_account": "yehuda-rubin",
+      "author_date_utc": "2026-12-20T16:27:41Z",
+      "committer_date_utc": "2026-12-20T16:27:41Z",
+      "signature_verified": false,
+      "signature_reason": "unsigned",
+      "subject": "Bootstrap both D-G Colab environments with uv or system pip without ensurepip"
+    },
+    {
+      "sha": "b1583af6d5b066d682d95974b7366defbf0855e1",
+      "author_account": "yehuda-rubin",
+      "author_date_utc": "2026-12-20T12:19:08Z",
+      "committer_date_utc": "2026-12-20T12:19:08Z",
+      "signature_verified": false,
+      "signature_reason": "unsigned",
+      "subject": "Queue D through G on one L4 with TerraMind Base, paired EuroSAT and RESISC45"
+    },
+    {
+      "sha": "ec1b5a252fe6d359eb0c93d0aef976feaa38f8c4",
+      "author_account": "yehuda-rubin",
+      "author_date_utc": "2026-12-20T12:07:04Z",
+      "committer_date_utc": "2026-12-20T12:07:04Z",
+      "signature_verified": false,
+      "signature_reason": "unsigned",
+      "subject": "Record measured Colab L4 results for STUDIES_V2 (2026-12-20)"
+    },
+    {
+      "sha": "e6c3446755925fcba474812448eb47b8065b7795",
+      "author_account": "yehuda-rubin",
+      "author_date_utc": "2026-12-20T11:00:49Z",
+      "committer_date_utc": "2026-12-20T11:00:49Z",
+      "signature_verified": false,
+      "signature_reason": "unsigned",
+      "subject": "Add parallel L4 stability, fusion and scaling studies plus aerial RGB and public benchmarks"
+    },
+    {
+      "sha": "dc5dfb4377878e8836424f1df79e38c08eb9930c",
+      "author_account": "yehuda-rubin",
+      "author_date_utc": "2026-12-20T10:38:21Z",
+      "committer_date_utc": "2026-12-20T10:38:21Z",
+      "signature_verified": false,
+      "signature_reason": "unsigned",
+      "subject": "Record measured Colab L4 results for Tracks A and B (2026-12-20)"
+    },
+    {
+      "sha": "829deb0ec398b20a51a9920d7b7c0ff878d33576",
+      "author_account": "yehuda-rubin",
+      "author_date_utc": "2026-12-20T09:45:01Z",
+      "committer_date_utc": "2026-12-20T09:45:01Z",
+      "signature_verified": false,
+      "signature_reason": "unsigned",
+      "subject": "Prepare parallel L4 RGB and multispectral studies with CPU staging and separate B200 fusion pilot gate"
+    },
+    {
+      "sha": "6d1879fdcc711a13f752cbbb70cfb96f162c5a11",
+      "author_account": "yehuda-rubin",
+      "author_date_utc": "2026-12-20T09:28:53Z",
+      "committer_date_utc": "2026-12-20T09:28:53Z",
+      "signature_verified": false,
+      "signature_reason": "unsigned",
+      "subject": "Record measured Colab L4 results for RGB Adaptation v1 (2026-12-20)"
+    },
+    {
+      "sha": "62282e4bc8b2ddbc54385b4b2ad9b8b6f5b51a13",
+      "author_account": "yehuda-rubin",
+      "author_date_utc": "2026-12-20T09:10:35Z",
+      "committer_date_utc": "2026-12-20T09:10:35Z",
+      "signature_verified": false,
+      "signature_reason": "unsigned",
+      "subject": "Add three-expert family registry and split CPU/GPU LoRA and fine-tuning experiments"
+    },
+    {
+      "sha": "6bbb7b75ff8d7a65df770857c096d73ee5d38ed8",
+      "author_account": "yehuda-rubin",
+      "author_date_utc": "2026-12-20T08:51:24Z",
+      "committer_date_utc": "2026-12-20T08:51:24Z",
+      "signature_verified": false,
+      "signature_reason": "unsigned",
+      "subject": "Record measured Colab L4 results for Land Cover Suite 1 (2026-12-20)"
+    },
+    {
+      "sha": "d2df1e439e016da029b1daaf156bfa512063ab8f",
+      "author_account": "yehuda-rubin",
+      "author_date_utc": "2026-12-20T08:17:55Z",
+      "committer_date_utc": "2026-12-20T08:17:55Z",
+      "signature_verified": false,
+      "signature_reason": "unsigned",
+      "subject": "Fit Pasture validation capacity and verify RGB splits before large Colab downloads"
+    },
+    {
+      "sha": "2a7c80f656af67a433e8b05b511e477e5438377c",
+      "author_account": "yehuda-rubin",
+      "author_date_utc": "2026-12-20T07:48:36Z",
+      "committer_date_utc": "2026-12-20T07:48:36Z",
+      "signature_verified": false,
+      "signature_reason": "unsigned",
+      "subject": "Add Land Cover Suite 1 (10-class EuroSATSpatial, cascade, UC Merced, 13-band spectral)"
+    },
+    {
+      "sha": "d9dc02d2e019aa7020fae69e4400c4149db53708",
+      "author_account": "yehuda-rubin",
+      "author_date_utc": "2026-12-19T20:07:03Z",
+      "committer_date_utc": "2026-12-19T20:07:03Z",
+      "signature_verified": false,
+      "signature_reason": "unsigned",
+      "subject": "Record measured Colab L4 results for v0.15.0 efficiency benchmark (2026-12-19)"
+    },
+    {
+      "sha": "2ad099fb17b7b11123ea5a7c03300fa4a032b655",
+      "author_account": "yehuda-rubin",
+      "author_date_utc": "2026-12-19T19:56:55Z",
+      "committer_date_utc": "2026-12-19T19:56:55Z",
+      "signature_verified": false,
+      "signature_reason": "unsigned",
+      "subject": "Prepare v0.15.0 paired 16x16 and 64x64 efficiency benchmark"
+    },
+    {
+      "sha": "c8bfc7298231064394fccbbbbfd746d798bc67a6",
+      "author_account": "yehuda-rubin",
+      "author_date_utc": "2026-12-19T19:39:58Z",
+      "committer_date_utc": "2026-12-19T19:39:58Z",
+      "signature_verified": false,
+      "signature_reason": "unsigned",
+      "subject": "Record measured Colab L4 results for v0.14.0 studies (2026-12-19)"
+    },
+    {
+      "sha": "9f564ee2c8640d917555a20188353e9136233014",
+      "author_account": "hackerlearnone-netizen",
+      "author_date_utc": "2026-12-19T19:25:15Z",
+      "committer_date_utc": "2026-12-19T19:25:15Z",
+      "signature_verified": false,
+      "signature_reason": "unsigned",
+      "subject": "Prepare published EuroSATSpatial natural-cover assessment with fresh heads [skip ci]"
+    },
+    {
+      "sha": "e9d89221715c745b28d19a152af3c5a4ab21857c",
+      "author_account": "hackerlearnone-netizen",
+      "author_date_utc": "2026-12-19T19:18:21Z",
+      "committer_date_utc": "2026-12-19T19:18:21Z",
+      "signature_verified": false,
+      "signature_reason": "unsigned",
+      "subject": "Prepare separate fixed environmental calibration and correctness-supervised router comparison [skip ci]"
+    },
+    {
+      "sha": "02fa573f61ba866eb0f2290ca2c32e8cae8c6915",
+      "author_account": "hackerlearnone-netizen",
+      "author_date_utc": "2026-12-19T19:13:26Z",
+      "committer_date_utc": "2026-12-19T19:13:26Z",
+      "signature_verified": false,
+      "signature_reason": "unsigned",
+      "subject": "Prepare separate confirmatory natural-cover holdout and align runtime pins [skip ci]"
+    },
+    {
+      "sha": "535bd89ca4561dd7650822e146f66fc2e26540d6",
+      "author_account": "yehuda-rubin",
+      "author_date_utc": "2026-12-19T19:09:09Z",
+      "committer_date_utc": "2026-12-19T19:09:09Z",
+      "signature_verified": false,
+      "signature_reason": "unsigned",
+      "subject": "Record measured Colab L4 results and conclusions (2026-12-19)"
+    },
+    {
+      "sha": "b0d56bb57cbb3bfde800739fe66d5a50b06baf56",
+      "author_account": "hackerlearnone-netizen",
+      "author_date_utc": "2026-12-19T18:40:03Z",
+      "committer_date_utc": "2026-12-19T18:40:03Z",
+      "signature_verified": false,
+      "signature_reason": "unsigned",
+      "subject": "Pin TorchGeo compatibility and prepare approval-gated Colab setup [skip ci]"
+    },
+    {
+      "sha": "eb6ab3fd509debf0668dba0d9b7552fa8a13cdc2",
+      "author_account": "hackerlearnone-netizen",
+      "author_date_utc": "2026-12-19T18:35:31Z",
+      "committer_date_utc": "2026-12-19T18:35:31Z",
+      "signature_verified": false,
+      "signature_reason": "unsigned",
+      "subject": "Unify approval-gated Colab suite and refactor frozen-head training [skip ci]"
+    },
+    {
+      "sha": "c2871ef2af36f906c47f1ba4dc99148e1f076655",
+      "author_account": "hackerlearnone-netizen",
+      "author_date_utc": "2026-12-19T18:27:36Z",
+      "committer_date_utc": "2026-12-19T18:27:36Z",
+      "signature_verified": false,
+      "signature_reason": "unsigned",
+      "subject": "Prepare approval-gated learned top-1 environmental router study [skip ci]"
+    },
+    {
+      "sha": "9a8f93956898c7b898136dc4bb48203e674b4086",
+      "author_account": "hackerlearnone-netizen",
+      "author_date_utc": "2026-12-19T18:24:12Z",
+      "committer_date_utc": "2026-12-19T18:24:12Z",
+      "signature_verified": false,
+      "signature_reason": "unsigned",
+      "subject": "Prepare low-cost MobileNetV3 expert and fixed five-way comparison [skip ci]"
+    },
+    {
+      "sha": "34c1809f6f4d47dd74ff0d920eb123c8e298cf15",
+      "author_account": "hackerlearnone-netizen",
+      "author_date_utc": "2026-12-19T18:20:45Z",
+      "committer_date_utc": "2026-12-19T18:20:45Z",
+      "signature_verified": false,
+      "signature_reason": "unsigned",
+      "subject": "Prepare fixed dual-expert environmental ensemble evaluation [skip ci]"
+    },
+    {
+      "sha": "69239358af42fefb932862af1e4f32214ab5bd1a",
+      "author_account": "hackerlearnone-netizen",
+      "author_date_utc": "2026-12-19T18:16:12Z",
+      "committer_date_utc": "2026-12-19T18:16:12Z",
+      "signature_verified": false,
+      "signature_reason": "unsigned",
+      "subject": "Prepare TerraMind comparison and multi-expert research proposal [skip ci]"
+    },
+    {
+      "sha": "0d2277a2b84d43dbffcbadc8f4c1bd9653a6df51",
+      "author_account": "hackerlearnone-netizen",
+      "author_date_utc": "2026-12-19T18:11:29Z",
+      "committer_date_utc": "2026-12-19T18:11:29Z",
+      "signature_verified": false,
+      "signature_reason": "unsigned",
+      "subject": "Add approval-gated frozen DINOv2 environmental transfer pilot [skip ci]"
+    },
+    {
+      "sha": "9bab2e468f050882b78f61ba6d6908037d30f1ad",
+      "author_account": "hackerlearnone-netizen",
+      "author_date_utc": "2026-12-19T17:37:07Z",
+      "committer_date_utc": "2026-12-19T17:37:07Z",
+      "signature_verified": false,
+      "signature_reason": "unsigned",
+      "subject": "Prepare approval-gated environmental EuroSAT GPU pilot v0.4.0 [skip ci]"
+    },
+    {
+      "sha": "e2163a83b02cb5c800b1969518e2bec32203a3d8",
+      "author_account": "hackerlearnone-netizen",
+      "author_date_utc": "2026-12-19T17:31:57Z",
+      "committer_date_utc": "2026-12-19T17:31:57Z",
+      "signature_verified": false,
+      "signature_reason": "unsigned",
+      "subject": "Add approval-gated Colab and Kaggle CPU notebooks v0.3.0 [skip ci]"
+    },
+    {
+      "sha": "e85154bb976f011e6b9c2174530b7e4e9dba1166",
+      "author_account": "hackerlearnone-netizen",
+      "author_date_utc": "2026-12-19T17:26:44Z",
+      "committer_date_utc": "2026-12-19T17:26:44Z",
+      "signature_verified": false,
+      "signature_reason": "unsigned",
+      "subject": "Prepare approval-gated synthetic Modal training v0.2.0 [skip ci]"
+    },
+    {
+      "sha": "c92b5e7d3c99247efa4d5ac0400be230e24a7508",
+      "author_account": "hackerlearnone-netizen",
+      "author_date_utc": "2026-12-19T17:20:16Z",
+      "committer_date_utc": "2026-12-19T17:20:16Z",
+      "signature_verified": false,
+      "signature_reason": "unsigned",
+      "subject": "Initialize OpenAerialAI v0.1.0 research scaffold [skip ci]"
+    },
+    {
+      "sha": "9e773a28bf73f4a75c15c68f29bfcba1cd176318",
+      "author_account": "hackerlearnone-netizen",
+      "author_date_utc": "2026-12-19T17:19:32Z",
+      "committer_date_utc": "2026-12-19T17:19:32Z",
+      "signature_verified": true,
+      "signature_reason": "valid",
+      "subject": "Initial commit"
+    }
+  ]
+}

@@ -1,4 +1,6 @@
-# OpenAerialAI research model card | v0.15.0
+# OpenAerialAI research model card | v0.15.0 (historical core and subsequent reports)
+
+**Documentation update 2026-12-22:** The sections below preserve the original v0.15 research scope and evidence. Later reported extensions are indexed in [PROJECT_HISTORY.md](PROJECT_HISTORY.md) and the [results directory](../results/). Results are reported, not independently reproduced in this review. Planning-only sections describe their historical state and do not override later dated measurements. No trained weights or imagery are published in the repository; see [MODEL_PROVENANCE.md](MODEL_PROVENANCE.md) and [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md) for archived evidence and limitations. No new uses or deployments are approved.
 
 This repository provides experimental code and aggregate results. It distributes no trained weights or imagery.
 

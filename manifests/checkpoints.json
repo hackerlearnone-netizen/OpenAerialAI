@@ -1,0 +1,746 @@
+{
+  "schema_version": 1,
+  "recorded_on": "2026-12-22",
+  "baseline_commit": "1f734be8ac8fc981f84c6beb9c5f981d4dfec553",
+  "verification": "reported_only; no private file accessed, independently hashed or verified",
+  "occurrences": 105,
+  "unique_reported_digests": 62,
+  "notes": "Only model/checkpoint-specific fields in existing public result JSON. Repeated occurrences are not separate artifacts; missing artifacts not inferred.",
+  "records": [
+    {
+      "source": "results/colab_2026-12-19_summary.json",
+      "field": "real_imagery_test.dinov2_small.weight_sha256",
+      "sha256": "ae1e99fcefd534ed978cdeb8326f08030c96e28b7a81ffcbc98a857c84d14be1",
+      "kind": "reported_base_weight",
+      "verification": "reported_only"
+    },
+    {
+      "source": "results/colab_2026-12-19_summary.json",
+      "field": "real_imagery_test.dinov2_small.head_sha256",
+      "sha256": "4e0ed9a9bfa32390baf141ec83fd1cb779baf0bbe5de74509db2f40e933370de",
+      "kind": "reported_checkpoint_or_weight",
+      "verification": "reported_only"
+    },
+    {
+      "source": "results/colab_2026-12-19_summary.json",
+      "field": "real_imagery_test.terramind_tiny.weight_sha256",
+      "sha256": "e56ea9ebcd4451078b9ca4893d5cd8a89bbee376ae16829c3e7fbbbc76de0eba",
+      "kind": "reported_base_weight",
+      "verification": "reported_only"
+    },
+    {
+      "source": "results/colab_2026-12-19_summary.json",
+      "field": "real_imagery_test.terramind_tiny.head_sha256",
+      "sha256": "b30019a70232fc7b6042425b515607f278e598e43fed4a51ef407ad9db45fda7",
+      "kind": "reported_checkpoint_or_weight",
+      "verification": "reported_only"
+    },
+    {
+      "source": "results/colab_2026-12-19_summary.json",
+      "field": "real_imagery_test.mobilenetv3_small.weight_sha256",
+      "sha256": "46d2c063b18125884c48937afa4c49e18128869e52e8db96df48bf0a4d7ff697",
+      "kind": "reported_base_weight",
+      "verification": "reported_only"
+    },
+    {
+      "source": "results/colab_2026-12-19_summary.json",
+      "field": "real_imagery_test.mobilenetv3_small.head_sha256",
+      "sha256": "96ac72f138746087a53ec9d53754c69c6c4b854f539c4723f229470adfc94285",
+      "kind": "reported_checkpoint_or_weight",
+      "verification": "reported_only"
+    },
+    {
+      "source": "results/maps01_summary.json",
+      "field": "land.fit.sha",
+      "sha256": "f4e3ec7b5c5b2c846a44edd054e1d0357c86ab6dfa48f764ac2f13e250503d0b",
+      "kind": "reported_checkpoint_or_weight",
+      "verification": "reported_only"
+    },
+    {
+      "source": "results/maps01_summary.json",
+      "field": "drone.fit.sha",
+      "sha256": "72253d40b7e2d505233fa2719fdee6c240270a9f11b074a622771b658b05ab44",
+      "kind": "reported_checkpoint_or_weight",
+      "verification": "reported_only"
+    },
+    {
+      "source": "results/maps01_summary.json",
+      "field": "burn.fit.sha",
+      "sha256": "c560157525a40d316cf0f86759b45a16092ba5e03356777398d2079005952a44",
+      "kind": "reported_checkpoint_or_weight",
+      "verification": "reported_only"
+    },
+    {
+      "source": "results/sensors01_summary.json",
+      "field": "tasks.sar.experts.cnn.sha256",
+      "sha256": "5a7904be6c537c17f1f2e13361bb6bd120e7d73c483e4fbb017a3bb64011c8fb",
+      "kind": "reported_checkpoint_or_weight",
+      "verification": "reported_only"
+    },
+    {
+      "source": "results/sensors01_summary.json",
+      "field": "tasks.sar.experts.dilated.sha256",
+      "sha256": "ae7a5cb474597b4d341c62175c3bbeb4e93deccfcf777e6fdc712ce0c6571bf4",
+      "kind": "reported_checkpoint_or_weight",
+      "verification": "reported_only"
+    },
+    {
+      "source": "results/sensors01_summary.json",
+      "field": "tasks.sar.experts.residual.sha256",
+      "sha256": "c06c3defc61b7553750b727bc22b0e40fcc9d719c83fd42e75c9213649640015",
+      "kind": "reported_checkpoint_or_weight",
+      "verification": "reported_only"
+    },
+    {
+      "source": "results/sensors01_summary.json",
+      "field": "tasks.thermal.experts.residual.sha256",
+      "sha256": "4ede43922dc8479637dc4fd61fa1c7f78c87a365dcf46ef0c6b93d3726846c04",
+      "kind": "reported_checkpoint_or_weight",
+      "verification": "reported_only"
+    },
+    {
+      "source": "results/sensors01_summary.json",
+      "field": "tasks.thermal.experts.cnn.sha256",
+      "sha256": "dec94a132a5ca2cfcad204fd677e431e486d3b4ee85f57de47919c78c8000c7e",
+      "kind": "reported_checkpoint_or_weight",
+      "verification": "reported_only"
+    },
+    {
+      "source": "results/sensors01_summary.json",
+      "field": "tasks.thermal.experts.dilated.sha256",
+      "sha256": "3e4e6da3ba92c7d9c820ef1db3c09eeb71a0e39a0e5ca145b039f193bacd34d2",
+      "kind": "reported_checkpoint_or_weight",
+      "verification": "reported_only"
+    },
+    {
+      "source": "results/sensors01_summary.json",
+      "field": "tasks.temporal.experts.conv1d.sha256",
+      "sha256": "eed7f04a7d7ec953595603636168b2de6a9c551df13f62695856a95925e9f9fa",
+      "kind": "reported_checkpoint_or_weight",
+      "verification": "reported_only"
+    },
+    {
+      "source": "results/sensors01_summary.json",
+      "field": "tasks.temporal.experts.transformer.sha256",
+      "sha256": "abc87ba1ade47f08ef75a4a7eba3f700becae3cb8763ea427e6e1afff5bc3a93",
+      "kind": "reported_checkpoint_or_weight",
+      "verification": "reported_only"
+    },
+    {
+      "source": "results/sensors01_summary.json",
+      "field": "tasks.temporal.experts.gru.sha256",
+      "sha256": "21dd6e630bc71934fe7d0df653a831d8b6e513b76ec914ba040f77ee3c04f9a0",
+      "kind": "reported_checkpoint_or_weight",
+      "verification": "reported_only"
+    },
+    {
+      "source": "results/sensors02_summary.json",
+      "field": "weights.sar/cnn/best.safetensors",
+      "sha256": "d4498d70792592f409a22157771f3abba0711084ca9d4fd9ef4b2d4c97fc6094",
+      "kind": "reported_checkpoint_or_weight",
+      "verification": "reported_only"
+    },
+    {
+      "source": "results/sensors02_summary.json",
+      "field": "weights.sar/residual/best.safetensors",
+      "sha256": "7dc9422531fb1afcf48ecfa281ea7c29c5afc448a033982e205f91b35f84b876",
+      "kind": "reported_checkpoint_or_weight",
+      "verification": "reported_only"
+    },
+    {
+      "source": "results/sensors02_summary.json",
+      "field": "weights.sar/dilated/best.safetensors",
+      "sha256": "a482ece81ebe84a741bdb34bdc19bc8f7cba801996c13b30c6eea4d1dca5220e",
+      "kind": "reported_checkpoint_or_weight",
+      "verification": "reported_only"
+    },
+    {
+      "source": "results/sensors02_summary.json",
+      "field": "weights.sar/moco/best.safetensors",
+      "sha256": "668a9a649264876f3970182bad2897ff2cbeb6b99ce6efe9efb843392971228e",
+      "kind": "reported_checkpoint_or_weight",
+      "verification": "reported_only"
+    },
+    {
+      "source": "results/sensors02_summary.json",
+      "field": "weights.thermal/cnn/best.safetensors",
+      "sha256": "0e58a44de9e3b41bce2035cd2c8eee3280236c22da74f5c981531370e967f43c",
+      "kind": "reported_checkpoint_or_weight",
+      "verification": "reported_only"
+    },
+    {
+      "source": "results/sensors02_summary.json",
+      "field": "weights.thermal/residual/best.safetensors",
+      "sha256": "dd145013636e3fbe0fa9cb4930bfc985946f3c6ea2095045ffa719b763378ff5",
+      "kind": "reported_checkpoint_or_weight",
+      "verification": "reported_only"
+    },
+    {
+      "source": "results/sensors02_summary.json",
+      "field": "weights.thermal/dilated/best.safetensors",
+      "sha256": "d6221be8863b57f66a671635d390f35a2d8e8afb821d48158d427ce6124efc13",
+      "kind": "reported_checkpoint_or_weight",
+      "verification": "reported_only"
+    },
+    {
+      "source": "results/sensors02_summary.json",
+      "field": "weights.temporal/conv1d/best.safetensors",
+      "sha256": "43c323d2c80dd9468895f2cd5e2ad0885b788ad4fc8fae908a0d8a01207f915a",
+      "kind": "reported_checkpoint_or_weight",
+      "verification": "reported_only"
+    },
+    {
+      "source": "results/sensors02_summary.json",
+      "field": "weights.temporal/gru/best.safetensors",
+      "sha256": "e2eb7088886114af2baf3a05553981f188d27a3c7d312b1611e636b37f1ddc42",
+      "kind": "reported_checkpoint_or_weight",
+      "verification": "reported_only"
+    },
+    {
+      "source": "results/sensors02_summary.json",
+      "field": "weights.temporal/transformer/best.safetensors",
+      "sha256": "ec993899927ede39e3667d470fbd0e6dc8fff4cbedd8b735dec83cb5c8e98dc1",
+      "kind": "reported_checkpoint_or_weight",
+      "verification": "reported_only"
+    },
+    {
+      "source": "results/sensors02_summary.json",
+      "field": "weights.moco.pth",
+      "sha256": "906e4356da0ff06ce0388cba50dd4f310ba6abbee706c5303c129d8aead98082",
+      "kind": "reported_checkpoint_or_weight",
+      "verification": "reported_only"
+    },
+    {
+      "source": "results/sensors02_summary.json",
+      "field": "tasks.sar.experts.cnn.sha256",
+      "sha256": "d4498d70792592f409a22157771f3abba0711084ca9d4fd9ef4b2d4c97fc6094",
+      "kind": "reported_checkpoint_or_weight",
+      "verification": "reported_only"
+    },
+    {
+      "source": "results/sensors02_summary.json",
+      "field": "tasks.sar.experts.residual.sha256",
+      "sha256": "7dc9422531fb1afcf48ecfa281ea7c29c5afc448a033982e205f91b35f84b876",
+      "kind": "reported_checkpoint_or_weight",
+      "verification": "reported_only"
+    },
+    {
+      "source": "results/sensors02_summary.json",
+      "field": "tasks.sar.experts.dilated.sha256",
+      "sha256": "a482ece81ebe84a741bdb34bdc19bc8f7cba801996c13b30c6eea4d1dca5220e",
+      "kind": "reported_checkpoint_or_weight",
+      "verification": "reported_only"
+    },
+    {
+      "source": "results/sensors02_summary.json",
+      "field": "tasks.sar.experts.moco.sha256",
+      "sha256": "668a9a649264876f3970182bad2897ff2cbeb6b99ce6efe9efb843392971228e",
+      "kind": "reported_checkpoint_or_weight",
+      "verification": "reported_only"
+    },
+    {
+      "source": "results/sensors02_summary.json",
+      "field": "tasks.thermal.experts.cnn.sha256",
+      "sha256": "0e58a44de9e3b41bce2035cd2c8eee3280236c22da74f5c981531370e967f43c",
+      "kind": "reported_checkpoint_or_weight",
+      "verification": "reported_only"
+    },
+    {
+      "source": "results/sensors02_summary.json",
+      "field": "tasks.thermal.experts.residual.sha256",
+      "sha256": "dd145013636e3fbe0fa9cb4930bfc985946f3c6ea2095045ffa719b763378ff5",
+      "kind": "reported_checkpoint_or_weight",
+      "verification": "reported_only"
+    },
+    {
+      "source": "results/sensors02_summary.json",
+      "field": "tasks.thermal.experts.dilated.sha256",
+      "sha256": "d6221be8863b57f66a671635d390f35a2d8e8afb821d48158d427ce6124efc13",
+      "kind": "reported_checkpoint_or_weight",
+      "verification": "reported_only"
+    },
+    {
+      "source": "results/sensors02_summary.json",
+      "field": "tasks.temporal.experts.conv1d.sha256",
+      "sha256": "43c323d2c80dd9468895f2cd5e2ad0885b788ad4fc8fae908a0d8a01207f915a",
+      "kind": "reported_checkpoint_or_weight",
+      "verification": "reported_only"
+    },
+    {
+      "source": "results/sensors02_summary.json",
+      "field": "tasks.temporal.experts.gru.sha256",
+      "sha256": "e2eb7088886114af2baf3a05553981f188d27a3c7d312b1611e636b37f1ddc42",
+      "kind": "reported_checkpoint_or_weight",
+      "verification": "reported_only"
+    },
+    {
+      "source": "results/sensors02_summary.json",
+      "field": "tasks.temporal.experts.transformer.sha256",
+      "sha256": "ec993899927ede39e3667d470fbd0e6dc8fff4cbedd8b735dec83cb5c8e98dc1",
+      "kind": "reported_checkpoint_or_weight",
+      "verification": "reported_only"
+    },
+    {
+      "source": "results/sensors03_summary.json",
+      "field": "tasks.hyper.runs.42.mlp.sha256",
+      "sha256": "2f2c0f3fe532bd0350e528c16ef703eb4a82697ae5c71d3419bb884623e2d22c",
+      "kind": "reported_checkpoint_or_weight",
+      "verification": "reported_only"
+    },
+    {
+      "source": "results/sensors03_summary.json",
+      "field": "tasks.hyper.runs.42.spectral.sha256",
+      "sha256": "54d40e201f9078b51531448fa99876721d7f180d2f89f3b70164213966076b31",
+      "kind": "reported_checkpoint_or_weight",
+      "verification": "reported_only"
+    },
+    {
+      "source": "results/sensors03_summary.json",
+      "field": "tasks.hyper.runs.42.wide.sha256",
+      "sha256": "b00b3d8b0af4994ff2b8b0fef9e6f76d581360d10ad71732141205eb771e0d4d",
+      "kind": "reported_checkpoint_or_weight",
+      "verification": "reported_only"
+    },
+    {
+      "source": "results/sensors03_summary.json",
+      "field": "tasks.lidar.runs.42.pointnet.sha256",
+      "sha256": "f6f621d8e98c182d2f14e43752cff629cae52eb712e57118608c34cea096c6b3",
+      "kind": "reported_checkpoint_or_weight",
+      "verification": "reported_only"
+    },
+    {
+      "source": "results/sensors03_summary.json",
+      "field": "tasks.lidar.runs.42.local.sha256",
+      "sha256": "dd4958f68cdc95adaab67588ffc652c3fc26f506a09b3391e2ada441dd10097e",
+      "kind": "reported_checkpoint_or_weight",
+      "verification": "reported_only"
+    },
+    {
+      "source": "results/sensors03_summary.json",
+      "field": "tasks.lidar.runs.42.flat.sha256",
+      "sha256": "cd2e95852e1a2277ee7028ead62cb3a08dea75bd6e98b80ffde42c6f0266623c",
+      "kind": "reported_checkpoint_or_weight",
+      "verification": "reported_only"
+    },
+    {
+      "source": "results/sensors03_summary.json",
+      "field": "tasks.pan.runs.42.cnn.sha256",
+      "sha256": "9d20b87daab515c400a1756ba95a0287853c0a6961d0069f22d98e2181139c31",
+      "kind": "reported_checkpoint_or_weight",
+      "verification": "reported_only"
+    },
+    {
+      "source": "results/sensors03_summary.json",
+      "field": "tasks.pan.runs.42.residual.sha256",
+      "sha256": "b6708d5c256aef728f7e3d1c61b586489be63e9852280e1caedd8bfe7d3df3e1",
+      "kind": "reported_checkpoint_or_weight",
+      "verification": "reported_only"
+    },
+    {
+      "source": "results/sensors03_summary.json",
+      "field": "tasks.pan.runs.42.dilated.sha256",
+      "sha256": "52ee7b87b28c5c6b5332ded1dbdef90e8cb1e734565ec1b8f363a93a0e9d155e",
+      "kind": "reported_checkpoint_or_weight",
+      "verification": "reported_only"
+    },
+    {
+      "source": "results/sensors03_summary.json",
+      "field": "weights.42/hyper/mlp/best.safetensors",
+      "sha256": "2f2c0f3fe532bd0350e528c16ef703eb4a82697ae5c71d3419bb884623e2d22c",
+      "kind": "reported_checkpoint_or_weight",
+      "verification": "reported_only"
+    },
+    {
+      "source": "results/sensors03_summary.json",
+      "field": "weights.42/hyper/spectral/best.safetensors",
+      "sha256": "54d40e201f9078b51531448fa99876721d7f180d2f89f3b70164213966076b31",
+      "kind": "reported_checkpoint_or_weight",
+      "verification": "reported_only"
+    },
+    {
+      "source": "results/sensors03_summary.json",
+      "field": "weights.42/hyper/wide/best.safetensors",
+      "sha256": "b00b3d8b0af4994ff2b8b0fef9e6f76d581360d10ad71732141205eb771e0d4d",
+      "kind": "reported_checkpoint_or_weight",
+      "verification": "reported_only"
+    },
+    {
+      "source": "results/sensors03_summary.json",
+      "field": "weights.42/lidar/pointnet/best.safetensors",
+      "sha256": "f6f621d8e98c182d2f14e43752cff629cae52eb712e57118608c34cea096c6b3",
+      "kind": "reported_checkpoint_or_weight",
+      "verification": "reported_only"
+    },
+    {
+      "source": "results/sensors03_summary.json",
+      "field": "weights.42/lidar/local/best.safetensors",
+      "sha256": "dd4958f68cdc95adaab67588ffc652c3fc26f506a09b3391e2ada441dd10097e",
+      "kind": "reported_checkpoint_or_weight",
+      "verification": "reported_only"
+    },
+    {
+      "source": "results/sensors03_summary.json",
+      "field": "weights.42/lidar/flat/best.safetensors",
+      "sha256": "cd2e95852e1a2277ee7028ead62cb3a08dea75bd6e98b80ffde42c6f0266623c",
+      "kind": "reported_checkpoint_or_weight",
+      "verification": "reported_only"
+    },
+    {
+      "source": "results/sensors03_summary.json",
+      "field": "weights.42/pan/cnn/best.safetensors",
+      "sha256": "9d20b87daab515c400a1756ba95a0287853c0a6961d0069f22d98e2181139c31",
+      "kind": "reported_checkpoint_or_weight",
+      "verification": "reported_only"
+    },
+    {
+      "source": "results/sensors03_summary.json",
+      "field": "weights.42/pan/residual/best.safetensors",
+      "sha256": "b6708d5c256aef728f7e3d1c61b586489be63e9852280e1caedd8bfe7d3df3e1",
+      "kind": "reported_checkpoint_or_weight",
+      "verification": "reported_only"
+    },
+    {
+      "source": "results/sensors03_summary.json",
+      "field": "weights.42/pan/dilated/best.safetensors",
+      "sha256": "52ee7b87b28c5c6b5332ded1dbdef90e8cb1e734565ec1b8f363a93a0e9d155e",
+      "kind": "reported_checkpoint_or_weight",
+      "verification": "reported_only"
+    },
+    {
+      "source": "results/sensors04_summary.json",
+      "field": "tasks.sar.runs.42.residual.sha256",
+      "sha256": "3140bab60fa4513a403b1b83e0bed0e880e3b74055a1d5ef56b2bdc0fea46e01",
+      "kind": "reported_checkpoint_or_weight",
+      "verification": "reported_only"
+    },
+    {
+      "source": "results/sensors04_summary.json",
+      "field": "tasks.sar.runs.42.moco.sha256",
+      "sha256": "1b2785b753743aeebed9c50e467b0b7c0187803f692d5ab1f9232a5d01879907",
+      "kind": "reported_checkpoint_or_weight",
+      "verification": "reported_only"
+    },
+    {
+      "source": "results/sensors04_summary.json",
+      "field": "tasks.sar.runs.137.residual.sha256",
+      "sha256": "52dbba50a61f8b4da4e9551710e27c155fb80d154f1d1aaa07e7e2696b34f623",
+      "kind": "reported_checkpoint_or_weight",
+      "verification": "reported_only"
+    },
+    {
+      "source": "results/sensors04_summary.json",
+      "field": "tasks.sar.runs.137.moco.sha256",
+      "sha256": "770acfc813e128e2cc6be8d932ac4b334be28a8d920358df9972b626664209b6",
+      "kind": "reported_checkpoint_or_weight",
+      "verification": "reported_only"
+    },
+    {
+      "source": "results/sensors04_summary.json",
+      "field": "tasks.sar.runs.2026.residual.sha256",
+      "sha256": "23bd07559d1a0c29be751524d465c7fe526674e7548af846ea644178e92cf3cf",
+      "kind": "reported_checkpoint_or_weight",
+      "verification": "reported_only"
+    },
+    {
+      "source": "results/sensors04_summary.json",
+      "field": "tasks.sar.runs.2026.moco.sha256",
+      "sha256": "3934e35cac91dc5dc70a9fbcefc534717bdef0ebcf8d374a7a678136c65ffee4",
+      "kind": "reported_checkpoint_or_weight",
+      "verification": "reported_only"
+    },
+    {
+      "source": "results/sensors04_summary.json",
+      "field": "tasks.thermal.runs.42.cnn.sha256",
+      "sha256": "3a213d242b4700dd90d377f2599281fa1d184a392bc0c8a308ef162a4c1dceee",
+      "kind": "reported_checkpoint_or_weight",
+      "verification": "reported_only"
+    },
+    {
+      "source": "results/sensors04_summary.json",
+      "field": "tasks.thermal.runs.42.residual.sha256",
+      "sha256": "80f9faa7c3475ca0013d2a080d01d49290e49ca1d6e69bf1a44f7d92b096e4ba",
+      "kind": "reported_checkpoint_or_weight",
+      "verification": "reported_only"
+    },
+    {
+      "source": "results/sensors04_summary.json",
+      "field": "tasks.thermal.runs.42.dilated.sha256",
+      "sha256": "2b735b1460e62d4847f90b06dceef9e1720fd3770dd4ee29bf7ed90e7c4bbaf1",
+      "kind": "reported_checkpoint_or_weight",
+      "verification": "reported_only"
+    },
+    {
+      "source": "results/sensors04_summary.json",
+      "field": "tasks.thermal.runs.137.cnn.sha256",
+      "sha256": "0beb4de0caf06c59e4408f69f7aecb824ade761bb47743fb5acc4195e3379c81",
+      "kind": "reported_checkpoint_or_weight",
+      "verification": "reported_only"
+    },
+    {
+      "source": "results/sensors04_summary.json",
+      "field": "tasks.thermal.runs.137.residual.sha256",
+      "sha256": "4487eb0ff4997975762c103627c327ddce633260b8b5f333bc16f6c353f466f9",
+      "kind": "reported_checkpoint_or_weight",
+      "verification": "reported_only"
+    },
+    {
+      "source": "results/sensors04_summary.json",
+      "field": "tasks.thermal.runs.137.dilated.sha256",
+      "sha256": "28e895b7748bf95e8f5245df0facdb8b7faf2a5e5c26fa31347f6f273f880e64",
+      "kind": "reported_checkpoint_or_weight",
+      "verification": "reported_only"
+    },
+    {
+      "source": "results/sensors04_summary.json",
+      "field": "tasks.thermal.runs.2026.cnn.sha256",
+      "sha256": "756335f788e2643f7a14bb47d170d5acd1ecf282a12804bd38484fc869aeccdd",
+      "kind": "reported_checkpoint_or_weight",
+      "verification": "reported_only"
+    },
+    {
+      "source": "results/sensors04_summary.json",
+      "field": "tasks.thermal.runs.2026.residual.sha256",
+      "sha256": "3fd680caf6f1b01e6069fd436c6238a29ca8ee4a216c5e28d6d38aa86ab87483",
+      "kind": "reported_checkpoint_or_weight",
+      "verification": "reported_only"
+    },
+    {
+      "source": "results/sensors04_summary.json",
+      "field": "tasks.thermal.runs.2026.dilated.sha256",
+      "sha256": "e2e5fc2f26315b4b45c6259a8e2d07180db6ec413eee6ceaf1bf1660c8f15ef5",
+      "kind": "reported_checkpoint_or_weight",
+      "verification": "reported_only"
+    },
+    {
+      "source": "results/sensors04_summary.json",
+      "field": "tasks.temporal.runs.42.gru.sha256",
+      "sha256": "89cb60d54ecc9eb2b92c3a1c1ee085471a4a10eb57b4c9b2aea1c7225a971348",
+      "kind": "reported_checkpoint_or_weight",
+      "verification": "reported_only"
+    },
+    {
+      "source": "results/sensors04_summary.json",
+      "field": "tasks.temporal.runs.42.transformer.sha256",
+      "sha256": "6c28f7d31b806e41b1cdbf02768487eb3e80a0972a7bf4bf747e22113c14384e",
+      "kind": "reported_checkpoint_or_weight",
+      "verification": "reported_only"
+    },
+    {
+      "source": "results/sensors04_summary.json",
+      "field": "tasks.temporal.runs.137.gru.sha256",
+      "sha256": "66b4c56379b5aeb1be8c451cfef69bbedc27287a39f39f207dfa5a4df552fbb1",
+      "kind": "reported_checkpoint_or_weight",
+      "verification": "reported_only"
+    },
+    {
+      "source": "results/sensors04_summary.json",
+      "field": "tasks.temporal.runs.137.transformer.sha256",
+      "sha256": "c38d93af5242b87c85c5ea167952248757d8148071ef4e6ae267ce8d2db6467d",
+      "kind": "reported_checkpoint_or_weight",
+      "verification": "reported_only"
+    },
+    {
+      "source": "results/sensors04_summary.json",
+      "field": "tasks.temporal.runs.2026.gru.sha256",
+      "sha256": "88f71e486ee749a69fb7095e6dc25545d8dc05de097f811b4e9eeee2b9847d9f",
+      "kind": "reported_checkpoint_or_weight",
+      "verification": "reported_only"
+    },
+    {
+      "source": "results/sensors04_summary.json",
+      "field": "tasks.temporal.runs.2026.transformer.sha256",
+      "sha256": "fcc9570b64aa24910b224b2ee4645ec89b35d159b1f9412b94263d2b70fe81ed",
+      "kind": "reported_checkpoint_or_weight",
+      "verification": "reported_only"
+    },
+    {
+      "source": "results/sensors04_summary.json",
+      "field": "tasks.detection.runs.42.frcnn.sha256",
+      "sha256": "0ea965f662e8f0c8ecd4bea4103f1969ff3ed1f5c2c3bd03822d05c911e2139b",
+      "kind": "reported_checkpoint_or_weight",
+      "verification": "reported_only"
+    },
+    {
+      "source": "results/sensors04_summary.json",
+      "field": "tasks.detection.runs.137.frcnn.sha256",
+      "sha256": "fe7a2aeab4e7d5e2ecae05dcf22377f2a3266954d34011374ae52ce00bf15e08",
+      "kind": "reported_checkpoint_or_weight",
+      "verification": "reported_only"
+    },
+    {
+      "source": "results/sensors04_summary.json",
+      "field": "tasks.detection.runs.2026.frcnn.sha256",
+      "sha256": "d65f62497ffb4eefa2ed19857903ee11c820e00e726be9db89e119ca44133ae8",
+      "kind": "reported_checkpoint_or_weight",
+      "verification": "reported_only"
+    },
+    {
+      "source": "results/sensors04_summary.json",
+      "field": "weights.42/sar/residual/best.safetensors",
+      "sha256": "3140bab60fa4513a403b1b83e0bed0e880e3b74055a1d5ef56b2bdc0fea46e01",
+      "kind": "reported_checkpoint_or_weight",
+      "verification": "reported_only"
+    },
+    {
+      "source": "results/sensors04_summary.json",
+      "field": "weights.42/sar/moco/best.safetensors",
+      "sha256": "1b2785b753743aeebed9c50e467b0b7c0187803f692d5ab1f9232a5d01879907",
+      "kind": "reported_checkpoint_or_weight",
+      "verification": "reported_only"
+    },
+    {
+      "source": "results/sensors04_summary.json",
+      "field": "weights.137/sar/residual/best.safetensors",
+      "sha256": "52dbba50a61f8b4da4e9551710e27c155fb80d154f1d1aaa07e7e2696b34f623",
+      "kind": "reported_checkpoint_or_weight",
+      "verification": "reported_only"
+    },
+    {
+      "source": "results/sensors04_summary.json",
+      "field": "weights.137/sar/moco/best.safetensors",
+      "sha256": "770acfc813e128e2cc6be8d932ac4b334be28a8d920358df9972b626664209b6",
+      "kind": "reported_checkpoint_or_weight",
+      "verification": "reported_only"
+    },
+    {
+      "source": "results/sensors04_summary.json",
+      "field": "weights.2026/sar/residual/best.safetensors",
+      "sha256": "23bd07559d1a0c29be751524d465c7fe526674e7548af846ea644178e92cf3cf",
+      "kind": "reported_checkpoint_or_weight",
+      "verification": "reported_only"
+    },
+    {
+      "source": "results/sensors04_summary.json",
+      "field": "weights.2026/sar/moco/best.safetensors",
+      "sha256": "3934e35cac91dc5dc70a9fbcefc534717bdef0ebcf8d374a7a678136c65ffee4",
+      "kind": "reported_checkpoint_or_weight",
+      "verification": "reported_only"
+    },
+    {
+      "source": "results/sensors04_summary.json",
+      "field": "weights.42/thermal/cnn/best.safetensors",
+      "sha256": "3a213d242b4700dd90d377f2599281fa1d184a392bc0c8a308ef162a4c1dceee",
+      "kind": "reported_checkpoint_or_weight",
+      "verification": "reported_only"
+    },
+    {
+      "source": "results/sensors04_summary.json",
+      "field": "weights.42/thermal/residual/best.safetensors",
+      "sha256": "80f9faa7c3475ca0013d2a080d01d49290e49ca1d6e69bf1a44f7d92b096e4ba",
+      "kind": "reported_checkpoint_or_weight",
+      "verification": "reported_only"
+    },
+    {
+      "source": "results/sensors04_summary.json",
+      "field": "weights.42/thermal/dilated/best.safetensors",
+      "sha256": "2b735b1460e62d4847f90b06dceef9e1720fd3770dd4ee29bf7ed90e7c4bbaf1",
+      "kind": "reported_checkpoint_or_weight",
+      "verification": "reported_only"
+    },
+    {
+      "source": "results/sensors04_summary.json",
+      "field": "weights.137/thermal/cnn/best.safetensors",
+      "sha256": "0beb4de0caf06c59e4408f69f7aecb824ade761bb47743fb5acc4195e3379c81",
+      "kind": "reported_checkpoint_or_weight",
+      "verification": "reported_only"
+    },
+    {
+      "source": "results/sensors04_summary.json",
+      "field": "weights.137/thermal/residual/best.safetensors",
+      "sha256": "4487eb0ff4997975762c103627c327ddce633260b8b5f333bc16f6c353f466f9",
+      "kind": "reported_checkpoint_or_weight",
+      "verification": "reported_only"
+    },
+    {
+      "source": "results/sensors04_summary.json",
+      "field": "weights.137/thermal/dilated/best.safetensors",
+      "sha256": "28e895b7748bf95e8f5245df0facdb8b7faf2a5e5c26fa31347f6f273f880e64",
+      "kind": "reported_checkpoint_or_weight",
+      "verification": "reported_only"
+    },
+    {
+      "source": "results/sensors04_summary.json",
+      "field": "weights.2026/thermal/cnn/best.safetensors",
+      "sha256": "756335f788e2643f7a14bb47d170d5acd1ecf282a12804bd38484fc869aeccdd",
+      "kind": "reported_checkpoint_or_weight",
+      "verification": "reported_only"
+    },
+    {
+      "source": "results/sensors04_summary.json",
+      "field": "weights.2026/thermal/residual/best.safetensors",
+      "sha256": "3fd680caf6f1b01e6069fd436c6238a29ca8ee4a216c5e28d6d38aa86ab87483",
+      "kind": "reported_checkpoint_or_weight",
+      "verification": "reported_only"
+    },
+    {
+      "source": "results/sensors04_summary.json",
+      "field": "weights.2026/thermal/dilated/best.safetensors",
+      "sha256": "e2e5fc2f26315b4b45c6259a8e2d07180db6ec413eee6ceaf1bf1660c8f15ef5",
+      "kind": "reported_checkpoint_or_weight",
+      "verification": "reported_only"
+    },
+    {
+      "source": "results/sensors04_summary.json",
+      "field": "weights.42/temporal/gru/best.safetensors",
+      "sha256": "89cb60d54ecc9eb2b92c3a1c1ee085471a4a10eb57b4c9b2aea1c7225a971348",
+      "kind": "reported_checkpoint_or_weight",
+      "verification": "reported_only"
+    },
+    {
+      "source": "results/sensors04_summary.json",
+      "field": "weights.42/temporal/transformer/best.safetensors",
+      "sha256": "6c28f7d31b806e41b1cdbf02768487eb3e80a0972a7bf4bf747e22113c14384e",
+      "kind": "reported_checkpoint_or_weight",
+      "verification": "reported_only"
+    },
+    {
+      "source": "results/sensors04_summary.json",
+      "field": "weights.137/temporal/gru/best.safetensors",
+      "sha256": "66b4c56379b5aeb1be8c451cfef69bbedc27287a39f39f207dfa5a4df552fbb1",
+      "kind": "reported_checkpoint_or_weight",
+      "verification": "reported_only"
+    },
+    {
+      "source": "results/sensors04_summary.json",
+      "field": "weights.137/temporal/transformer/best.safetensors",
+      "sha256": "c38d93af5242b87c85c5ea167952248757d8148071ef4e6ae267ce8d2db6467d",
+      "kind": "reported_checkpoint_or_weight",
+      "verification": "reported_only"
+    },
+    {
+      "source": "results/sensors04_summary.json",
+      "field": "weights.2026/temporal/gru/best.safetensors",
+      "sha256": "88f71e486ee749a69fb7095e6dc25545d8dc05de097f811b4e9eeee2b9847d9f",
+      "kind": "reported_checkpoint_or_weight",
+      "verification": "reported_only"
+    },
+    {
+      "source": "results/sensors04_summary.json",
+      "field": "weights.2026/temporal/transformer/best.safetensors",
+      "sha256": "fcc9570b64aa24910b224b2ee4645ec89b35d159b1f9412b94263d2b70fe81ed",
+      "kind": "reported_checkpoint_or_weight",
+      "verification": "reported_only"
+    },
+    {
+      "source": "results/sensors04_summary.json",
+      "field": "weights.42/detection/frcnn/best.safetensors",
+      "sha256": "0ea965f662e8f0c8ecd4bea4103f1969ff3ed1f5c2c3bd03822d05c911e2139b",
+      "kind": "reported_checkpoint_or_weight",
+      "verification": "reported_only"
+    },
+    {
+      "source": "results/sensors04_summary.json",
+      "field": "weights.137/detection/frcnn/best.safetensors",
+      "sha256": "fe7a2aeab4e7d5e2ecae05dcf22377f2a3266954d34011374ae52ce00bf15e08",
+      "kind": "reported_checkpoint_or_weight",
+      "verification": "reported_only"
+    },
+    {
+      "source": "results/sensors04_summary.json",
+      "field": "weights.2026/detection/frcnn/best.safetensors",
+      "sha256": "d65f62497ffb4eefa2ed19857903ee11c820e00e726be9db89e119ca44133ae8",
+      "kind": "reported_checkpoint_or_weight",
+      "verification": "reported_only"
+    }
+  ]
+}

@@ -1,5 +1,14 @@
 # OpenAerialAI
 
+## Project provenance, licensing and contribution records
+
+- [Authorship](AUTHORS.md) · [Changelog](CHANGELOG.md) · [Contribution guidance](CONTRIBUTING.md)
+- [Project history](docs/PROJECT_HISTORY.md) · [IP record](docs/INTELLECTUAL_PROPERTY.md) · [Model provenance](docs/MODEL_PROVENANCE.md)
+- [Third-party license review](docs/THIRD_PARTY_LICENSES.md) · [Canonical license references](licenses/README.md) · [Evidence manifests](manifests/README.md)
+- [Private IP preservation checklist](docs/PRE_SERVICE_IP_CHECKLIST.md) · [Background IP schedule template](docs/BACKGROUND_IP_SCHEDULE_TEMPLATE.md)
+
+Documentation snapshot only; no new experiment, weight distribution or license grant. Original code remains under [Apache-2.0](LICENSE); third-party terms are separate.
+
 ## Sensors04 results and Sensors06 through Sensors08
 
 Read the [Sensors04 report](docs/KAGGLE_RESULTS_SENSORS04.md) and
