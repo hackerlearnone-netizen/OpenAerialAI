@@ -314,4 +314,6 @@ Python 3.11+ is sufficient; the offline package has no runtime dependencies. Mod
 
 ## Rights and provenance
 
+Our [dataset licensing policy](docs/DATA_GOVERNANCE.md#dataset-licensing-policy) reviews each source and release for the intended use. We check individual files only when a specific licensing concern calls for it.
+
 Original code is Apache-2.0; external datasets and model weights retain their respective terms. A declaration in the registry is not permission to train, redistribute, or retrieve material. A reviewed source must be version-pinned with an attribution notice and explicit rights assessment. See [research](docs/RESEARCH.md), [data governance](docs/DATA_GOVERNANCE.md), and [model card](docs/MODEL_CARD.md).
