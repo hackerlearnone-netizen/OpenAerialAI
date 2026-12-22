@@ -1,5 +1,7 @@
 # Model registry
 
+The [release review](WEIGHT_RELEASE.md) covers this catalog plus Sensors09, Vision3b and Vision4b. Join the [review table](../results/weight_release_review.csv) on reference and SHA-256. A matching digest establishes file identity only.
+
 The [public catalog](../results/model_registry.json) lists 190 private checkpoint references from ten published Sensors and Maps reports. Each entry links to the original report by repository path and identifies the study, task, digest and available aggregate test metrics. These are references, not downloadable weights. Some studies retain an earlier checkpoint. The count does not imply 190 distinct models. Raw scores from different splits or metrics should never be used as a common ranking. Build it with `python tools/build_sensor_registry.py`.
 
 The [Sensors18–22 queue](SENSORS1822.md) produces a separate private `registry.json` alongside its trained files. It includes all 45 selected experts, validation leaders by task, epoch, training configuration, data and code identifiers, labels, preprocessing statistics and 15 per-seed Router V5 policies. The highest validation checkpoint is a candidate for review. No model is automatically approved for production. Only use a registry from a trusted run.

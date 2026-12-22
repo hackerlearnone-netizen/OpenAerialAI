@@ -1,0 +1,11 @@
+{
+  "change/difference": "f1a222894f8b912fd8d9549c235fe33c0062ab1650295223082c326badbafa7e",
+  "change/early": "9d8ba3c146877173a7e4e1ef1e757c307b749dd291baf4cec5c5fcfd5f39d041",
+  "change/siamese": "d4284994b5dec8566c5a63c27d455f0090e9ecc2acb8e5072a2c41c47ba2f115",
+  "drone/native": "d0e98537ad4ea73fcf0ba143fd7504f0875f13366e5d1b7db9a9009b21ad31fb",
+  "drone/tiny": "1f9a1142c0bb50dcb5c459f456cd8982cbfa300f492dfce9698e0e503ea32aed",
+  "fusion/early": "906e3c7426d2ab7b1f216caaaa7383af808829f1f585b3dc9abc39d24be55c0f",
+  "fusion/gated": "92ba9165031f942f95099f3312546c1cc27aa2529b69a78508cc4cb58b0dc3ae",
+  "fusion/optical": "6e80cbccb08ce519eec1527f0f741307568356adf06276c33185ad92a392fa87",
+  "fusion/sar": "3506698eddcffb696fdd2a47b508e4593d73a00dc5da51535e20f5032e5f6e51"
+}

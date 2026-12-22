@@ -1,0 +1,163 @@
+panel_method,model,kind,seeds,release_review,reason
+aid-frozen,remote,single,1,hold,unclear dataset grant
+aid-frozen,geo,single,1,hold,unclear dataset grant
+aid-frozen,OpenAerialAI,simulated routing,1,hold,unclear dataset grant
+aid-frozen,large,single,1,hold,unclear dataset grant
+aid-frozen,base,single,1,hold,unclear dataset grant
+aid-frozen,convnext_t,single,1,hold,unclear dataset grant
+aid-frozen,small,single,1,hold,unclear dataset grant
+aid-frozen,terra,single,1,hold,unclear dataset grant
+aid-full,large,single,1,hold,unclear dataset grant
+aid-lora,OpenAerialAI,simulated routing,1,hold,unclear dataset grant
+aid-lora,large,single,1,hold,unclear dataset grant
+aid-lora,base,single,1,hold,unclear dataset grant
+aid-lora,geo,single,1,hold,unclear dataset grant
+aid-repeat,remote,single,3,hold,unclear dataset grant
+aid-repeat,geo,single,3,hold,unclear dataset grant
+aid-repeat,OpenAerialAI,simulated routing,2,hold,unclear dataset grant
+aid-repeat,large,single,3,hold,unclear dataset grant
+aid-repeat,base,single,3,hold,unclear dataset grant
+benv2-frozen,large,single,1,candidate-family,match private tensors and notices
+benv2-frozen,geo,single,1,hold,unclear checkpoint grant
+benv2-frozen,base,single,1,candidate-family,match private tensors and notices
+benv2-frozen,convnext_t,single,1,candidate-family,match private tensors and notices
+benv2-frozen,small,single,1,candidate-family,match private tensors and notices
+benv2-frozen,remote,single,1,hold,unclear checkpoint grant
+benv2-frozen,terra,single,1,candidate-family,match private tensors and notices
+benv2-full,large,single,1,candidate-family,match private tensors and notices
+benv2-lora,large,single,1,candidate-family,match private tensors and notices
+benv2-lora,convnext_t,single,1,candidate-family,match private tensors and notices
+benv2-lora,geo,single,1,hold,unclear checkpoint grant
+benv2-repeat,large,single,3,candidate-family,match private tensors and notices
+benv2-repeat,geo,single,3,hold,unclear checkpoint grant
+benv2-repeat,base,single,3,candidate-family,match private tensors and notices
+benv2-repeat,convnext_t,single,3,candidate-family,match private tensors and notices
+burn-frozen,prithvi_300,single,1,candidate-family,match private tensors and notices
+burn-frozen,prithvi_tiny,single,1,candidate-family,match private tensors and notices
+burn-full,prithvi_300,single,1,candidate-family,match private tensors and notices
+burn-lora,prithvi_300,single,1,candidate-family,match private tensors and notices
+burn-lora,prithvi_tiny,single,1,candidate-family,match private tensors and notices
+burn-repeat,prithvi_300,single,3,candidate-family,match private tensors and notices
+burn-repeat,prithvi_tiny,single,3,candidate-family,match private tensors and notices
+eurosat-frozen,OpenAerialAI,simulated routing,1,review-policy,verify selected expert dependencies
+eurosat-frozen,large,single,1,candidate-family,match private tensors and notices
+eurosat-frozen,convnext_t,single,1,candidate-family,match private tensors and notices
+eurosat-frozen,base,single,1,candidate-family,match private tensors and notices
+eurosat-frozen,geo,single,1,hold,unclear checkpoint grant
+eurosat-frozen,small,single,1,candidate-family,match private tensors and notices
+eurosat-frozen,remote,single,1,hold,unclear checkpoint grant
+eurosat-frozen,terra,single,1,candidate-family,match private tensors and notices
+eurosat-full,convnext_t,single,1,candidate-family,match private tensors and notices
+eurosat-lora,OpenAerialAI,simulated routing,1,review-policy,verify selected expert dependencies
+eurosat-lora,convnext_t,single,1,candidate-family,match private tensors and notices
+eurosat-lora,large,single,1,candidate-family,match private tensors and notices
+eurosat-lora,base,single,1,candidate-family,match private tensors and notices
+eurosat-repeat,OpenAerialAI,simulated routing,2,review-policy,verify selected expert dependencies
+eurosat-repeat,large,single,3,candidate-family,match private tensors and notices
+eurosat-repeat,convnext_t,single,3,candidate-family,match private tensors and notices
+eurosat-repeat,base,single,3,candidate-family,match private tensors and notices
+eurosat-repeat,small,single,3,candidate-family,match private tensors and notices
+land-frozen,small,single,1,restricted,LandCover.ai NC-SA
+land-frozen,large,single,1,restricted,LandCover.ai NC-SA
+land-frozen,base,single,1,restricted,LandCover.ai NC-SA
+land-full,large,single,1,restricted,LandCover.ai NC-SA
+land-lora,base,single,1,restricted,LandCover.ai NC-SA
+land-lora,large,single,1,restricted,LandCover.ai NC-SA
+land-lora,small,single,1,restricted,LandCover.ai NC-SA
+land-repeat,small,single,3,restricted,LandCover.ai NC-SA
+land-repeat,large,single,3,restricted,LandCover.ai NC-SA
+land-repeat,base,single,3,restricted,LandCover.ai NC-SA
+ms13-frozen,OpenAerialAI,simulated routing,1,review-policy,verify selected expert dependencies
+ms13-frozen,terra_base,single,1,candidate-family,match private tensors and notices
+ms13-frozen,terra_tiny,single,1,candidate-family,match private tensors and notices
+ms13-full,terra_base,single,1,candidate-family,match private tensors and notices
+ms13-lora,terra_base,single,1,candidate-family,match private tensors and notices
+ms13-lora,OpenAerialAI,simulated routing,1,review-policy,verify selected expert dependencies
+ms13-lora,terra_tiny,single,1,candidate-family,match private tensors and notices
+ms13-repeat,terra_base,single,3,candidate-family,match private tensors and notices
+ms13-repeat,OpenAerialAI,simulated routing,2,review-policy,verify selected expert dependencies
+ms13-repeat,terra_tiny,single,3,candidate-family,match private tensors and notices
+ms6-frozen,OpenAerialAI,simulated routing,1,review-policy,verify selected expert dependencies
+ms6-frozen,prithvi_300,single,1,candidate-family,match private tensors and notices
+ms6-frozen,prithvi_tiny,single,1,candidate-family,match private tensors and notices
+ms6-full,prithvi_300,single,1,candidate-family,match private tensors and notices
+ms6-lora,OpenAerialAI,simulated routing,1,review-policy,verify selected expert dependencies
+ms6-lora,prithvi_300,single,1,candidate-family,match private tensors and notices
+ms6-lora,prithvi_tiny,single,1,candidate-family,match private tensors and notices
+ms6-repeat,prithvi_300,single,3,candidate-family,match private tensors and notices
+ms6-repeat,OpenAerialAI,simulated routing,2,review-policy,verify selected expert dependencies
+ms6-repeat,prithvi_tiny,single,3,candidate-family,match private tensors and notices
+resisc45-frozen,OpenAerialAI,simulated routing,1,hold,unclear dataset grant
+resisc45-frozen,geo,single,1,hold,unclear dataset grant
+resisc45-frozen,remote,single,1,hold,unclear dataset grant
+resisc45-frozen,large,single,1,hold,unclear dataset grant
+resisc45-frozen,base,single,1,hold,unclear dataset grant
+resisc45-frozen,convnext_t,single,1,hold,unclear dataset grant
+resisc45-frozen,small,single,1,hold,unclear dataset grant
+resisc45-frozen,terra,single,1,hold,unclear dataset grant
+resisc45-full,large,single,1,hold,unclear dataset grant
+resisc45-lora,OpenAerialAI,simulated routing,1,hold,unclear dataset grant
+resisc45-lora,large,single,1,hold,unclear dataset grant
+resisc45-lora,geo,single,1,hold,unclear dataset grant
+resisc45-lora,remote,single,1,hold,unclear dataset grant
+resisc45-repeat,OpenAerialAI,simulated routing,2,hold,unclear dataset grant
+resisc45-repeat,geo,single,3,hold,unclear dataset grant
+resisc45-repeat,remote,single,3,hold,unclear dataset grant
+resisc45-repeat,large,single,3,hold,unclear dataset grant
+resisc45-repeat,base,single,3,hold,unclear dataset grant
+spatial-frozen,OpenAerialAI,simulated routing,1,review-policy,verify selected expert dependencies
+spatial-frozen,convnext_t,single,1,candidate-family,match private tensors and notices
+spatial-frozen,large,single,1,candidate-family,match private tensors and notices
+spatial-frozen,small,single,1,candidate-family,match private tensors and notices
+spatial-frozen,geo,single,1,hold,unclear checkpoint grant
+spatial-frozen,remote,single,1,hold,unclear checkpoint grant
+spatial-frozen,base,single,1,candidate-family,match private tensors and notices
+spatial-frozen,terra,single,1,candidate-family,match private tensors and notices
+spatial-full,large,single,1,candidate-family,match private tensors and notices
+spatial-lora,OpenAerialAI,simulated routing,1,review-policy,verify selected expert dependencies
+spatial-lora,large,single,1,candidate-family,match private tensors and notices
+spatial-lora,convnext_t,single,1,candidate-family,match private tensors and notices
+spatial-lora,base,single,1,candidate-family,match private tensors and notices
+spatial-repeat,OpenAerialAI,simulated routing,2,review-policy,verify selected expert dependencies
+spatial-repeat,convnext_t,single,3,candidate-family,match private tensors and notices
+spatial-repeat,large,single,3,candidate-family,match private tensors and notices
+spatial-repeat,small,single,3,candidate-family,match private tensors and notices
+spatial-repeat,base,single,3,candidate-family,match private tensors and notices
+spatial_ms13-frozen,OpenAerialAI,simulated routing,1,review-policy,verify selected expert dependencies
+spatial_ms13-frozen,terra_base,single,1,candidate-family,match private tensors and notices
+spatial_ms13-frozen,terra_tiny,single,1,candidate-family,match private tensors and notices
+spatial_ms13-full,terra_base,single,1,candidate-family,match private tensors and notices
+spatial_ms13-lora,OpenAerialAI,simulated routing,1,review-policy,verify selected expert dependencies
+spatial_ms13-lora,terra_base,single,1,candidate-family,match private tensors and notices
+spatial_ms13-lora,terra_tiny,single,1,candidate-family,match private tensors and notices
+spatial_ms13-repeat,OpenAerialAI,simulated routing,2,review-policy,verify selected expert dependencies
+spatial_ms13-repeat,terra_base,single,3,candidate-family,match private tensors and notices
+spatial_ms13-repeat,terra_tiny,single,3,candidate-family,match private tensors and notices
+spatial_ms6-frozen,OpenAerialAI,simulated routing,1,review-policy,verify selected expert dependencies
+spatial_ms6-frozen,prithvi_300,single,1,candidate-family,match private tensors and notices
+spatial_ms6-frozen,prithvi_tiny,single,1,candidate-family,match private tensors and notices
+spatial_ms6-full,prithvi_300,single,1,candidate-family,match private tensors and notices
+spatial_ms6-lora,OpenAerialAI,simulated routing,1,review-policy,verify selected expert dependencies
+spatial_ms6-lora,prithvi_300,single,1,candidate-family,match private tensors and notices
+spatial_ms6-lora,prithvi_tiny,single,1,candidate-family,match private tensors and notices
+spatial_ms6-repeat,prithvi_300,single,3,candidate-family,match private tensors and notices
+spatial_ms6-repeat,OpenAerialAI,simulated routing,2,review-policy,verify selected expert dependencies
+spatial_ms6-repeat,prithvi_tiny,single,3,candidate-family,match private tensors and notices
+ucmerced-frozen,remote,single,1,hold,unclear checkpoint grant
+ucmerced-frozen,OpenAerialAI,simulated routing,1,review-policy,verify selected expert dependencies
+ucmerced-frozen,large,single,1,candidate-family,match private tensors and notices
+ucmerced-frozen,geo,single,1,hold,unclear checkpoint grant
+ucmerced-frozen,base,single,1,candidate-family,match private tensors and notices
+ucmerced-frozen,convnext_t,single,1,candidate-family,match private tensors and notices
+ucmerced-frozen,small,single,1,candidate-family,match private tensors and notices
+ucmerced-frozen,terra,single,1,candidate-family,match private tensors and notices
+ucmerced-full,large,single,1,candidate-family,match private tensors and notices
+ucmerced-lora,OpenAerialAI,simulated routing,1,review-policy,verify selected expert dependencies
+ucmerced-lora,large,single,1,candidate-family,match private tensors and notices
+ucmerced-lora,base,single,1,candidate-family,match private tensors and notices
+ucmerced-lora,convnext_t,single,1,candidate-family,match private tensors and notices
+ucmerced-repeat,remote,single,3,hold,unclear checkpoint grant
+ucmerced-repeat,OpenAerialAI,simulated routing,2,review-policy,verify selected expert dependencies
+ucmerced-repeat,large,single,3,candidate-family,match private tensors and notices
+ucmerced-repeat,base,single,3,candidate-family,match private tensors and notices
+ucmerced-repeat,convnext_t,single,3,candidate-family,match private tensors and notices

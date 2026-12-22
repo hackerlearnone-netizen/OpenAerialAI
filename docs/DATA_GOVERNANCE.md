@@ -11,6 +11,8 @@
 
 ## Publication
 
+Consult the [release review](WEIGHT_RELEASE.md) for the decisions on completed studies and the evidence still needed for each family. It supersedes the initial source inventory for these uses.
+
 By default, publish project code and aggregate results where permitted. Keep source images, labels and trained checkpoints private until the review covers their release. The project's Apache-2.0 license applies to original code. Each third-party component retains its own terms.
 
 For example, the [Sensors09 report](KAGGLE_RESULTS_VISION4_SENSORS09.md) records the declared CC BY 4.0 license for the Roboflow FLIR dataset, credits the sources and describes preprocessing. The report publishes aggregate metrics. The original frames and trained weights remain private.
