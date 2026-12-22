@@ -5,6 +5,8 @@ repository-code: "https://github.com/hackerlearnone-netizen/OpenAerialAI"
 type: software
 version: 0.15.0
 license: Apache-2.0
-# Public author-account evidence is documented in AUTHORS.md; collective attribution retained pending identity confirmation.
+# Founder and research lead; public account attribution documented in AUTHORS.md.
 authors:
+  - given-names: Yehuda
+    family-names: Rubin
   - name: "OpenAerialAI contributors"

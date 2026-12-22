@@ -3,7 +3,8 @@
 Public blank checklist, not an agreement or authorization. Fill the actual evidence in a private archive, not in GitHub. No personal details requested in this public file.
 
 ## Before a service/employment/academic relationship
-- [ ] Confirm contributor identities and mapping of public account handles privately; document actual human contributions and AI assistance.
+- [x] Record founder Yehuda Rubin (יהודה רובין) and his confirmation that both historical GitHub handles belong to him; see [AUTHORS.md](../AUTHORS.md).
+- [ ] Preserve independent/private identity and contributor evidence where necessary; document actual human contributions and AI assistance.
 - [ ] Preserve complete Git history (including refs), and archive a copy of the pinned baseline and later snapshots; keep independent encrypted backups.
 - [ ] Verify private model/adapter/checkpoint file hashes and byte sizes against the historical reports; update the private artifact ledger. Record missing files honestly.
 - [ ] Archive exact source version license texts, notices, download agreements, run logs and environment/dependency evidence (including transitive packages), as authorized.

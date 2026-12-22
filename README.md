@@ -1,5 +1,7 @@
 # OpenAerialAI
 
+Founded and led by **Yehuda Rubin (יהודה רובין)** ([public attribution](AUTHORS.md)).
+
 ## Project provenance, licensing and contribution records
 
 - [Authorship](AUTHORS.md) · [Changelog](CHANGELOG.md) · [Contribution guidance](CONTRIBUTING.md)

@@ -4,6 +4,7 @@ This is a retrospective record constructed from the public commit history, not a
 
 ## 2026-12-22 — documentation-only snapshot
 - Record source history, authorship evidence, licensing review, third-party sources, checkpoint identifiers, and a pre-service IP preservation checklist.
+- Record founder and research lead Yehuda Rubin (יהודה רובין) and his confirmed linkage to both historical GitHub accounts; update citation and project/IP documentation without rewriting evidence.
 - No training, runtime changes, release of weights, change of project license, or new scientific results.
 
 ## 2026-12-21

@@ -2,6 +2,10 @@
 
 Status: factual inventory and preservation policy proposal; not legal advice, an ownership certificate, a license assignment, or a contract. Date: 2026-12-22. Source baseline [1f734be8ac8fc981f84c6beb9c5f981d4dfec553](https://github.com/hackerlearnone-netizen/OpenAerialAI/commit/1f734be8ac8fc981f84c6beb9c5f981d4dfec553).
 
+## Project founder and research lead
+
+Yehuda Rubin (יהודה רובין) confirmed on 2026-12-22 that he owns both GitHub accounts `hackerlearnone-netizen` and `yehuda-rubin` and authorized their attribution to him. See [AUTHORS.md](../AUTHORS.md). This records the founder’s identity and attribution as confirmed by him; it does not establish exclusive ownership of every contribution, third-party material, AI-assisted output or trained artifact.
+
 ## Separate rights layers
 
 | Material | Present evidence | Rights position |

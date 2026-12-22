@@ -2,6 +2,10 @@
 
 Documentation date: 2026-12-22. Baseline: [1f734be8ac8fc981f84c6beb9c5f981d4dfec553](https://github.com/hackerlearnone-netizen/OpenAerialAI/commit/1f734be8ac8fc981f84c6beb9c5f981d4dfec553). Git tree: `74d067b1920beb76cfced3e67f6301ea45060d9f`.
 
+## Founder and account attribution
+
+Yehuda Rubin (יהודה רובין), founder and research lead, confirmed on 2026-12-22 that the public accounts `hackerlearnone-netizen` and `yehuda-rubin` are both his. The original author handles, Git objects and recorded timestamps remain unchanged in the historical manifests. See [AUTHORS.md](../AUTHORS.md) for the confirmation and limitations.
+
 ## Observed chronology (UTC)
 
 | Date | Event | Evidence |
