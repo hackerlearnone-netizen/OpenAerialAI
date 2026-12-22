@@ -8,8 +8,8 @@ import textwrap
 from build_studies import ROOT, notebook, snapshot
 
 
-def build(train):
-    version = "renew2"
+def build(train, version="renew2"):
+    e2e = version == "vehicle_e2e"
     raw = snapshot(
         [ROOT / "src", ROOT / "experiments"],
         extra=(
@@ -26,6 +26,7 @@ def build(train):
             "sensorsnext",
             "renew",
             "renew2",
+            *(("vehicle_e2e",) if e2e else ()),
         ),
     )
 
@@ -43,6 +44,8 @@ def build(train):
             dst.writestr(item, data)
     raw = buf.getvalue()
     runner = (ROOT / "tools/kaggle_renew2.py").read_text(encoding="utf8")
+    if e2e:
+        runner = "import sys\nfrom vehicle_e2e.run import run\n_,_,mode,source,minutes,resume=sys.argv\nrun(source,mode,int(minutes),resume=='True')\n"
     sha = hashlib.sha256(raw + runner.encode() + version.encode()).hexdigest()
     mode = "queue" if train else "prepare"
     title = "# TUFSeg and UEIKAP | Independent initialization | " + (
@@ -101,6 +104,23 @@ with tempfile.TemporaryDirectory() as tmp:
     if status:
         raise RuntimeError(f"TUFSeg and UEIKAP exited with status {status}")
 """
+    if e2e:
+        title = (
+            "# Vehicle tracking | Private "
+            + (
+                "GPU queue. Attach CPU output and private Renew detector output."
+                if train
+                else "CPU preparation. Enable Internet."
+            )
+            + " [Guide](https://github.com/hackerlearnone-netizen/OpenAerialAI/blob/main/docs/VEHICLE_E2E.md)"
+        )
+        code = (
+            code.replace("TUFSeg and UEIKAP", "Vehicle evaluation")
+            .replace("both workers", "the worker")
+            .replace(
+                'OMP_NUM_THREADS="2"', 'OMP_NUM_THREADS="2",OPENBLAS_NUM_THREADS="1"'
+            )
+        )
     return notebook(title, settings, code)
 
 
