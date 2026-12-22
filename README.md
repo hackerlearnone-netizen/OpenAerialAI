@@ -2,6 +2,10 @@
 
 Founded and led by **Yehuda Rubin (יהודה רובין)** ([public attribution](AUTHORS.md)).
 
+## Sensor benchmarks
+
+[Sensors10–13 results](docs/KAGGLE_RESULTS_SENSORS10_13.md) cover 45 completed trials. The [Sensors14–17 Kaggle guide](docs/SENSORS1417.md) describes CPU preparation, two independent T4 queues, checkpoint recovery and Router V4 abstention on unfamiliar inputs.
+
 ## Project provenance, licensing and contribution records
 
 - [Authorship](AUTHORS.md) · [Changelog](CHANGELOG.md) · [Contribution guidance](CONTRIBUTING.md)
