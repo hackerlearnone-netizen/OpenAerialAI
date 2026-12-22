@@ -1,6 +1,6 @@
 # Model registry
 
-For public weights, use the [Open Weights v1 manifest](../releases/open-weights-v1/manifest.json) and [download instructions](../releases/open-weights-v1/README.md). The historical catalog records private training origins. The release manifest determines which exact files are available publicly.
+For public weights, use the [Open Weights v2 manifest](../releases/open-weights-v2/manifest.json) and [download instructions](../releases/open-weights-v2/README.md). The historical catalog records private training origins. The release manifest determines which exact files are available publicly.
 
 The [release review](WEIGHT_RELEASE.md) covers this catalog plus Sensors09, Vision3b and Vision4b. Join the [review table](../results/weight_release_review.csv) on reference and SHA-256. A matching digest establishes file identity only.
 

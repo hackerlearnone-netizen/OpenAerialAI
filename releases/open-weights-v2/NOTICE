@@ -1,0 +1,127 @@
+OpenAerialAI Open Weights v2
+Copyright 2026 Yehuda Rubin (יהודה רובין), OpenAerialAI founder and research lead
+https://github.com/hackerlearnone-netizen/OpenAerialAI
+
+Except for the six adapted MoCo files identified in the manifest, model
+parameters and inference code in this release are offered
+under the Apache License, Version 2.0 (LICENSE). Preserve this notice and
+the license, identify modified files and retain applicable attributions.
+No warranty, endorsement or trademark rights are provided. Contributor information is available in AUTHORS.md in the source repository.
+AI assistance was used to assemble and test this release.
+
+The following credits describe training inputs and model sources. The ZIP contains no
+third-party training samples, labels tied to individual examples, gallery
+indexes, standalone base downloads or bundled Python dependencies. Source terms
+continue to govern the source material. The source license copies below
+are included for attribution and reference.
+
+1. Radar land cover (SAR)
+
+EuroSAT-SAR, Yi Wang, Hugo Hernández Hernández, Conrad M. Albrecht and
+Xiao Xiang Zhu, Feature Guided Masked Autoencoder for Self-supervised
+Learning in Remote Sensing (2023), https://arxiv.org/abs/2310.18653
+https://huggingface.co/datasets/wangyi111/EuroSAT-SAR/tree/0c8997d72b71af1ff162e33ab0bce265d9430083
+EuroSAT, Patrick Helber, Benjamin Bischke, Andreas Dengel and Damian Borth.
+https://doi.org/10.5281/zenodo.7711810
+https://github.com/phelber/EuroSAT/blob/master/LICENSE
+TorchGeo EuroSAT spatial split, TorchGeo contributors
+https://huggingface.co/datasets/torchgeo/eurosat/tree/1ce6f1bfb56db63fd91b6ecc466ea67f2509774c
+
+Both pinned dataset cards declare MIT without a separate LICENSE file.
+See licenses/MIT.txt for the standard terms and licenses/MIT-EuroSAT.txt
+for the original EuroSAT notice. Attribution above identifies the sources.
+Source imagery statement: Contains modified Copernicus Sentinel data
+[2016–2017]. This is the sampling period in the EuroSAT-SAR paper.
+https://cds.climate.copernicus.eu/licences/ec-sentinel
+See licenses/Copernicus-Sentinel.pdf. We loaded two Sentinel-1 bands,
+assigned splits, grouped or removed duplicates and standardized by channel.
+Sensors07 uses the geographic split matched by file name.
+
+2. Thermal presence
+
+Jiashun Suo, Tianyi Wang, Xingzhou Zhang, Haiyang Chen, Wei Zhou and
+Weisong Shi. HIT-UAV, a high-altitude infrared thermal dataset for unmanned
+aerial vehicle-based object detection. Scientific Data (2023).
+https://doi.org/10.1038/s41597-023-02066-6
+HIT-UAV v1.2.1 archive https://doi.org/10.5281/zenodo.7633134
+https://huggingface.co/datasets/huseyincavus/nighteye-hit-uav/tree/63f2fc6d12c55ff2544a8d31f58b79f541c30895
+The Zenodo record and mirror declare CC0 1.0. The accompanying GitHub
+project identifies CC BY 4.0, so we also give author and change credits.
+https://github.com/suojiashun/HIT-UAV-Infrared-Thermal-Dataset
+We converted frames to grayscale, resized them to 320 by 256 pixels,
+mapped annotations to four image-level presence labels, excluded DontCare
+and standardized the intensities. No images or bounding boxes are included.
+
+3. Crop sequences
+
+TSML Archive Maintainers, Crop v1, https://doi.org/10.5281/zenodo.11186344
+CC BY 4.0. Created by Chang Wei Tan, Geoffrey I. Webb and François Petitjean.
+Edited by Hoang Anh Dau. See Tan et al., Indexing and Classifying Gigabytes
+of Time Series under Time Warping, SIAM International Conference on Data
+Mining (2017). Source observations originated from FORMOSAT-2.
+Hoang Anh Dau et al., The UCR Time Series Archive (2018).
+https://www.cs.ucr.edu/~eamonn/time_series_data_2018/
+https://www.timeseriesclassification.com/description.php?Dataset=Crop
+We separated labels from the 46 observations, split training and validation
+by exact input groups, standardized with training statistics and converted
+targets to zero-based indices internally. Sensors08 removed repeated series.
+User-facing labels retain the original IDs 1 through 24.
+
+Creative Commons legal texts
+https://creativecommons.org/licenses/by/4.0/ (licenses/CC-BY-4.0.txt)
+https://creativecommons.org/publicdomain/zero/1.0/ (licenses/CC0-1.0.txt)
+Standard text copies from https://github.com/spdx/license-list-data/tree/main/text
+The upstream creators have not endorsed these models.
+
+
+4. Adapted radar models and frozen features
+
+Yi Wang, Nassim Ait Ali Braham, Zhitong Xiong, Chenying Liu, Conrad M.
+Albrecht and Xiao Xiang Zhu. SSL4EO-S12 (2022).
+https://arxiv.org/abs/2211.07044
+https://github.com/zhu-xlab/SSL4EO-S12
+Converted for timm by TorchGeo contributors
+https://huggingface.co/torchgeo/resnet50_sentinel1_all_moco/tree/78659dc90b7b27c97bd381380f8dcbb834c64359
+The upstream pretrained parameters and the six modified networks at
+sensors04/{42,137,2026}/sar/moco and sensors68/{42,137,2026}/sar/moco
+use CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+(licenses/CC-BY-4.0.txt). We adapted the ResNet50 backbone on EuroSAT-SAR
+with fixed batch statistics, L2-normalized features and a ten-class head.
+The separate Sensors02 probe contains only our linear classification head.
+Its optional base is the pinned TorchGeo conversion under CC BY 4.0.
+
+5. Chronos
+
+Abdul Fatir Ansari et al., Chronos: Learning the Language of Time Series
+(2024). https://arxiv.org/abs/2403.07815
+Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+https://github.com/amazon-science/chronos-forecasting/blob/main/NOTICE
+https://huggingface.co/amazon/chronos-t5-tiny/tree/66d386d445a0bec4ac959388767900d8157f72f7
+https://huggingface.co/amazon/chronos-t5-small/tree/9f3b5a35068afff053d560264a07c79f8f777a53
+Apache License 2.0 (LICENSE). The twelve sensors10_13 crop/multi Tiny
+and Small files are modified encoder models. We retained the encoder,
+tuned its final block and normalization, and trained channel pooling
+and classifier parameters. The twelve sensors68 crop/breizh Tiny and
+Small files are classifier heads for the original frozen embeddings.
+The optional pretrained downloads are separate from this archive.
+
+6. BreizhCrops
+
+Marc Rußwurm, Charlotte Pelletier, Maximilian Zollner, Sébastien Lefèvre
+and Marco Körner. BreizhCrops: A Time Series Dataset for Crop Type
+Mapping. https://github.com/dl4sits/BreizhCrops
+Processed NPZ by sokhymera. MIT declaration, no separate copyright
+line at the pinned release. See licenses/MIT.txt.
+https://huggingface.co/datasets/sokhymera/breizhcrops/tree/499dcbac64d7b96f6db89ae6804952f363b835d1
+We selected seven classes, derived interpolated NDVI or preserved ten
+bands at 25 dates, and applied train-only standardization.
+Training source contains modified Copernicus Sentinel-2 data [2017].
+See licenses/Copernicus-Sentinel.pdf. No upstream project code is bundled.
+
+7. LiDAR
+
+U.S. Geological Survey, 3D Elevation Program (3DEP). U.S. Government
+public domain data. https://registry.opendata.aws/usgs-lidar/
+Training CA_AlamedaCo_1_2021, validation OR_HarneySilver_1_2020,
+test WA_CentralWildfire_1_D22. We selected dense EPT nodes, filtered
+returns, extracted local geometry and evaluated LAS class 2 vs other.
