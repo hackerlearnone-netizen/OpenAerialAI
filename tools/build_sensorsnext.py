@@ -1,0 +1,86 @@
+"""Build offline-code Colab notebooks with a shared estimated CU ledger."""
+
+import base64
+import hashlib
+import json
+import textwrap
+
+from build_studies import ROOT, notebook
+
+
+def build(train):
+    import io
+    import zipfile
+
+    from build_studies import snapshot
+
+    raw = snapshot(
+        [ROOT / "src", ROOT / "experiments"],
+        extra=(
+            "hl",
+            "arena",
+            "sensors",
+            "sensors02",
+            "maps",
+            "sensors34",
+            "sensors68",
+            "sensors913",
+            "sensors1417",
+            "vision3",
+            "sensorsnext",
+        ),
+    )
+    buf = io.BytesIO()
+    with zipfile.ZipFile(io.BytesIO(raw)) as src, zipfile.ZipFile(buf, "w") as dst:
+        for item in src.infolist():
+            if item.filename == "vision3/data.py":
+                continue
+            data = src.read(item)
+            if item.filename == "vision3/__init__.py":
+                data = data.replace(b"from .data import prepare as prepare", b"")
+            dst.writestr(item, data)
+    raw = buf.getvalue()
+    budget = (
+        (ROOT / "tools/arena_budget.py")
+        .read_text()
+        .replace("CAP_CU = 80.0", "CAP_CU = 60.0")
+        .replace("Smart", "Sensors")
+        .replace("/ 80 CU", "/ 60 CU")
+        .replace("80 - total", "60 - total")
+    )
+    settings = """REVIEWED = False
+TASKS = [25, 26]
+# Add 23, 24 and 27 only after reviewing research data rights. Match both notebooks.
+MINUTES = 90
+CU_PER_HOUR = None  # GPU only. Enter the current rate from Resources.
+"""
+    code = (
+        budget
+        + "\nTRAIN="
+        + repr(train)
+        + "\nSOURCE="
+        + repr(hashlib.sha256(raw).hexdigest())
+        + "\nPAYLOAD=(\n"
+    )
+    code += (
+        "".join(
+            '    "' + line + '"\n'
+            for line in textwrap.wrap(base64.b64encode(raw).decode(), 120)
+        )
+        + ")\n"
+    )
+    code += (ROOT / "tools/colab_sensorsnext.py").read_text()
+    return notebook(
+        "# Sensors23–27 | Private "
+        + ("L4/A100 queue" if train else "CPU preparation")
+        + " | [Guide](https://github.com/hackerlearnone-netizen/OpenAerialAI/blob/main/docs/NEXT.md)",
+        settings,
+        code,
+    )
+
+
+if __name__ == "__main__":
+    for train, mode in ((False, "prepare"), (True, "queue")):
+        (ROOT / "notebooks" / f"sensorsnext_{mode}.ipynb").write_text(
+            json.dumps(build(train), indent=1) + "\n", encoding="utf8"
+        )

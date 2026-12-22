@@ -51,7 +51,9 @@ def prepare(bank, source, deadline, parent):
     print("CPU complete. Save private output.", flush=True)
 
 
-def fit(bank, folder, kind, device, deadline, parent, *, factory=None):
+def fit(
+    bank, folder, kind, device, deadline, parent, *, factory=None, extra_indices=None
+):
     folder.mkdir(exist_ok=True)
     best = folder / "best.safetensors"
     meta = folder / "fit.json"
@@ -63,6 +65,8 @@ def fit(bank, folder, kind, device, deadline, parent, *, factory=None):
         "parent": digest(parent) if parent else None,
         "lr": 2e-5 if parent else 5e-5,
     }
+    if extra_indices is not None:
+        cfg["hard_rows"] = extra_indices
     torch.manual_seed(cfg["seed"])
     net = (factory or Detector)(bank, kind).to(device)
     if meta.exists():
@@ -76,7 +80,9 @@ def fit(bank, folder, kind, device, deadline, parent, *, factory=None):
     data = get(bank, "drone", "train")
     val = get(bank, "drone", "validation")
     indices = list(range(len(data["x"])))
-    if parent:
+    if extra_indices is not None:
+        indices.extend(extra_indices)
+    elif parent:
         indices.extend(
             i
             for i, row in enumerate(data["rows"])
