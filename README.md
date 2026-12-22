@@ -4,6 +4,8 @@ Founded and led by **Yehuda Rubin (יהודה רובין)** ([public attribution
 
 ## Sensor benchmarks
 
+[Vision3 on Kaggle](docs/VISION3.md) prepares native small-object detection crops, two-date building masks and paired radar and optical flood scenes on CPU. Two resumable T4 workers train nine models and retain every epoch.
+
 [Sensors10–13 results](docs/KAGGLE_RESULTS_SENSORS10_13.md) cover 45 completed trials. The [Sensors14–17 Kaggle guide](docs/SENSORS1417.md) describes CPU preparation, two independent T4 queues, checkpoint recovery and Router V4 abstention on unfamiliar inputs.
 
 ## Project provenance, licensing and contribution records
