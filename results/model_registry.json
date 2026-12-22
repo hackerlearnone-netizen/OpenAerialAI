@@ -1,0 +1,2070 @@
+{
+  "schema": 1,
+  "models": {
+    "sensors01/sar/cnn": {
+      "study": "sensors01",
+      "task": "sar",
+      "sha256": "5a7904be6c537c17f1f2e13361bb6bd120e7d73c483e4fbb017a3bb64011c8fb",
+      "report": "results/sensors01_summary.json",
+      "test": {
+        "accuracy": 0.7991120976692564,
+        "macro_f1": 0.7851014362805568
+      },
+      "status": "private-reference"
+    },
+    "sensors01/sar/dilated": {
+      "study": "sensors01",
+      "task": "sar",
+      "sha256": "ae7a5cb474597b4d341c62175c3bbeb4e93deccfcf777e6fdc712ce0c6571bf4",
+      "report": "results/sensors01_summary.json",
+      "test": {
+        "accuracy": 0.7961524232334444,
+        "macro_f1": 0.7916694914231306
+      },
+      "status": "private-reference"
+    },
+    "sensors01/sar/residual": {
+      "study": "sensors01",
+      "task": "sar",
+      "sha256": "c06c3defc61b7553750b727bc22b0e40fcc9d719c83fd42e75c9213649640015",
+      "report": "results/sensors01_summary.json",
+      "test": {
+        "accuracy": 0.7972623011468738,
+        "macro_f1": 0.7879259592673276
+      },
+      "status": "private-reference"
+    },
+    "sensors01/thermal/residual": {
+      "study": "sensors01",
+      "task": "thermal",
+      "sha256": "4ede43922dc8479637dc4fd61fa1c7f78c87a365dcf46ef0c6b93d3726846c04",
+      "report": "results/sensors01_summary.json",
+      "test": {
+        "macro_ap": 0.5938819665890163
+      },
+      "status": "private-reference"
+    },
+    "sensors01/thermal/cnn": {
+      "study": "sensors01",
+      "task": "thermal",
+      "sha256": "dec94a132a5ca2cfcad204fd677e431e486d3b4ee85f57de47919c78c8000c7e",
+      "report": "results/sensors01_summary.json",
+      "test": {
+        "macro_ap": 0.631978862120012
+      },
+      "status": "private-reference"
+    },
+    "sensors01/thermal/dilated": {
+      "study": "sensors01",
+      "task": "thermal",
+      "sha256": "3e4e6da3ba92c7d9c820ef1db3c09eeb71a0e39a0e5ca145b039f193bacd34d2",
+      "report": "results/sensors01_summary.json",
+      "test": {
+        "macro_ap": 0.6394188761962807
+      },
+      "status": "private-reference"
+    },
+    "sensors01/temporal/conv1d": {
+      "study": "sensors01",
+      "task": "temporal",
+      "sha256": "eed7f04a7d7ec953595603636168b2de6a9c551df13f62695856a95925e9f9fa",
+      "report": "results/sensors01_summary.json",
+      "test": {
+        "accuracy": 0.6683928571428571,
+        "macro_f1": 0.6595404458530392
+      },
+      "status": "private-reference"
+    },
+    "sensors01/temporal/transformer": {
+      "study": "sensors01",
+      "task": "temporal",
+      "sha256": "abc87ba1ade47f08ef75a4a7eba3f700becae3cb8763ea427e6e1afff5bc3a93",
+      "report": "results/sensors01_summary.json",
+      "test": {
+        "accuracy": 0.634702380952381,
+        "macro_f1": 0.6157879114349639
+      },
+      "status": "private-reference"
+    },
+    "sensors01/temporal/gru": {
+      "study": "sensors01",
+      "task": "temporal",
+      "sha256": "21dd6e630bc71934fe7d0df653a831d8b6e513b76ec914ba040f77ee3c04f9a0",
+      "report": "results/sensors01_summary.json",
+      "test": {
+        "accuracy": 0.5700595238095238,
+        "macro_f1": 0.5557642974223082
+      },
+      "status": "private-reference"
+    },
+    "sensors02/sar/cnn": {
+      "study": "sensors02",
+      "task": "sar",
+      "sha256": "d4498d70792592f409a22157771f3abba0711084ca9d4fd9ef4b2d4c97fc6094",
+      "report": "results/sensors02_summary.json",
+      "test": {
+        "accuracy": 0.8316685164631891,
+        "macro_f1": 0.824372022956584
+      },
+      "status": "private-reference"
+    },
+    "sensors02/sar/residual": {
+      "study": "sensors02",
+      "task": "sar",
+      "sha256": "7dc9422531fb1afcf48ecfa281ea7c29c5afc448a033982e205f91b35f84b876",
+      "report": "results/sensors02_summary.json",
+      "test": {
+        "accuracy": 0.8442471328153903,
+        "macro_f1": 0.837996468068766
+      },
+      "status": "private-reference"
+    },
+    "sensors02/sar/dilated": {
+      "study": "sensors02",
+      "task": "sar",
+      "sha256": "a482ece81ebe84a741bdb34bdc19bc8f7cba801996c13b30c6eea4d1dca5220e",
+      "report": "results/sensors02_summary.json",
+      "test": {
+        "accuracy": 0.830928597854236,
+        "macro_f1": 0.8242859763151728
+      },
+      "status": "private-reference"
+    },
+    "sensors02/sar/moco": {
+      "study": "sensors02",
+      "task": "sar",
+      "sha256": "668a9a649264876f3970182bad2897ff2cbeb6b99ce6efe9efb843392971228e",
+      "report": "results/sensors02_summary.json",
+      "test": {
+        "accuracy": 0.6392896781354052,
+        "macro_f1": 0.6216196921072858
+      },
+      "status": "private-reference"
+    },
+    "sensors02/thermal/cnn": {
+      "study": "sensors02",
+      "task": "thermal",
+      "sha256": "0e58a44de9e3b41bce2035cd2c8eee3280236c22da74f5c981531370e967f43c",
+      "report": "results/sensors02_summary.json",
+      "test": {
+        "macro_ap": 0.8041758746903505
+      },
+      "status": "private-reference"
+    },
+    "sensors02/thermal/residual": {
+      "study": "sensors02",
+      "task": "thermal",
+      "sha256": "dd145013636e3fbe0fa9cb4930bfc985946f3c6ea2095045ffa719b763378ff5",
+      "report": "results/sensors02_summary.json",
+      "test": {
+        "macro_ap": 0.7440552962403146
+      },
+      "status": "private-reference"
+    },
+    "sensors02/thermal/dilated": {
+      "study": "sensors02",
+      "task": "thermal",
+      "sha256": "d6221be8863b57f66a671635d390f35a2d8e8afb821d48158d427ce6124efc13",
+      "report": "results/sensors02_summary.json",
+      "test": {
+        "macro_ap": 0.8114692026904538
+      },
+      "status": "private-reference"
+    },
+    "sensors02/temporal/conv1d": {
+      "study": "sensors02",
+      "task": "temporal",
+      "sha256": "43c323d2c80dd9468895f2cd5e2ad0885b788ad4fc8fae908a0d8a01207f915a",
+      "report": "results/sensors02_summary.json",
+      "test": {
+        "accuracy": 0.6952380952380952,
+        "macro_f1": 0.6902894382950601
+      },
+      "status": "private-reference"
+    },
+    "sensors02/temporal/gru": {
+      "study": "sensors02",
+      "task": "temporal",
+      "sha256": "e2eb7088886114af2baf3a05553981f188d27a3c7d312b1611e636b37f1ddc42",
+      "report": "results/sensors02_summary.json",
+      "test": {
+        "accuracy": 0.6050595238095238,
+        "macro_f1": 0.5940113030770163
+      },
+      "status": "private-reference"
+    },
+    "sensors02/temporal/transformer": {
+      "study": "sensors02",
+      "task": "temporal",
+      "sha256": "ec993899927ede39e3667d470fbd0e6dc8fff4cbedd8b735dec83cb5c8e98dc1",
+      "report": "results/sensors02_summary.json",
+      "test": {
+        "accuracy": 0.6954166666666667,
+        "macro_f1": 0.6891655027413089
+      },
+      "status": "private-reference"
+    },
+    "sensors03/42/hyper/mlp": {
+      "study": "sensors03",
+      "task": "hyper",
+      "sha256": "2f2c0f3fe532bd0350e528c16ef703eb4a82697ae5c71d3419bb884623e2d22c",
+      "report": "results/sensors03_summary.json",
+      "test": {
+        "accuracy": 0.928478697037649,
+        "macro_f1": 0.9084029625903588
+      },
+      "status": "private-reference"
+    },
+    "sensors03/42/hyper/spectral": {
+      "study": "sensors03",
+      "task": "hyper",
+      "sha256": "54d40e201f9078b51531448fa99876721d7f180d2f89f3b70164213966076b31",
+      "report": "results/sensors03_summary.json",
+      "test": {
+        "accuracy": 0.8667532160981942,
+        "macro_f1": 0.8153091762483083
+      },
+      "status": "private-reference"
+    },
+    "sensors03/42/hyper/wide": {
+      "study": "sensors03",
+      "task": "hyper",
+      "sha256": "b00b3d8b0af4994ff2b8b0fef9e6f76d581360d10ad71732141205eb771e0d4d",
+      "report": "results/sensors03_summary.json",
+      "test": {
+        "accuracy": 0.9074707895668594,
+        "macro_f1": 0.8875691048876493
+      },
+      "status": "private-reference"
+    },
+    "sensors03/42/lidar/pointnet": {
+      "study": "sensors03",
+      "task": "lidar",
+      "sha256": "f6f621d8e98c182d2f14e43752cff629cae52eb712e57118608c34cea096c6b3",
+      "report": "results/sensors03_summary.json",
+      "test": {
+        "accuracy": 0.8698249993361128,
+        "macro_f1": 0.6279368670660664
+      },
+      "status": "private-reference"
+    },
+    "sensors03/42/lidar/local": {
+      "study": "sensors03",
+      "task": "lidar",
+      "sha256": "dd4958f68cdc95adaab67588ffc652c3fc26f506a09b3391e2ada441dd10097e",
+      "report": "results/sensors03_summary.json",
+      "test": {
+        "accuracy": 0.8812969700188544,
+        "macro_f1": 0.6880406989943099
+      },
+      "status": "private-reference"
+    },
+    "sensors03/42/lidar/flat": {
+      "study": "sensors03",
+      "task": "lidar",
+      "sha256": "cd2e95852e1a2277ee7028ead62cb3a08dea75bd6e98b80ffde42c6f0266623c",
+      "report": "results/sensors03_summary.json",
+      "test": {
+        "accuracy": 0.847199723822928,
+        "macro_f1": 0.48339362233065475
+      },
+      "status": "private-reference"
+    },
+    "sensors03/42/pan/cnn": {
+      "study": "sensors03",
+      "task": "pan",
+      "sha256": "9d20b87daab515c400a1756ba95a0287853c0a6961d0069f22d98e2181139c31",
+      "report": "results/sensors03_summary.json",
+      "test": {
+        "accuracy": 0.7280701754385965,
+        "macro_f1": 0.7233949248147115
+      },
+      "status": "private-reference"
+    },
+    "sensors03/42/pan/residual": {
+      "study": "sensors03",
+      "task": "pan",
+      "sha256": "b6708d5c256aef728f7e3d1c61b586489be63e9852280e1caedd8bfe7d3df3e1",
+      "report": "results/sensors03_summary.json",
+      "test": {
+        "accuracy": 0.5555555555555556,
+        "macro_f1": 0.5512952777292747
+      },
+      "status": "private-reference"
+    },
+    "sensors03/42/pan/dilated": {
+      "study": "sensors03",
+      "task": "pan",
+      "sha256": "52ee7b87b28c5c6b5332ded1dbdef90e8cb1e734565ec1b8f363a93a0e9d155e",
+      "report": "results/sensors03_summary.json",
+      "test": {
+        "accuracy": 0.6842105263157895,
+        "macro_f1": 0.6734928735602085
+      },
+      "status": "private-reference"
+    },
+    "sensors04/42/sar/residual": {
+      "study": "sensors04",
+      "task": "sar",
+      "sha256": "3140bab60fa4513a403b1b83e0bed0e880e3b74055a1d5ef56b2bdc0fea46e01",
+      "report": "results/sensors04_summary.json",
+      "test": {
+        "accuracy": 0.8464668886422494,
+        "macro_f1": 0.8410032336692719
+      },
+      "status": "private-reference"
+    },
+    "sensors04/42/sar/moco": {
+      "study": "sensors04",
+      "task": "sar",
+      "sha256": "1b2785b753743aeebed9c50e467b0b7c0187803f692d5ab1f9232a5d01879907",
+      "report": "results/sensors04_summary.json",
+      "test": {
+        "accuracy": 0.8372179060303366,
+        "macro_f1": 0.8321727232602871
+      },
+      "status": "private-reference"
+    },
+    "sensors04/137/sar/residual": {
+      "study": "sensors04",
+      "task": "sar",
+      "sha256": "52dbba50a61f8b4da4e9551710e27c155fb80d154f1d1aaa07e7e2696b34f623",
+      "report": "results/sensors04_summary.json",
+      "test": {
+        "accuracy": 0.8435072142064373,
+        "macro_f1": 0.8363929418579532
+      },
+      "status": "private-reference"
+    },
+    "sensors04/137/sar/moco": {
+      "study": "sensors04",
+      "task": "sar",
+      "sha256": "770acfc813e128e2cc6be8d932ac4b334be28a8d920358df9972b626664209b6",
+      "report": "results/sensors04_summary.json",
+      "test": {
+        "accuracy": 0.853496115427303,
+        "macro_f1": 0.8477439430249035
+      },
+      "status": "private-reference"
+    },
+    "sensors04/2026/sar/residual": {
+      "study": "sensors04",
+      "task": "sar",
+      "sha256": "23bd07559d1a0c29be751524d465c7fe526674e7548af846ea644178e92cf3cf",
+      "report": "results/sensors04_summary.json",
+      "test": {
+        "accuracy": 0.8483166851646319,
+        "macro_f1": 0.842569679664164
+      },
+      "status": "private-reference"
+    },
+    "sensors04/2026/sar/moco": {
+      "study": "sensors04",
+      "task": "sar",
+      "sha256": "3934e35cac91dc5dc70a9fbcefc534717bdef0ebcf8d374a7a678136c65ffee4",
+      "report": "results/sensors04_summary.json",
+      "test": {
+        "accuracy": 0.8494265630780614,
+        "macro_f1": 0.8422563135732986
+      },
+      "status": "private-reference"
+    },
+    "sensors04/42/thermal/cnn": {
+      "study": "sensors04",
+      "task": "thermal",
+      "sha256": "3a213d242b4700dd90d377f2599281fa1d184a392bc0c8a308ef162a4c1dceee",
+      "report": "results/sensors04_summary.json",
+      "test": {
+        "macro_ap": 0.8129044465109434
+      },
+      "status": "private-reference"
+    },
+    "sensors04/42/thermal/residual": {
+      "study": "sensors04",
+      "task": "thermal",
+      "sha256": "80f9faa7c3475ca0013d2a080d01d49290e49ca1d6e69bf1a44f7d92b096e4ba",
+      "report": "results/sensors04_summary.json",
+      "test": {
+        "macro_ap": 0.7942751988526537
+      },
+      "status": "private-reference"
+    },
+    "sensors04/42/thermal/dilated": {
+      "study": "sensors04",
+      "task": "thermal",
+      "sha256": "2b735b1460e62d4847f90b06dceef9e1720fd3770dd4ee29bf7ed90e7c4bbaf1",
+      "report": "results/sensors04_summary.json",
+      "test": {
+        "macro_ap": 0.8212353965076504
+      },
+      "status": "private-reference"
+    },
+    "sensors04/137/thermal/cnn": {
+      "study": "sensors04",
+      "task": "thermal",
+      "sha256": "0beb4de0caf06c59e4408f69f7aecb824ade761bb47743fb5acc4195e3379c81",
+      "report": "results/sensors04_summary.json",
+      "test": {
+        "macro_ap": 0.8345742915891352
+      },
+      "status": "private-reference"
+    },
+    "sensors04/137/thermal/residual": {
+      "study": "sensors04",
+      "task": "thermal",
+      "sha256": "4487eb0ff4997975762c103627c327ddce633260b8b5f333bc16f6c353f466f9",
+      "report": "results/sensors04_summary.json",
+      "test": {
+        "macro_ap": 0.767096016461684
+      },
+      "status": "private-reference"
+    },
+    "sensors04/137/thermal/dilated": {
+      "study": "sensors04",
+      "task": "thermal",
+      "sha256": "28e895b7748bf95e8f5245df0facdb8b7faf2a5e5c26fa31347f6f273f880e64",
+      "report": "results/sensors04_summary.json",
+      "test": {
+        "macro_ap": 0.842120006545149
+      },
+      "status": "private-reference"
+    },
+    "sensors04/2026/thermal/cnn": {
+      "study": "sensors04",
+      "task": "thermal",
+      "sha256": "756335f788e2643f7a14bb47d170d5acd1ecf282a12804bd38484fc869aeccdd",
+      "report": "results/sensors04_summary.json",
+      "test": {
+        "macro_ap": 0.8317116983601913
+      },
+      "status": "private-reference"
+    },
+    "sensors04/2026/thermal/residual": {
+      "study": "sensors04",
+      "task": "thermal",
+      "sha256": "3fd680caf6f1b01e6069fd436c6238a29ca8ee4a216c5e28d6d38aa86ab87483",
+      "report": "results/sensors04_summary.json",
+      "test": {
+        "macro_ap": 0.7899002817200205
+      },
+      "status": "private-reference"
+    },
+    "sensors04/2026/thermal/dilated": {
+      "study": "sensors04",
+      "task": "thermal",
+      "sha256": "e2e5fc2f26315b4b45c6259a8e2d07180db6ec413eee6ceaf1bf1660c8f15ef5",
+      "report": "results/sensors04_summary.json",
+      "test": {
+        "macro_ap": 0.842267194668961
+      },
+      "status": "private-reference"
+    },
+    "sensors04/42/temporal/gru": {
+      "study": "sensors04",
+      "task": "temporal",
+      "sha256": "89cb60d54ecc9eb2b92c3a1c1ee085471a4a10eb57b4c9b2aea1c7225a971348",
+      "report": "results/sensors04_summary.json",
+      "test": {
+        "accuracy": 0.6103571428571428,
+        "macro_f1": 0.6009028220057707
+      },
+      "status": "private-reference"
+    },
+    "sensors04/42/temporal/transformer": {
+      "study": "sensors04",
+      "task": "temporal",
+      "sha256": "6c28f7d31b806e41b1cdbf02768487eb3e80a0972a7bf4bf747e22113c14384e",
+      "report": "results/sensors04_summary.json",
+      "test": {
+        "accuracy": 0.7088095238095238,
+        "macro_f1": 0.7032157149328292
+      },
+      "status": "private-reference"
+    },
+    "sensors04/137/temporal/gru": {
+      "study": "sensors04",
+      "task": "temporal",
+      "sha256": "66b4c56379b5aeb1be8c451cfef69bbedc27287a39f39f207dfa5a4df552fbb1",
+      "report": "results/sensors04_summary.json",
+      "test": {
+        "accuracy": 0.6077380952380952,
+        "macro_f1": 0.5965278296174699
+      },
+      "status": "private-reference"
+    },
+    "sensors04/137/temporal/transformer": {
+      "study": "sensors04",
+      "task": "temporal",
+      "sha256": "c38d93af5242b87c85c5ea167952248757d8148071ef4e6ae267ce8d2db6467d",
+      "report": "results/sensors04_summary.json",
+      "test": {
+        "accuracy": 0.7036904761904762,
+        "macro_f1": 0.6983997602191749
+      },
+      "status": "private-reference"
+    },
+    "sensors04/2026/temporal/gru": {
+      "study": "sensors04",
+      "task": "temporal",
+      "sha256": "88f71e486ee749a69fb7095e6dc25545d8dc05de097f811b4e9eeee2b9847d9f",
+      "report": "results/sensors04_summary.json",
+      "test": {
+        "accuracy": 0.6082738095238095,
+        "macro_f1": 0.5978483564329121
+      },
+      "status": "private-reference"
+    },
+    "sensors04/2026/temporal/transformer": {
+      "study": "sensors04",
+      "task": "temporal",
+      "sha256": "fcc9570b64aa24910b224b2ee4645ec89b35d159b1f9412b94263d2b70fe81ed",
+      "report": "results/sensors04_summary.json",
+      "test": {
+        "accuracy": 0.7038095238095238,
+        "macro_f1": 0.6975600317638194
+      },
+      "status": "private-reference"
+    },
+    "sensors04/42/detection/frcnn": {
+      "study": "sensors04",
+      "task": "detection",
+      "sha256": "0ea965f662e8f0c8ecd4bea4103f1969ff3ed1f5c2c3bd03822d05c911e2139b",
+      "report": "results/sensors04_summary.json",
+      "test": {
+        "AP50": 0.7427521572174419
+      },
+      "status": "private-reference"
+    },
+    "sensors04/137/detection/frcnn": {
+      "study": "sensors04",
+      "task": "detection",
+      "sha256": "fe7a2aeab4e7d5e2ecae05dcf22377f2a3266954d34011374ae52ce00bf15e08",
+      "report": "results/sensors04_summary.json",
+      "test": {
+        "AP50": 0.7260695925276709
+      },
+      "status": "private-reference"
+    },
+    "sensors04/2026/detection/frcnn": {
+      "study": "sensors04",
+      "task": "detection",
+      "sha256": "d65f62497ffb4eefa2ed19857903ee11c820e00e726be9db89e119ca44133ae8",
+      "report": "results/sensors04_summary.json",
+      "test": {
+        "AP50": 0.7652131269627028
+      },
+      "status": "private-reference"
+    },
+    "sensors05/42/lidar/pointnet": {
+      "study": "sensors05",
+      "task": "lidar",
+      "sha256": "f6f621d8e98c182d2f14e43752cff629cae52eb712e57118608c34cea096c6b3",
+      "report": "results/sensors05_summary.json",
+      "test": {
+        "accuracy": 0.8698249993361128,
+        "macro_f1": 0.6279368670660664
+      },
+      "status": "private-reference"
+    },
+    "sensors05/42/lidar/local": {
+      "study": "sensors05",
+      "task": "lidar",
+      "sha256": "dd4958f68cdc95adaab67588ffc652c3fc26f506a09b3391e2ada441dd10097e",
+      "report": "results/sensors05_summary.json",
+      "test": {
+        "accuracy": 0.8812969700188544,
+        "macro_f1": 0.6880406989943099
+      },
+      "status": "private-reference"
+    },
+    "sensors05/42/lidar/flat": {
+      "study": "sensors05",
+      "task": "lidar",
+      "sha256": "30ef0dd4ed0f862367f8b552d3ffc06f84adf73736505d4b6098b1310868be7e",
+      "report": "results/sensors05_summary.json",
+      "test": {
+        "accuracy": 0.8554584804949943,
+        "macro_f1": 0.5837639789168518
+      },
+      "status": "private-reference"
+    },
+    "sensors05/137/lidar/pointnet": {
+      "study": "sensors05",
+      "task": "lidar",
+      "sha256": "df648a44fe9d2c71b1afd47883a9e7911093a69452e90d21ea50e44338becbed",
+      "report": "results/sensors05_summary.json",
+      "test": {
+        "accuracy": 0.8707013304299334,
+        "macro_f1": 0.6325537404329231
+      },
+      "status": "private-reference"
+    },
+    "sensors05/137/lidar/local": {
+      "study": "sensors05",
+      "task": "lidar",
+      "sha256": "dd4958f68cdc95adaab67588ffc652c3fc26f506a09b3391e2ada441dd10097e",
+      "report": "results/sensors05_summary.json",
+      "test": {
+        "accuracy": 0.8812969700188544,
+        "macro_f1": 0.6880406989943099
+      },
+      "status": "private-reference"
+    },
+    "sensors05/137/lidar/flat": {
+      "study": "sensors05",
+      "task": "lidar",
+      "sha256": "0b90b717515977a5d6abc90ccdf59ffdaf27fc8704163df6a9a5321199b7efb7",
+      "report": "results/sensors05_summary.json",
+      "test": {
+        "accuracy": 0.8546883713519399,
+        "macro_f1": 0.5737856984677118
+      },
+      "status": "private-reference"
+    },
+    "sensors05/2026/lidar/pointnet": {
+      "study": "sensors05",
+      "task": "lidar",
+      "sha256": "f6f621d8e98c182d2f14e43752cff629cae52eb712e57118608c34cea096c6b3",
+      "report": "results/sensors05_summary.json",
+      "test": {
+        "accuracy": 0.8698249993361128,
+        "macro_f1": 0.6279368670660664
+      },
+      "status": "private-reference"
+    },
+    "sensors05/2026/lidar/local": {
+      "study": "sensors05",
+      "task": "lidar",
+      "sha256": "dd4958f68cdc95adaab67588ffc652c3fc26f506a09b3391e2ada441dd10097e",
+      "report": "results/sensors05_summary.json",
+      "test": {
+        "accuracy": 0.8812969700188544,
+        "macro_f1": 0.6880406989943099
+      },
+      "status": "private-reference"
+    },
+    "sensors05/2026/lidar/flat": {
+      "study": "sensors05",
+      "task": "lidar",
+      "sha256": "c378e04f1dd771150e8b8116b21d8f760e7dedf2f826188776e37790019b5082",
+      "report": "results/sensors05_summary.json",
+      "test": {
+        "accuracy": 0.8541572615981092,
+        "macro_f1": 0.5670734143750715
+      },
+      "status": "private-reference"
+    },
+    "sensors05/42/pan/cnn": {
+      "study": "sensors05",
+      "task": "pan",
+      "sha256": "9d20b87daab515c400a1756ba95a0287853c0a6961d0069f22d98e2181139c31",
+      "report": "results/sensors05_summary.json",
+      "test": {
+        "accuracy": 0.7280701754385965,
+        "macro_f1": 0.7233949248147115
+      },
+      "status": "private-reference"
+    },
+    "sensors05/42/pan/residual": {
+      "study": "sensors05",
+      "task": "pan",
+      "sha256": "b6708d5c256aef728f7e3d1c61b586489be63e9852280e1caedd8bfe7d3df3e1",
+      "report": "results/sensors05_summary.json",
+      "test": {
+        "accuracy": 0.5555555555555556,
+        "macro_f1": 0.5512952777292747
+      },
+      "status": "private-reference"
+    },
+    "sensors05/42/pan/dilated": {
+      "study": "sensors05",
+      "task": "pan",
+      "sha256": "3a080a02d51d9078b32bd42e965fc3547ada53c910662fda1d671bff1413f1ad",
+      "report": "results/sensors05_summary.json",
+      "test": {
+        "accuracy": 0.7105263157894737,
+        "macro_f1": 0.7079460113913593
+      },
+      "status": "private-reference"
+    },
+    "sensors05/42/pan/resnet18": {
+      "study": "sensors05",
+      "task": "pan",
+      "sha256": "edb5e455d451c9c0e1c6e819a55d2dc1c49513239b21b601de057bc333993175",
+      "report": "results/sensors05_summary.json",
+      "test": {
+        "accuracy": 0.5497076023391813,
+        "macro_f1": 0.5400091847685129
+      },
+      "status": "private-reference"
+    },
+    "sensors05/137/pan/cnn": {
+      "study": "sensors05",
+      "task": "pan",
+      "sha256": "47e6fbe04399166fd203f3fa4e17232ef12e5aa75018b5721ddb0c7079098a8f",
+      "report": "results/sensors05_summary.json",
+      "test": {
+        "accuracy": 0.6052631578947368,
+        "macro_f1": 0.6008245173629789
+      },
+      "status": "private-reference"
+    },
+    "sensors05/137/pan/residual": {
+      "study": "sensors05",
+      "task": "pan",
+      "sha256": "b6708d5c256aef728f7e3d1c61b586489be63e9852280e1caedd8bfe7d3df3e1",
+      "report": "results/sensors05_summary.json",
+      "test": {
+        "accuracy": 0.5555555555555556,
+        "macro_f1": 0.5512952777292747
+      },
+      "status": "private-reference"
+    },
+    "sensors05/137/pan/dilated": {
+      "study": "sensors05",
+      "task": "pan",
+      "sha256": "fcaad2965d200f472eb62a12c8ebd176010a34f44e1d4f3c9bdf61b18ba60930",
+      "report": "results/sensors05_summary.json",
+      "test": {
+        "accuracy": 0.5935672514619883,
+        "macro_f1": 0.590815687433586
+      },
+      "status": "private-reference"
+    },
+    "sensors05/137/pan/resnet18": {
+      "study": "sensors05",
+      "task": "pan",
+      "sha256": "3ff39e6b520701927c8ed33d7c00b901992499ab6484172ba5f4624595a972d4",
+      "report": "results/sensors05_summary.json",
+      "test": {
+        "accuracy": 0.43567251461988304,
+        "macro_f1": 0.4097431401588702
+      },
+      "status": "private-reference"
+    },
+    "sensors05/2026/pan/cnn": {
+      "study": "sensors05",
+      "task": "pan",
+      "sha256": "9d20b87daab515c400a1756ba95a0287853c0a6961d0069f22d98e2181139c31",
+      "report": "results/sensors05_summary.json",
+      "test": {
+        "accuracy": 0.7280701754385965,
+        "macro_f1": 0.7233949248147115
+      },
+      "status": "private-reference"
+    },
+    "sensors05/2026/pan/residual": {
+      "study": "sensors05",
+      "task": "pan",
+      "sha256": "b6708d5c256aef728f7e3d1c61b586489be63e9852280e1caedd8bfe7d3df3e1",
+      "report": "results/sensors05_summary.json",
+      "test": {
+        "accuracy": 0.5555555555555556,
+        "macro_f1": 0.5512952777292747
+      },
+      "status": "private-reference"
+    },
+    "sensors05/2026/pan/dilated": {
+      "study": "sensors05",
+      "task": "pan",
+      "sha256": "6e74d10b954871e82577e32fd20fb6fbd22d6d63e735a3df16a732c73b3bc9cf",
+      "report": "results/sensors05_summary.json",
+      "test": {
+        "accuracy": 0.6754385964912281,
+        "macro_f1": 0.6730506445449489
+      },
+      "status": "private-reference"
+    },
+    "sensors05/2026/pan/resnet18": {
+      "study": "sensors05",
+      "task": "pan",
+      "sha256": "a8fc36c4177eecc7ed234ca909f2b5180f25f1ba2f2a8216686581862c30ce66",
+      "report": "results/sensors05_summary.json",
+      "test": {
+        "accuracy": 0.5350877192982456,
+        "macro_f1": 0.5264327936677519
+      },
+      "status": "private-reference"
+    },
+    "sensors68/42/detection/frcnn": {
+      "study": "sensors68",
+      "task": "detection",
+      "sha256": "3e37827e497b11996e2b0c6b0b40eb239bd154a779a0b9b1d27972948581171c",
+      "report": "results/sensors68_summary.json",
+      "test": {
+        "AP50": 0.7875055366651451
+      },
+      "status": "private-reference"
+    },
+    "sensors68/137/detection/frcnn": {
+      "study": "sensors68",
+      "task": "detection",
+      "sha256": "aeda0966840ddff3dbabdf2ee8bbb8a3182f92084ce0efc020f1592d229d6e11",
+      "report": "results/sensors68_summary.json",
+      "test": {
+        "AP50": 0.8116114317470817
+      },
+      "status": "private-reference"
+    },
+    "sensors68/2026/detection/frcnn": {
+      "study": "sensors68",
+      "task": "detection",
+      "sha256": "0b255e5a33a49acaf9e67daa5e9a2d129554fce63fb21eafa4c3ea25c0b268fb",
+      "report": "results/sensors68_summary.json",
+      "test": {
+        "AP50": 0.8108440655774366
+      },
+      "status": "private-reference"
+    },
+    "sensors68/42/sar/residual": {
+      "study": "sensors68",
+      "task": "sar",
+      "sha256": "d8f97c610ac3ad31d7b9b1aed8e2f0f312d06e635ef8bf0ab9e4615ad5331eb7",
+      "report": "results/sensors68_summary.json",
+      "test": {
+        "accuracy": 0.7459259259259259,
+        "macro_f1": 0.6880709312068427
+      },
+      "status": "private-reference"
+    },
+    "sensors68/42/sar/moco": {
+      "study": "sensors68",
+      "task": "sar",
+      "sha256": "a4664566b2f16c50afa43f86078d5d388b557c6e17d8f475126df2f560cc0ade",
+      "report": "results/sensors68_summary.json",
+      "test": {
+        "accuracy": 0.7637037037037037,
+        "macro_f1": 0.7180842269532501
+      },
+      "status": "private-reference"
+    },
+    "sensors68/42/sar/imagenet": {
+      "study": "sensors68",
+      "task": "sar",
+      "sha256": "acd1036dec7e1ebe171fea4e8aeb16f7de9f09d4c4eb78631866b1352f5c224a",
+      "report": "results/sensors68_summary.json",
+      "test": {
+        "accuracy": 0.7735185185185185,
+        "macro_f1": 0.7368873229415894
+      },
+      "status": "private-reference"
+    },
+    "sensors68/137/sar/residual": {
+      "study": "sensors68",
+      "task": "sar",
+      "sha256": "a60c2f6ae521bfe5c4cfa2d1b739626a2b203b3ce8cc3be438ee8d3ed88b212f",
+      "report": "results/sensors68_summary.json",
+      "test": {
+        "accuracy": 0.747037037037037,
+        "macro_f1": 0.6874072519118333
+      },
+      "status": "private-reference"
+    },
+    "sensors68/137/sar/moco": {
+      "study": "sensors68",
+      "task": "sar",
+      "sha256": "e830daeb90cc7e9eee43424f396b430db84ab3d087c4d572738f5ca7345cb22a",
+      "report": "results/sensors68_summary.json",
+      "test": {
+        "accuracy": 0.7664814814814814,
+        "macro_f1": 0.7090305795929843
+      },
+      "status": "private-reference"
+    },
+    "sensors68/137/sar/imagenet": {
+      "study": "sensors68",
+      "task": "sar",
+      "sha256": "4ac222c1a32ce4453e27241c6809a8a99a919c52e911313c4775e30f170aaae3",
+      "report": "results/sensors68_summary.json",
+      "test": {
+        "accuracy": 0.7927777777777778,
+        "macro_f1": 0.7517491434572833
+      },
+      "status": "private-reference"
+    },
+    "sensors68/2026/sar/residual": {
+      "study": "sensors68",
+      "task": "sar",
+      "sha256": "d1d97a20d487e55cba3ecc1238ef89b1b9de1f575568aacb2f7dd50caed96a4c",
+      "report": "results/sensors68_summary.json",
+      "test": {
+        "accuracy": 0.747037037037037,
+        "macro_f1": 0.689599004352694
+      },
+      "status": "private-reference"
+    },
+    "sensors68/2026/sar/moco": {
+      "study": "sensors68",
+      "task": "sar",
+      "sha256": "5183eb0865dfdada8fa82be58af3629a69c31c3cd2a6b34c16655ebc10de2898",
+      "report": "results/sensors68_summary.json",
+      "test": {
+        "accuracy": 0.7557407407407407,
+        "macro_f1": 0.7046833085260882
+      },
+      "status": "private-reference"
+    },
+    "sensors68/2026/sar/imagenet": {
+      "study": "sensors68",
+      "task": "sar",
+      "sha256": "440b138fb8d8123729e26be4e90e4a147fe31dd979fe227c1fb4f77c189efdc4",
+      "report": "results/sensors68_summary.json",
+      "test": {
+        "accuracy": 0.7892592592592592,
+        "macro_f1": 0.7431062974299684
+      },
+      "status": "private-reference"
+    },
+    "sensors68/42/crop/transformer": {
+      "study": "sensors68",
+      "task": "crop",
+      "sha256": "219a6044203cbc3eb5d78874b2d449c918eb200311bc076e85b311c4e107522f",
+      "report": "results/sensors68_summary.json",
+      "test": {
+        "accuracy": 0.6086720446788706,
+        "macro_f1": 0.5767279643884055
+      },
+      "status": "private-reference"
+    },
+    "sensors68/42/crop/tiny": {
+      "study": "sensors68",
+      "task": "crop",
+      "sha256": "f3f18a7ce26ad0f55a8b36661c66d4dde1f9edf7bb156501ac25dbe72493a683",
+      "report": "results/sensors68_summary.json",
+      "test": {
+        "accuracy": 0.6099906919019547,
+        "macro_f1": 0.5698054879094593
+      },
+      "status": "private-reference"
+    },
+    "sensors68/42/crop/small": {
+      "study": "sensors68",
+      "task": "crop",
+      "sha256": "367f0e3ad3a8f11b765bc04ef6f1e67e80c787067d845191f9c0171e0c869c4e",
+      "report": "results/sensors68_summary.json",
+      "test": {
+        "accuracy": 0.6074309649394973,
+        "macro_f1": 0.5799910632018264
+      },
+      "status": "private-reference"
+    },
+    "sensors68/137/crop/transformer": {
+      "study": "sensors68",
+      "task": "crop",
+      "sha256": "381877c1a2d879892dce6547873a1c9531e9ea442978e545e4da728e3ba70899",
+      "report": "results/sensors68_summary.json",
+      "test": {
+        "accuracy": 0.6081290722928948,
+        "macro_f1": 0.57716439655494
+      },
+      "status": "private-reference"
+    },
+    "sensors68/137/crop/tiny": {
+      "study": "sensors68",
+      "task": "crop",
+      "sha256": "093bd5e2b9edc7a8f71f4d7422c872600065f237b92b248036bf0b2f0b14d49b",
+      "report": "results/sensors68_summary.json",
+      "test": {
+        "accuracy": 0.6176698727893267,
+        "macro_f1": 0.5811622399623229
+      },
+      "status": "private-reference"
+    },
+    "sensors68/137/crop/small": {
+      "study": "sensors68",
+      "task": "crop",
+      "sha256": "3f93b23212eaf0fcc786e293516db99ca45f971abd2cc4635509f3f3c50a94fe",
+      "report": "results/sensors68_summary.json",
+      "test": {
+        "accuracy": 0.6241855414210363,
+        "macro_f1": 0.5918795423546434
+      },
+      "status": "private-reference"
+    },
+    "sensors68/2026/crop/transformer": {
+      "study": "sensors68",
+      "task": "crop",
+      "sha256": "6d6ef1696093c090c5014d67a4d90ad8fd42290d7ffe68834391c6efa498273b",
+      "report": "results/sensors68_summary.json",
+      "test": {
+        "accuracy": 0.6134036611852312,
+        "macro_f1": 0.575348468352711
+      },
+      "status": "private-reference"
+    },
+    "sensors68/2026/crop/tiny": {
+      "study": "sensors68",
+      "task": "crop",
+      "sha256": "83f7a1732450ea08aeb8e8d56c79df41fb86f51b49aaa906ef99b21699a44c11",
+      "report": "results/sensors68_summary.json",
+      "test": {
+        "accuracy": 0.6144120384734719,
+        "macro_f1": 0.5860655280534358
+      },
+      "status": "private-reference"
+    },
+    "sensors68/2026/crop/small": {
+      "study": "sensors68",
+      "task": "crop",
+      "sha256": "229f73be4ae62fb98c197fc6829eb2b47ea0a57b62b78a9f9892131ff38916e1",
+      "report": "results/sensors68_summary.json",
+      "test": {
+        "accuracy": 0.6067328575861,
+        "macro_f1": 0.5745613375075571
+      },
+      "status": "private-reference"
+    },
+    "sensors68/42/breizh/transformer": {
+      "study": "sensors68",
+      "task": "breizh",
+      "sha256": "6bfd6737872f1ee1a553c591beb67a01f77eaf9732e473d7a1cf1c1b32d33647",
+      "report": "results/sensors68_summary.json",
+      "test": {
+        "accuracy": 0.6438095238095238,
+        "macro_f1": 0.640510754213236
+      },
+      "status": "private-reference"
+    },
+    "sensors68/42/breizh/tiny": {
+      "study": "sensors68",
+      "task": "breizh",
+      "sha256": "dd96185504067fbf91773e1a9c5b369d5ee64e2300eb00a37757a1d2bb0582f9",
+      "report": "results/sensors68_summary.json",
+      "test": {
+        "accuracy": 0.5838095238095238,
+        "macro_f1": 0.5722253671244051
+      },
+      "status": "private-reference"
+    },
+    "sensors68/42/breizh/small": {
+      "study": "sensors68",
+      "task": "breizh",
+      "sha256": "894cdc40c52a72931b1e1b25af08e8d708067c1f8f8474df2977c394eddfd65f",
+      "report": "results/sensors68_summary.json",
+      "test": {
+        "accuracy": 0.6009523809523809,
+        "macro_f1": 0.6003473185075389
+      },
+      "status": "private-reference"
+    },
+    "sensors68/137/breizh/transformer": {
+      "study": "sensors68",
+      "task": "breizh",
+      "sha256": "f2ad01c4b74aaf232635564ebfe997bd39b38fe7ec54d8027457d438e1061f4d",
+      "report": "results/sensors68_summary.json",
+      "test": {
+        "accuracy": 0.6295238095238095,
+        "macro_f1": 0.6022491402799554
+      },
+      "status": "private-reference"
+    },
+    "sensors68/137/breizh/tiny": {
+      "study": "sensors68",
+      "task": "breizh",
+      "sha256": "02a53b92e50370107ed2d4d78c16904ee0617849028e6f9b9db9f936285b1b66",
+      "report": "results/sensors68_summary.json",
+      "test": {
+        "accuracy": 0.5971428571428572,
+        "macro_f1": 0.5907756342284578
+      },
+      "status": "private-reference"
+    },
+    "sensors68/137/breizh/small": {
+      "study": "sensors68",
+      "task": "breizh",
+      "sha256": "e9fa28c1ed0f00362f1ae623170922ec1b4bb0838684f178fb0e48d1ea0ee5e8",
+      "report": "results/sensors68_summary.json",
+      "test": {
+        "accuracy": 0.599047619047619,
+        "macro_f1": 0.5965368121487264
+      },
+      "status": "private-reference"
+    },
+    "sensors68/2026/breizh/transformer": {
+      "study": "sensors68",
+      "task": "breizh",
+      "sha256": "33c49823d013505176c626c9a0681960b1955fa74d6537aa8ea7a78f618a97c3",
+      "report": "results/sensors68_summary.json",
+      "test": {
+        "accuracy": 0.6285714285714286,
+        "macro_f1": 0.6204574146878865
+      },
+      "status": "private-reference"
+    },
+    "sensors68/2026/breizh/tiny": {
+      "study": "sensors68",
+      "task": "breizh",
+      "sha256": "5334eb4dade3447722917c0c08b1ef95a969e06f711ed957d9037e545e24ce39",
+      "report": "results/sensors68_summary.json",
+      "test": {
+        "accuracy": 0.6019047619047619,
+        "macro_f1": 0.6013179212706129
+      },
+      "status": "private-reference"
+    },
+    "sensors68/2026/breizh/small": {
+      "study": "sensors68",
+      "task": "breizh",
+      "sha256": "ff85da41602364679a3760f36862533bfca26a04bdc786dbf118babb662cf792",
+      "report": "results/sensors68_summary.json",
+      "test": {
+        "accuracy": 0.6257142857142857,
+        "macro_f1": 0.6209553380627321
+      },
+      "status": "private-reference"
+    },
+    "sensors10_13/42/lidar/point": {
+      "study": "sensors10_13",
+      "task": "lidar",
+      "sha256": "fa28653150328237eb71255d7cb07c3b9f4ecd2a36c612c5782a47b6ee4c4189",
+      "report": "results/sensors10_13_summary.json",
+      "test": {
+        "accuracy": 0.8477839445521417,
+        "macro_f1": 0.47908123692477755
+      },
+      "status": "private-reference"
+    },
+    "sensors10_13/42/lidar/multiscale": {
+      "study": "sensors10_13",
+      "task": "lidar",
+      "sha256": "8ec1bedb20780f5955b450a64b7f8f90900f4ad6d75034d56469934ae3cb75ed",
+      "report": "results/sensors10_13_summary.json",
+      "test": {
+        "accuracy": 0.8854661815864249,
+        "macro_f1": 0.7073519192978903
+      },
+      "status": "private-reference"
+    },
+    "sensors10_13/42/lidar/attention": {
+      "study": "sensors10_13",
+      "task": "lidar",
+      "sha256": "381a9e4c0af2ba1d66dc75ec04046178e51c730d026573c54bdf440ae09bc8f8",
+      "report": "results/sensors10_13_summary.json",
+      "test": {
+        "accuracy": 0.8977082614122208,
+        "macro_f1": 0.7586691191267931
+      },
+      "status": "private-reference"
+    },
+    "sensors10_13/137/lidar/point": {
+      "study": "sensors10_13",
+      "task": "lidar",
+      "sha256": "6b371747b16e2df584470ef4b2d66df2be3c8faca87048eae7194ad36d8328dc",
+      "report": "results/sensors10_13_summary.json",
+      "test": {
+        "accuracy": 0.8840852962264651,
+        "macro_f1": 0.7036980998885574
+      },
+      "status": "private-reference"
+    },
+    "sensors10_13/137/lidar/multiscale": {
+      "study": "sensors10_13",
+      "task": "lidar",
+      "sha256": "916ff9784602506e525a15c94f7623102b287b1ecc79f5d58fb331a639fb3840",
+      "report": "results/sensors10_13_summary.json",
+      "test": {
+        "accuracy": 0.8601056908410123,
+        "macro_f1": 0.5687093335476121
+      },
+      "status": "private-reference"
+    },
+    "sensors10_13/137/lidar/attention": {
+      "study": "sensors10_13",
+      "task": "lidar",
+      "sha256": "66875dcb0d7b595e48437a9308fb974769dd142a801dc8dec32aae0df7f3a724",
+      "report": "results/sensors10_13_summary.json",
+      "test": {
+        "accuracy": 0.8684175584884617,
+        "macro_f1": 0.6262452707262203
+      },
+      "status": "private-reference"
+    },
+    "sensors10_13/2026/lidar/point": {
+      "study": "sensors10_13",
+      "task": "lidar",
+      "sha256": "22941e60ee7014958ac498b5986af47bc1bac1b3604aaad5a8afc2c6cc82b5cf",
+      "report": "results/sensors10_13_summary.json",
+      "test": {
+        "accuracy": 0.8639296810685928,
+        "macro_f1": 0.5913536751852723
+      },
+      "status": "private-reference"
+    },
+    "sensors10_13/2026/lidar/multiscale": {
+      "study": "sensors10_13",
+      "task": "lidar",
+      "sha256": "f42bb9801b03c563befcced6a6a2411a9b07dba6f117c975e7022446b20bd3cc",
+      "report": "results/sensors10_13_summary.json",
+      "test": {
+        "accuracy": 0.8470935018721619,
+        "macro_f1": 0.47365811746752107
+      },
+      "status": "private-reference"
+    },
+    "sensors10_13/2026/lidar/attention": {
+      "study": "sensors10_13",
+      "task": "lidar",
+      "sha256": "1b5379c58a4fe31276268e7c41627d404bbccacd83c40d5aa345506408bd5373",
+      "report": "results/sensors10_13_summary.json",
+      "test": {
+        "accuracy": 0.8639031255809013,
+        "macro_f1": 0.5926001658007662
+      },
+      "status": "private-reference"
+    },
+    "sensors10_13/42/pan/raw": {
+      "study": "sensors10_13",
+      "task": "pan",
+      "sha256": "28d58ca653913bafbe11892d57bee855c3177b5d383b548f0b3314cca2211ecd",
+      "report": "results/sensors10_13_summary.json",
+      "test": {
+        "accuracy": 0.9276315789473685,
+        "macro_f1": 0.9224011227406813
+      },
+      "status": "private-reference"
+    },
+    "sensors10_13/42/pan/contrast": {
+      "study": "sensors10_13",
+      "task": "pan",
+      "sha256": "ad6231f3e804a8a813b506969ee1db48c5089d4ef261003010d9239819ca69c4",
+      "report": "results/sensors10_13_summary.json",
+      "test": {
+        "accuracy": 0.8881578947368421,
+        "macro_f1": 0.8940742248019067
+      },
+      "status": "private-reference"
+    },
+    "sensors10_13/42/pan/dilated": {
+      "study": "sensors10_13",
+      "task": "pan",
+      "sha256": "5b5b909cedf4e71d6ed52f312ed65802defa4e8c81e6fb48cba50585925d297b",
+      "report": "results/sensors10_13_summary.json",
+      "test": {
+        "accuracy": 0.881578947368421,
+        "macro_f1": 0.8837447579107892
+      },
+      "status": "private-reference"
+    },
+    "sensors10_13/137/pan/raw": {
+      "study": "sensors10_13",
+      "task": "pan",
+      "sha256": "2b04e2fdd42f1fb11d50e267c19dd0a64c9ce94677dfc1945bfd7c860e991cb3",
+      "report": "results/sensors10_13_summary.json",
+      "test": {
+        "accuracy": 0.9144736842105263,
+        "macro_f1": 0.9145037550665602
+      },
+      "status": "private-reference"
+    },
+    "sensors10_13/137/pan/contrast": {
+      "study": "sensors10_13",
+      "task": "pan",
+      "sha256": "d8aa3b85fe92bd15ec44aacb913734aac24c9173b78756e8772e71ac11df251e",
+      "report": "results/sensors10_13_summary.json",
+      "test": {
+        "accuracy": 0.8947368421052632,
+        "macro_f1": 0.8963133640552995
+      },
+      "status": "private-reference"
+    },
+    "sensors10_13/137/pan/dilated": {
+      "study": "sensors10_13",
+      "task": "pan",
+      "sha256": "d890a8d614af6dc849ba1b4d06f547e1da14122dbf75102b457c5a918218d7c1",
+      "report": "results/sensors10_13_summary.json",
+      "test": {
+        "accuracy": 0.881578947368421,
+        "macro_f1": 0.8806355925086083
+      },
+      "status": "private-reference"
+    },
+    "sensors10_13/2026/pan/raw": {
+      "study": "sensors10_13",
+      "task": "pan",
+      "sha256": "ae02219b7986dc13363c2ea7646e87cb102cb8d6862d88e9699d78934ce2589a",
+      "report": "results/sensors10_13_summary.json",
+      "test": {
+        "accuracy": 0.9210526315789473,
+        "macro_f1": 0.9181339026085863
+      },
+      "status": "private-reference"
+    },
+    "sensors10_13/2026/pan/contrast": {
+      "study": "sensors10_13",
+      "task": "pan",
+      "sha256": "485029da3f5730b678d649314679d320f1cef1dc5d6f4dfd361491f96a305bd4",
+      "report": "results/sensors10_13_summary.json",
+      "test": {
+        "accuracy": 0.8223684210526315,
+        "macro_f1": 0.8068346310746755
+      },
+      "status": "private-reference"
+    },
+    "sensors10_13/2026/pan/dilated": {
+      "study": "sensors10_13",
+      "task": "pan",
+      "sha256": "4b1ef79c42c044364b680c5b5047df5bd0162f1d89d7336c63226e24d42b1d30",
+      "report": "results/sensors10_13_summary.json",
+      "test": {
+        "accuracy": 0.875,
+        "macro_f1": 0.8752547614027689
+      },
+      "status": "private-reference"
+    },
+    "sensors10_13/42/sar/imagenet": {
+      "study": "sensors10_13",
+      "task": "sar",
+      "sha256": "77ee5597801b69bdc58a31da72966c4f0c4f39301bf4e358aeeb03a99e9cadf0",
+      "report": "results/sensors10_13_summary.json",
+      "test": {
+        "accuracy": 0.8014814814814815,
+        "macro_f1": 0.7544273977570113
+      },
+      "status": "private-reference"
+    },
+    "sensors10_13/42/sar/mobile": {
+      "study": "sensors10_13",
+      "task": "sar",
+      "sha256": "e322b8e7d85ac65bbca4b47a268492fadf1a698cb6e8f1c481934ba201b86222",
+      "report": "results/sensors10_13_summary.json",
+      "test": {
+        "accuracy": 0.7140740740740741,
+        "macro_f1": 0.6844464055124153
+      },
+      "status": "private-reference"
+    },
+    "sensors10_13/42/sar/efficient": {
+      "study": "sensors10_13",
+      "task": "sar",
+      "sha256": "1eae143f3290481941a1d4f5a5a8c5c404a3ac78f452b2836548a3db93b78cc0",
+      "report": "results/sensors10_13_summary.json",
+      "test": {
+        "accuracy": 0.7862962962962963,
+        "macro_f1": 0.7396993079935621
+      },
+      "status": "private-reference"
+    },
+    "sensors10_13/137/sar/imagenet": {
+      "study": "sensors10_13",
+      "task": "sar",
+      "sha256": "b3989c6d253dc85ac14329abc9d18ce6ed7d16dbbde40dad9633f384eb2aedc0",
+      "report": "results/sensors10_13_summary.json",
+      "test": {
+        "accuracy": 0.7761111111111111,
+        "macro_f1": 0.7369941301980789
+      },
+      "status": "private-reference"
+    },
+    "sensors10_13/137/sar/mobile": {
+      "study": "sensors10_13",
+      "task": "sar",
+      "sha256": "d438fe3212bd08a55cf3c8ec7f7b77562a8ff31bb173b98e78018010d752ad24",
+      "report": "results/sensors10_13_summary.json",
+      "test": {
+        "accuracy": 0.7388888888888889,
+        "macro_f1": 0.701575612784372
+      },
+      "status": "private-reference"
+    },
+    "sensors10_13/137/sar/efficient": {
+      "study": "sensors10_13",
+      "task": "sar",
+      "sha256": "c0a5294b4ebb75e20494d8e909739d2707383cf3df26666d51245c73da594679",
+      "report": "results/sensors10_13_summary.json",
+      "test": {
+        "accuracy": 0.7703703703703704,
+        "macro_f1": 0.7350168485649996
+      },
+      "status": "private-reference"
+    },
+    "sensors10_13/2026/sar/imagenet": {
+      "study": "sensors10_13",
+      "task": "sar",
+      "sha256": "440b138fb8d8123729e26be4e90e4a147fe31dd979fe227c1fb4f77c189efdc4",
+      "report": "results/sensors10_13_summary.json",
+      "test": {
+        "accuracy": 0.7892592592592592,
+        "macro_f1": 0.7431062974299684
+      },
+      "status": "private-reference"
+    },
+    "sensors10_13/2026/sar/mobile": {
+      "study": "sensors10_13",
+      "task": "sar",
+      "sha256": "820f8e3643f66069c95c6ef6a5eb54cc6a6759f28aba0c5982df7bac036a425a",
+      "report": "results/sensors10_13_summary.json",
+      "test": {
+        "accuracy": 0.7229629629629629,
+        "macro_f1": 0.6884366330397722
+      },
+      "status": "private-reference"
+    },
+    "sensors10_13/2026/sar/efficient": {
+      "study": "sensors10_13",
+      "task": "sar",
+      "sha256": "73bd3b5369e843282ff461ee75b2ddb54761c88854e832b7261e07fd2e28b17a",
+      "report": "results/sensors10_13_summary.json",
+      "test": {
+        "accuracy": 0.775,
+        "macro_f1": 0.7356983224407545
+      },
+      "status": "private-reference"
+    },
+    "sensors10_13/42/crop/tcn": {
+      "study": "sensors10_13",
+      "task": "crop",
+      "sha256": "d3952cc9f8e140fc265f9a7d93e4c531ad1a31afb67ac4e2b6025b9b3e00e9f7",
+      "report": "results/sensors10_13_summary.json",
+      "test": {
+        "accuracy": 0.6228668941979523,
+        "macro_f1": 0.5876440759428486
+      },
+      "status": "private-reference"
+    },
+    "sensors10_13/42/crop/tiny": {
+      "study": "sensors10_13",
+      "task": "crop",
+      "sha256": "c56f361f0c4a2aae1973f3598d032923141773b9de49f84dfa1b1b57e6785ca6",
+      "report": "results/sensors10_13_summary.json",
+      "test": {
+        "accuracy": 0.6290722928948185,
+        "macro_f1": 0.5955385285550778
+      },
+      "status": "private-reference"
+    },
+    "sensors10_13/42/crop/small": {
+      "study": "sensors10_13",
+      "task": "crop",
+      "sha256": "49191b565dbfc5bd4be50efef603422fed6bcd46850acb6fe7592787d4adb9ea",
+      "report": "results/sensors10_13_summary.json",
+      "test": {
+        "accuracy": 0.6327955321129383,
+        "macro_f1": 0.5999335220630638
+      },
+      "status": "private-reference"
+    },
+    "sensors10_13/137/crop/tcn": {
+      "study": "sensors10_13",
+      "task": "crop",
+      "sha256": "25872496ea272bbad656bc1283766bac9693efa3593a1afc4c826d515b3a6898",
+      "report": "results/sensors10_13_summary.json",
+      "test": {
+        "accuracy": 0.6308563450201675,
+        "macro_f1": 0.5973628169551423
+      },
+      "status": "private-reference"
+    },
+    "sensors10_13/137/crop/tiny": {
+      "study": "sensors10_13",
+      "task": "crop",
+      "sha256": "27ea78fb8a7e21f194216e13f4607158c86867b1ca13f91e3d596da1348e5d95",
+      "report": "results/sensors10_13_summary.json",
+      "test": {
+        "accuracy": 0.6274433757368911,
+        "macro_f1": 0.5891752336559493
+      },
+      "status": "private-reference"
+    },
+    "sensors10_13/137/crop/small": {
+      "study": "sensors10_13",
+      "task": "crop",
+      "sha256": "46093afffa849ee09c694ade53e0f68f7e5ea5189908410b72a13200154105e2",
+      "report": "results/sensors10_13_summary.json",
+      "test": {
+        "accuracy": 0.6241855414210363,
+        "macro_f1": 0.5918795423546434
+      },
+      "status": "private-reference"
+    },
+    "sensors10_13/2026/crop/tcn": {
+      "study": "sensors10_13",
+      "task": "crop",
+      "sha256": "1fc4715fa55948780ee0b81ae2f21444f271526c216b92aff34e7b831030a2dd",
+      "report": "results/sensors10_13_summary.json",
+      "test": {
+        "accuracy": 0.606655290102389,
+        "macro_f1": 0.5632649798640883
+      },
+      "status": "private-reference"
+    },
+    "sensors10_13/2026/crop/tiny": {
+      "study": "sensors10_13",
+      "task": "crop",
+      "sha256": "c1e8d0341efa9253050820d1b5a07f7816ee4e4907f35983e88c453bf38e9303",
+      "report": "results/sensors10_13_summary.json",
+      "test": {
+        "accuracy": 0.6277536456717344,
+        "macro_f1": 0.591443236237149
+      },
+      "status": "private-reference"
+    },
+    "sensors10_13/2026/crop/small": {
+      "study": "sensors10_13",
+      "task": "crop",
+      "sha256": "c2a61aff4f27bd4ecebe47463f2e9553e4a8636b344003f054219f707e64e8b2",
+      "report": "results/sensors10_13_summary.json",
+      "test": {
+        "accuracy": 0.6343468817871548,
+        "macro_f1": 0.6026567435200715
+      },
+      "status": "private-reference"
+    },
+    "sensors10_13/42/multi/tcn": {
+      "study": "sensors10_13",
+      "task": "multi",
+      "sha256": "e388deb3dddaa6156304f75b467bb4080beab140d291d0aa5b3483f3b7c3b174",
+      "report": "results/sensors10_13_summary.json",
+      "test": {
+        "accuracy": 0.7742857142857142,
+        "macro_f1": 0.7737204220351153
+      },
+      "status": "private-reference"
+    },
+    "sensors10_13/42/multi/tiny": {
+      "study": "sensors10_13",
+      "task": "multi",
+      "sha256": "aa54a71f349217ac94e917a81ced90228032f8bbaffb12063b0f973aa0e22684",
+      "report": "results/sensors10_13_summary.json",
+      "test": {
+        "accuracy": 0.5780952380952381,
+        "macro_f1": 0.5665944285179595
+      },
+      "status": "private-reference"
+    },
+    "sensors10_13/42/multi/small": {
+      "study": "sensors10_13",
+      "task": "multi",
+      "sha256": "95b2c24ad1494a7e4943caac7acd8a3e880d589d632b38e725c6cb78ff713249",
+      "report": "results/sensors10_13_summary.json",
+      "test": {
+        "accuracy": 0.5847619047619048,
+        "macro_f1": 0.5782600405413069
+      },
+      "status": "private-reference"
+    },
+    "sensors10_13/137/multi/tcn": {
+      "study": "sensors10_13",
+      "task": "multi",
+      "sha256": "fa9959304973f5c6dbb4a552c2b792da893145a5ef17652154f95921084c7768",
+      "report": "results/sensors10_13_summary.json",
+      "test": {
+        "accuracy": 0.7952380952380952,
+        "macro_f1": 0.794895156822518
+      },
+      "status": "private-reference"
+    },
+    "sensors10_13/137/multi/tiny": {
+      "study": "sensors10_13",
+      "task": "multi",
+      "sha256": "71b6cc99302f46234a42434761dec80b529565af0ec3cfbc7a8c68ff6add77b4",
+      "report": "results/sensors10_13_summary.json",
+      "test": {
+        "accuracy": 0.5733333333333334,
+        "macro_f1": 0.5423884583406133
+      },
+      "status": "private-reference"
+    },
+    "sensors10_13/137/multi/small": {
+      "study": "sensors10_13",
+      "task": "multi",
+      "sha256": "65e964405c6a503b3934866f053cf342d67e9015632d8a983a5cb94c06832133",
+      "report": "results/sensors10_13_summary.json",
+      "test": {
+        "accuracy": 0.5952380952380952,
+        "macro_f1": 0.5691216928751792
+      },
+      "status": "private-reference"
+    },
+    "sensors10_13/2026/multi/tcn": {
+      "study": "sensors10_13",
+      "task": "multi",
+      "sha256": "4d690b1421ff4da30ad3c033841182ca215b12099eed09def4b79f14e6774d5b",
+      "report": "results/sensors10_13_summary.json",
+      "test": {
+        "accuracy": 0.7866666666666666,
+        "macro_f1": 0.7846198760449637
+      },
+      "status": "private-reference"
+    },
+    "sensors10_13/2026/multi/tiny": {
+      "study": "sensors10_13",
+      "task": "multi",
+      "sha256": "2e5d1b9a4605f85742232f24cc2e3ed5e2ed9ef28f4ab6938e589838c5ee3ed7",
+      "report": "results/sensors10_13_summary.json",
+      "test": {
+        "accuracy": 0.5733333333333334,
+        "macro_f1": 0.5612326486324725
+      },
+      "status": "private-reference"
+    },
+    "sensors10_13/2026/multi/small": {
+      "study": "sensors10_13",
+      "task": "multi",
+      "sha256": "ff11e2d9f27d4e25f3ffe5b16950ee8d456cd6b4f88c9cc8b774077957527b46",
+      "report": "results/sensors10_13_summary.json",
+      "test": {
+        "accuracy": 0.5857142857142857,
+        "macro_f1": 0.5822744184534853
+      },
+      "status": "private-reference"
+    },
+    "sensors14_17/42/multi/tcn": {
+      "study": "sensors14_17",
+      "task": "multi",
+      "sha256": "8b2e81aad4b05bef18db1a32bedcc741c90aa3c2bc16bf6c69a60c84e8d06b11",
+      "report": "results/sensors14_17_summary.json",
+      "test": {
+        "accuracy": 0.8301065268853568,
+        "macro_f1": 0.7706860608608118
+      },
+      "status": "private-reference"
+    },
+    "sensors14_17/42/multi/gru": {
+      "study": "sensors14_17",
+      "task": "multi",
+      "sha256": "fa0fcba122d27a4310398b7081a6f233a55548d001c7be8ef2e45a6ecc7bbec5",
+      "report": "results/sensors14_17_summary.json",
+      "test": {
+        "accuracy": 0.8186083868785932,
+        "macro_f1": 0.7656459927491392
+      },
+      "status": "private-reference"
+    },
+    "sensors14_17/42/multi/hybrid": {
+      "study": "sensors14_17",
+      "task": "multi",
+      "sha256": "11a2164944a768d0aaeea418cd30ba739d4daace4c121612a0a682d6da0b3ca2",
+      "report": "results/sensors14_17_summary.json",
+      "test": {
+        "accuracy": 0.8222015556307068,
+        "macro_f1": 0.768322755907307
+      },
+      "status": "private-reference"
+    },
+    "sensors14_17/137/multi/tcn": {
+      "study": "sensors14_17",
+      "task": "multi",
+      "sha256": "da4769f2676c88a056d590ad596d633ef9bb99e154f6ca4f347a68ba511d7ecd",
+      "report": "results/sensors14_17_summary.json",
+      "test": {
+        "accuracy": 0.8178897531281705,
+        "macro_f1": 0.7642308749116496
+      },
+      "status": "private-reference"
+    },
+    "sensors14_17/137/multi/gru": {
+      "study": "sensors14_17",
+      "task": "multi",
+      "sha256": "7cca543a47396db5eb3a9e957d233b2e6a4c8ed14601616b716c722bb2e8c142",
+      "report": "results/sensors14_17_summary.json",
+      "test": {
+        "accuracy": 0.823892458572878,
+        "macro_f1": 0.7695724022061705
+      },
+      "status": "private-reference"
+    },
+    "sensors14_17/137/multi/hybrid": {
+      "study": "sensors14_17",
+      "task": "multi",
+      "sha256": "632cc8eb3a818d07bcda577d4168894a4931fbc057744e94d4307964ec113561",
+      "report": "results/sensors14_17_summary.json",
+      "test": {
+        "accuracy": 0.8212715590125127,
+        "macro_f1": 0.7590662626075647
+      },
+      "status": "private-reference"
+    },
+    "sensors14_17/2026/multi/tcn": {
+      "study": "sensors14_17",
+      "task": "multi",
+      "sha256": "a65d5f0111fb8f60e2f581239805663d82a76c17285efee2c2d50407872a88a9",
+      "report": "results/sensors14_17_summary.json",
+      "test": {
+        "accuracy": 0.8223706459249239,
+        "macro_f1": 0.761890293363045
+      },
+      "status": "private-reference"
+    },
+    "sensors14_17/2026/multi/gru": {
+      "study": "sensors14_17",
+      "task": "multi",
+      "sha256": "642efc59d13feaccb33a42747ccc32d720601a3fe7965b280ad43810b19d220c",
+      "report": "results/sensors14_17_summary.json",
+      "test": {
+        "accuracy": 0.8246110923233007,
+        "macro_f1": 0.7500338470546588
+      },
+      "status": "private-reference"
+    },
+    "sensors14_17/2026/multi/hybrid": {
+      "study": "sensors14_17",
+      "task": "multi",
+      "sha256": "c4c124ecb5d10937d762b7f2a56a5ce932e5bcee22c04afd6fc837977012176e",
+      "report": "results/sensors14_17_summary.json",
+      "test": {
+        "accuracy": 0.8276124450456543,
+        "macro_f1": 0.7638950139859266
+      },
+      "status": "private-reference"
+    },
+    "sensors14_17/42/pan/raw": {
+      "study": "sensors14_17",
+      "task": "pan",
+      "sha256": "a31bdf58c0365ac0e5f593c91476741266c0e0800e95a7115fcd4ef647ee9623",
+      "report": "results/sensors14_17_summary.json",
+      "test": {
+        "accuracy": 0.8,
+        "macro_f1": 0.7244229425361501
+      },
+      "status": "private-reference"
+    },
+    "sensors14_17/42/pan/contrast": {
+      "study": "sensors14_17",
+      "task": "pan",
+      "sha256": "06bcc51d7fccef6196745bb852524abb66e6dab0adce688600421969f6e5f688",
+      "report": "results/sensors14_17_summary.json",
+      "test": {
+        "accuracy": 0.7767857142857143,
+        "macro_f1": 0.7150557666989591
+      },
+      "status": "private-reference"
+    },
+    "sensors14_17/42/pan/dilated": {
+      "study": "sensors14_17",
+      "task": "pan",
+      "sha256": "ad357c78ac2c97865fc3d7a8a0787249451f1517bb92af807e59195975899b4d",
+      "report": "results/sensors14_17_summary.json",
+      "test": {
+        "accuracy": 0.7696428571428572,
+        "macro_f1": 0.7102675975899778
+      },
+      "status": "private-reference"
+    },
+    "sensors14_17/137/pan/raw": {
+      "study": "sensors14_17",
+      "task": "pan",
+      "sha256": "31048986101f80d5a5ab7552c3e47e09d3c8ba47dd265caafb87a29890f2a626",
+      "report": "results/sensors14_17_summary.json",
+      "test": {
+        "accuracy": 0.7821428571428571,
+        "macro_f1": 0.7193798083044145
+      },
+      "status": "private-reference"
+    },
+    "sensors14_17/137/pan/contrast": {
+      "study": "sensors14_17",
+      "task": "pan",
+      "sha256": "81eafa9970d75443bbea7450c3ea5173d2bf0e3ad90f545a9ad634fd6fc3a5cc",
+      "report": "results/sensors14_17_summary.json",
+      "test": {
+        "accuracy": 0.7678571428571429,
+        "macro_f1": 0.7218579568579568
+      },
+      "status": "private-reference"
+    },
+    "sensors14_17/137/pan/dilated": {
+      "study": "sensors14_17",
+      "task": "pan",
+      "sha256": "c1ce822d668c567e45831151fbb60bd3eac8f3d965613d55af425e8d2c9085f7",
+      "report": "results/sensors14_17_summary.json",
+      "test": {
+        "accuracy": 0.7196428571428571,
+        "macro_f1": 0.667030258078212
+      },
+      "status": "private-reference"
+    },
+    "sensors14_17/2026/pan/raw": {
+      "study": "sensors14_17",
+      "task": "pan",
+      "sha256": "084fac5be84eb6119c20d00d16dfbe44ec2f81e20707d7a6f766f8374a514faf",
+      "report": "results/sensors14_17_summary.json",
+      "test": {
+        "accuracy": 0.8160714285714286,
+        "macro_f1": 0.7467569967126049
+      },
+      "status": "private-reference"
+    },
+    "sensors14_17/2026/pan/contrast": {
+      "study": "sensors14_17",
+      "task": "pan",
+      "sha256": "8904802a3bdb53d1c57c4c30eefaf2540d6d70ee936eb209a967463e9c5c0835",
+      "report": "results/sensors14_17_summary.json",
+      "test": {
+        "accuracy": 0.7928571428571428,
+        "macro_f1": 0.7443012463437929
+      },
+      "status": "private-reference"
+    },
+    "sensors14_17/2026/pan/dilated": {
+      "study": "sensors14_17",
+      "task": "pan",
+      "sha256": "e0fbefe6741f8396341cba1c9c830ee6d228ee9db23b42edee3e7037a3338e81",
+      "report": "results/sensors14_17_summary.json",
+      "test": {
+        "accuracy": 0.7660714285714286,
+        "macro_f1": 0.7184346550362246
+      },
+      "status": "private-reference"
+    },
+    "sensors14_17/42/lidar/point": {
+      "study": "sensors14_17",
+      "task": "lidar",
+      "sha256": "f3caf4b79bf8d77855955045405c600ff9ae6fbb74c09c1e39d4aa9b2d748697",
+      "report": "results/sensors14_17_summary.json",
+      "test": {
+        "accuracy": 0.47054,
+        "macro_f1": 0.45747901029265425
+      },
+      "status": "private-reference"
+    },
+    "sensors14_17/42/lidar/multiscale": {
+      "study": "sensors14_17",
+      "task": "lidar",
+      "sha256": "0b3819fd6d2b4109d57a5e63d70a762324dfa0064db879cc56fbcd5f04d22d6c",
+      "report": "results/sensors14_17_summary.json",
+      "test": {
+        "accuracy": 0.51876,
+        "macro_f1": 0.5173755078606865
+      },
+      "status": "private-reference"
+    },
+    "sensors14_17/42/lidar/attention": {
+      "study": "sensors14_17",
+      "task": "lidar",
+      "sha256": "18c4b81b035212068ee387fe6d4c81ed9063b4a7bbb69fe308b2c0b3a4e83443",
+      "report": "results/sensors14_17_summary.json",
+      "test": {
+        "accuracy": 0.44303,
+        "macro_f1": 0.4081661673000564
+      },
+      "status": "private-reference"
+    },
+    "sensors14_17/137/lidar/point": {
+      "study": "sensors14_17",
+      "task": "lidar",
+      "sha256": "91bdbace802b7acbceec17be46cd4a3f996ea2ea05040a5a182320f504f697f3",
+      "report": "results/sensors14_17_summary.json",
+      "test": {
+        "accuracy": 0.49267,
+        "macro_f1": 0.48704587655570264
+      },
+      "status": "private-reference"
+    },
+    "sensors14_17/137/lidar/multiscale": {
+      "study": "sensors14_17",
+      "task": "lidar",
+      "sha256": "d120f70c1f17690383aa81463fc21f8014b506363501c226084b6d8222e44813",
+      "report": "results/sensors14_17_summary.json",
+      "test": {
+        "accuracy": 0.51805,
+        "macro_f1": 0.5141398538550161
+      },
+      "status": "private-reference"
+    },
+    "sensors14_17/137/lidar/attention": {
+      "study": "sensors14_17",
+      "task": "lidar",
+      "sha256": "8e5fd05444670a4e32311199e109f9b3710ba4a1657dcae33753b081a6f67088",
+      "report": "results/sensors14_17_summary.json",
+      "test": {
+        "accuracy": 0.46313,
+        "macro_f1": 0.448903527841916
+      },
+      "status": "private-reference"
+    },
+    "sensors14_17/2026/lidar/point": {
+      "study": "sensors14_17",
+      "task": "lidar",
+      "sha256": "57d6680eabffab53bc1705f17be4f625337a19aab827cafb9b809ac843c2f700",
+      "report": "results/sensors14_17_summary.json",
+      "test": {
+        "accuracy": 0.59337,
+        "macro_f1": 0.5933445563415356
+      },
+      "status": "private-reference"
+    },
+    "sensors14_17/2026/lidar/multiscale": {
+      "study": "sensors14_17",
+      "task": "lidar",
+      "sha256": "f6663c658787028b83832e73c5e9bbce9b5cd55f0a73c2fc731b9996b5e962db",
+      "report": "results/sensors14_17_summary.json",
+      "test": {
+        "accuracy": 0.59861,
+        "macro_f1": 0.5974146596706491
+      },
+      "status": "private-reference"
+    },
+    "sensors14_17/2026/lidar/attention": {
+      "study": "sensors14_17",
+      "task": "lidar",
+      "sha256": "14163a1fdf413800b7868be0dfb166c1fa4750ae00b5a1acffc54208b999062f",
+      "report": "results/sensors14_17_summary.json",
+      "test": {
+        "accuracy": 0.50335,
+        "macro_f1": 0.4899968548409483
+      },
+      "status": "private-reference"
+    },
+    "sensors14_17/42/sar/imagenet": {
+      "study": "sensors14_17",
+      "task": "sar",
+      "sha256": "8cc7573aa457d807655552bef3e7743c5eeef96b48374e9252a09e2fe37a85fa",
+      "report": "results/sensors14_17_summary.json",
+      "test": {
+        "accuracy": 0.92662871600253,
+        "macro_f1": 0.887765354436935
+      },
+      "status": "private-reference"
+    },
+    "sensors14_17/42/sar/moco_probe": {
+      "study": "sensors14_17",
+      "task": "sar",
+      "sha256": "693e3288943f3012a352b1d37fc4af12fcf1aac50ab8cccd8ed22883a68f21ed",
+      "report": "results/sensors14_17_summary.json",
+      "test": {
+        "accuracy": 0.9089184060721063,
+        "macro_f1": 0.8581776199032634
+      },
+      "status": "private-reference"
+    },
+    "sensors14_17/42/sar/moco": {
+      "study": "sensors14_17",
+      "task": "sar",
+      "sha256": "1923658f9eb9e2bd6f5dfd39736e21ec997ff931caef5a472d6a6682ea515b57",
+      "report": "results/sensors14_17_summary.json",
+      "test": {
+        "accuracy": 0.9262070419565676,
+        "macro_f1": 0.8882183237778591
+      },
+      "status": "private-reference"
+    },
+    "sensors14_17/137/sar/imagenet": {
+      "study": "sensors14_17",
+      "task": "sar",
+      "sha256": "9ba41d3d0101b368a0d9045b3705b04d7b1cd777afbd9aa825259b00c05abc2b",
+      "report": "results/sensors14_17_summary.json",
+      "test": {
+        "accuracy": 0.9314779675310985,
+        "macro_f1": 0.8956181176841351
+      },
+      "status": "private-reference"
+    },
+    "sensors14_17/137/sar/moco_probe": {
+      "study": "sensors14_17",
+      "task": "sar",
+      "sha256": "557dab51cfa317642469b924078f1ca734ce64ca7e7c219fa2524e026f8027ed",
+      "report": "results/sensors14_17_summary.json",
+      "test": {
+        "accuracy": 0.9106051022559561,
+        "macro_f1": 0.859022236977956
+      },
+      "status": "private-reference"
+    },
+    "sensors14_17/137/sar/moco": {
+      "study": "sensors14_17",
+      "task": "sar",
+      "sha256": "338f22c2c03a1b4b423df0c32b9cd23651b3bddd737dc16be5c318effc94dddf",
+      "report": "results/sensors14_17_summary.json",
+      "test": {
+        "accuracy": 0.9169302129453932,
+        "macro_f1": 0.877754725245741
+      },
+      "status": "private-reference"
+    },
+    "sensors14_17/2026/sar/imagenet": {
+      "study": "sensors14_17",
+      "task": "sar",
+      "sha256": "a1293fa790d0cab61d96555082dad3e5b30c51bb539aec5738c7654aa5d757b6",
+      "report": "results/sensors14_17_summary.json",
+      "test": {
+        "accuracy": 0.9276829011174362,
+        "macro_f1": 0.8867265996827076
+      },
+      "status": "private-reference"
+    },
+    "sensors14_17/2026/sar/moco_probe": {
+      "study": "sensors14_17",
+      "task": "sar",
+      "sha256": "ac483a592e4d58553acad96c2e74439f0672b94719bd009d36c5fee947f02643",
+      "report": "results/sensors14_17_summary.json",
+      "test": {
+        "accuracy": 0.9068100358422939,
+        "macro_f1": 0.857014300165984
+      },
+      "status": "private-reference"
+    },
+    "sensors14_17/2026/sar/moco": {
+      "study": "sensors14_17",
+      "task": "sar",
+      "sha256": "a599392ea82c18921c586584783e92ecef774a365723f3e1ce659fd20f209346",
+      "report": "results/sensors14_17_summary.json",
+      "test": {
+        "accuracy": 0.9245203457727177,
+        "macro_f1": 0.8850626079318724
+      },
+      "status": "private-reference"
+    },
+    "maps01/land": {
+      "study": "maps01",
+      "task": "land",
+      "sha256": "f4e3ec7b5c5b2c846a44edd054e1d0357c86ab6dfa48f764ac2f13e250503d0b",
+      "report": "results/maps01_summary.json",
+      "test": {
+        "mean_iou": 0.8070311712830514
+      },
+      "status": "private-reference"
+    },
+    "maps01/drone": {
+      "study": "maps01",
+      "task": "drone",
+      "sha256": "72253d40b7e2d505233fa2719fdee6c240270a9f11b074a622771b658b05ab44",
+      "report": "results/maps01_summary.json",
+      "test": {
+        "mAP": 0.11318199224439929,
+        "AP50": 0.2277085348449754
+      },
+      "status": "private-reference"
+    },
+    "maps01/burn": {
+      "study": "maps01",
+      "task": "burn",
+      "sha256": "c560157525a40d316cf0f86759b45a16092ba5e03356777398d2079005952a44",
+      "report": "results/maps01_summary.json",
+      "test": {
+        "mean_iou": 0.8389750617402252
+      },
+      "status": "private-reference"
+    },
+    "maps23/drone": {
+      "study": "maps23",
+      "task": "drone",
+      "sha256": "219553b79a5bb6ed42bf8a9a5dd81fad59de6cc971e37862d86629279cb0e562",
+      "report": "results/maps23_summary.json",
+      "test": {
+        "mAP": 0.12755707447675216,
+        "AP50": 0.25301917126535245
+      },
+      "status": "private-reference"
+    },
+    "maps23/land": {
+      "study": "maps23",
+      "task": "land",
+      "sha256": "3e02753e34a4e0c011755bd7fa0dcb4e0f94775470da2627e1b4eae4905bfdb7",
+      "report": "results/maps23_summary.json",
+      "test": {
+        "mean_iou": 0.8188670536176657
+      },
+      "status": "private-reference"
+    },
+    "maps23/burn": {
+      "study": "maps23",
+      "task": "burn",
+      "sha256": "7b5031ea58139ae3f2bd05a6bdabb9f2ac4bf3a801db261d6c6c6d35c0ff3c05",
+      "report": "results/maps23_summary.json",
+      "test": {
+        "mean_iou": 0.8389750617402252
+      },
+      "status": "private-reference"
+    }
+  }
+}
