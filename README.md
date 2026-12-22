@@ -11,6 +11,14 @@ Founded and led by **Yehuda Rubin (יהודה רובין)** ([public attribution
 
 Documentation snapshot only; no new experiment, weight distribution or license grant. Original code remains under [Apache-2.0](LICENSE); third-party terms are separate.
 
+## Sensors05 through Sensors08 results and Router V3
+
+Read the [measured results](docs/KAGGLE_RESULTS_SENSORS05_08.md) and the
+[Sensors09 through Sensors13 guide](docs/SENSORS913.md) before importing
+[CPU preparation](notebooks/kaggle_sensors09_13_prepare.ipynb) and the
+[dual-T4 queue](notebooks/kaggle_sensors09_13_queue.ipynb). Mixed FLIR training
+requires separate review and is off by default.
+
 ## Sensors04 results and Sensors06 through Sensors08
 
 Read the [Sensors04 report](docs/KAGGLE_RESULTS_SENSORS04.md) and

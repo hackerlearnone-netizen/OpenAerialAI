@@ -1,0 +1,1024 @@
+{
+  "tasks": {
+    "lidar": {
+      "labels": [
+        "other",
+        "ground"
+      ],
+      "runs": {
+        "42": {
+          "selected": "pointnet",
+          "models": {
+            "pointnet": {
+              "validation": 0.9812170880058102,
+              "initial": 0.9812170880058102,
+              "epoch": 0,
+              "sha256": "f6f621d8e98c182d2f14e43752cff629cae52eb712e57118608c34cea096c6b3",
+              "predictions": "f37727af17d4fde32d92394fc2b4cbcfb367bb63ffacb4bbb38f916aafb4c266",
+              "test": {
+                "accuracy": 0.8698249993361128,
+                "macro_f1": 0.6279368670660664,
+                "recall": [
+                  0.9912680214844364,
+                  0.20549828178694157
+                ],
+                "confusion": [
+                  [
+                    31559,
+                    278
+                  ],
+                  [
+                    4624,
+                    1196
+                  ]
+                ]
+              },
+              "parent": "f6f621d8e98c182d2f14e43752cff629cae52eb712e57118608c34cea096c6b3"
+            },
+            "local": {
+              "validation": 0.9798876645458532,
+              "initial": 0.9798876645458532,
+              "epoch": 0,
+              "sha256": "dd4958f68cdc95adaab67588ffc652c3fc26f506a09b3391e2ada441dd10097e",
+              "predictions": "de6e7de797431c9b4b797e3eaa9fdf66f459d38c6efdfd7202a513a6cc774fc5",
+              "test": {
+                "accuracy": 0.8812969700188544,
+                "macro_f1": 0.6880406989943099,
+                "recall": [
+                  0.9866821622640324,
+                  0.3048109965635739
+                ],
+                "confusion": [
+                  [
+                    31413,
+                    424
+                  ],
+                  [
+                    4046,
+                    1774
+                  ]
+                ]
+              },
+              "parent": "dd4958f68cdc95adaab67588ffc652c3fc26f506a09b3391e2ada441dd10097e"
+            },
+            "flat": {
+              "validation": 0.8297025981444459,
+              "initial": 0.7575895016701923,
+              "epoch": 1,
+              "sha256": "30ef0dd4ed0f862367f8b552d3ffc06f84adf73736505d4b6098b1310868be7e",
+              "predictions": "d828bf616289d77f81bfa43e728aebafab739e811761ec0d7cafe4b5b4dc352e",
+              "test": {
+                "accuracy": 0.8554584804949943,
+                "macro_f1": 0.5837639789168518,
+                "recall": [
+                  0.9837296227659641,
+                  0.15378006872852235
+                ],
+                "confusion": [
+                  [
+                    31319,
+                    518
+                  ],
+                  [
+                    4925,
+                    895
+                  ]
+                ]
+              },
+              "parent": "cd2e95852e1a2277ee7028ead62cb3a08dea75bd6e98b80ffde42c6f0266623c"
+            }
+          }
+        },
+        "137": {
+          "selected": "pointnet",
+          "models": {
+            "pointnet": {
+              "validation": 0.9825333976478581,
+              "initial": 0.9812170880058102,
+              "epoch": 13,
+              "sha256": "df648a44fe9d2c71b1afd47883a9e7911093a69452e90d21ea50e44338becbed",
+              "predictions": "d88c845bb681eeb5b401ae1fa105a7273b8470f0d7becfc2d9c7e35ef64bc126",
+              "test": {
+                "accuracy": 0.8707013304299334,
+                "macro_f1": 0.6325537404329231,
+                "recall": [
+                  0.9910481515218142,
+                  0.21237113402061855
+                ],
+                "confusion": [
+                  [
+                    31552,
+                    285
+                  ],
+                  [
+                    4584,
+                    1236
+                  ]
+                ]
+              },
+              "parent": "f6f621d8e98c182d2f14e43752cff629cae52eb712e57118608c34cea096c6b3"
+            },
+            "local": {
+              "validation": 0.9798876645458532,
+              "initial": 0.9798876645458532,
+              "epoch": 0,
+              "sha256": "dd4958f68cdc95adaab67588ffc652c3fc26f506a09b3391e2ada441dd10097e",
+              "predictions": "de6e7de797431c9b4b797e3eaa9fdf66f459d38c6efdfd7202a513a6cc774fc5",
+              "test": {
+                "accuracy": 0.8812969700188544,
+                "macro_f1": 0.6880406989943099,
+                "recall": [
+                  0.9866821622640324,
+                  0.3048109965635739
+                ],
+                "confusion": [
+                  [
+                    31413,
+                    424
+                  ],
+                  [
+                    4046,
+                    1774
+                  ]
+                ]
+              },
+              "parent": "dd4958f68cdc95adaab67588ffc652c3fc26f506a09b3391e2ada441dd10097e"
+            },
+            "flat": {
+              "validation": 0.8370696416904501,
+              "initial": 0.7575895016701923,
+              "epoch": 1,
+              "sha256": "0b90b717515977a5d6abc90ccdf59ffdaf27fc8704163df6a9a5321199b7efb7",
+              "predictions": "cdb22323e1fd11f8cf0fceb2d516666288806ecbe90cc1dae64cb76be237167d",
+              "test": {
+                "accuracy": 0.8546883713519399,
+                "macro_f1": 0.5737856984677118,
+                "recall": [
+                  0.9855828124509218,
+                  0.138659793814433
+                ],
+                "confusion": [
+                  [
+                    31378,
+                    459
+                  ],
+                  [
+                    5013,
+                    807
+                  ]
+                ]
+              },
+              "parent": "cd2e95852e1a2277ee7028ead62cb3a08dea75bd6e98b80ffde42c6f0266623c"
+            }
+          }
+        },
+        "2026": {
+          "selected": "pointnet",
+          "models": {
+            "pointnet": {
+              "validation": 0.9812170880058102,
+              "initial": 0.9812170880058102,
+              "epoch": 0,
+              "sha256": "f6f621d8e98c182d2f14e43752cff629cae52eb712e57118608c34cea096c6b3",
+              "predictions": "f37727af17d4fde32d92394fc2b4cbcfb367bb63ffacb4bbb38f916aafb4c266",
+              "test": {
+                "accuracy": 0.8698249993361128,
+                "macro_f1": 0.6279368670660664,
+                "recall": [
+                  0.9912680214844364,
+                  0.20549828178694157
+                ],
+                "confusion": [
+                  [
+                    31559,
+                    278
+                  ],
+                  [
+                    4624,
+                    1196
+                  ]
+                ]
+              },
+              "parent": "f6f621d8e98c182d2f14e43752cff629cae52eb712e57118608c34cea096c6b3"
+            },
+            "local": {
+              "validation": 0.9798876645458532,
+              "initial": 0.9798876645458532,
+              "epoch": 0,
+              "sha256": "dd4958f68cdc95adaab67588ffc652c3fc26f506a09b3391e2ada441dd10097e",
+              "predictions": "de6e7de797431c9b4b797e3eaa9fdf66f459d38c6efdfd7202a513a6cc774fc5",
+              "test": {
+                "accuracy": 0.8812969700188544,
+                "macro_f1": 0.6880406989943099,
+                "recall": [
+                  0.9866821622640324,
+                  0.3048109965635739
+                ],
+                "confusion": [
+                  [
+                    31413,
+                    424
+                  ],
+                  [
+                    4046,
+                    1774
+                  ]
+                ]
+              },
+              "parent": "dd4958f68cdc95adaab67588ffc652c3fc26f506a09b3391e2ada441dd10097e"
+            },
+            "flat": {
+              "validation": 0.8342010130533672,
+              "initial": 0.7575895016701923,
+              "epoch": 1,
+              "sha256": "c378e04f1dd771150e8b8116b21d8f760e7dedf2f826188776e37790019b5082",
+              "predictions": "6c0660a978f62e90eb81210a25513d27da2cb6e6141fd8eb3015e922c9e6ce86",
+              "test": {
+                "accuracy": 0.8541572615981092,
+                "macro_f1": 0.5670734143750715,
+                "recall": [
+                  0.986744982253353,
+                  0.12886597938144329
+                ],
+                "confusion": [
+                  [
+                    31415,
+                    422
+                  ],
+                  [
+                    5070,
+                    750
+                  ]
+                ]
+              },
+              "parent": "cd2e95852e1a2277ee7028ead62cb3a08dea75bd6e98b80ffde42c6f0266623c"
+            }
+          }
+        }
+      },
+      "stats": {
+        "pointnet": {
+          "accuracy": {
+            "mean": 0.8701171097007196,
+            "sd": 0.0005059499929165455,
+            "delta_vs_03_router": 0.0002921103646068568
+          },
+          "macro_f1": {
+            "mean": 0.6294758248550186,
+            "sd": 0.0026655530811691168,
+            "delta_vs_03_router": 0.0015389577889521888
+          }
+        },
+        "local": {
+          "accuracy": {
+            "mean": 0.8812969700188544,
+            "sd": 0.0,
+            "delta_vs_03_router": 0.011471970682741639
+          },
+          "macro_f1": {
+            "mean": 0.6880406989943099,
+            "sd": 0.0,
+            "delta_vs_03_router": 0.06010383192824342
+          }
+        },
+        "flat": {
+          "accuracy": {
+            "mean": 0.8547680378150144,
+            "sd": 0.0006542573755081438,
+            "delta_vs_03_router": -0.015056961521098366
+          },
+          "macro_f1": {
+            "mean": 0.5748743639198783,
+            "sd": 0.008398370706922228,
+            "delta_vs_03_router": -0.0530625031461881
+          }
+        },
+        "selected": {
+          "accuracy": {
+            "mean": 0.8701171097007196,
+            "sd": 0.0005059499929165455,
+            "delta_vs_03_router": 0.0002921103646068568
+          },
+          "macro_f1": {
+            "mean": 0.6294758248550186,
+            "sd": 0.0026655530811691168,
+            "delta_vs_03_router": 0.0015389577889521888
+          }
+        }
+      },
+      "baseline": {
+        "accuracy": 0.8698249993361128,
+        "macro_f1": 0.6279368670660664
+      }
+    },
+    "pan": {
+      "labels": [
+        "water",
+        "urban",
+        "vegetation"
+      ],
+      "runs": {
+        "42": {
+          "selected": "resnet18",
+          "models": {
+            "cnn": {
+              "validation": 0.9727095516569202,
+              "initial": 0.9727095516569202,
+              "epoch": 0,
+              "sha256": "9d20b87daab515c400a1756ba95a0287853c0a6961d0069f22d98e2181139c31",
+              "predictions": "fa67cb8829671b77902364512f6e8d19344801a852ea70cb108f9fb9768de640",
+              "test": {
+                "accuracy": 0.7280701754385965,
+                "macro_f1": 0.7233949248147115,
+                "recall": [
+                  0.44537815126050423,
+                  0.9347826086956522,
+                  0.8396946564885496
+                ],
+                "confusion": [
+                  [
+                    53,
+                    7,
+                    59
+                  ],
+                  [
+                    0,
+                    86,
+                    6
+                  ],
+                  [
+                    0,
+                    21,
+                    110
+                  ]
+                ]
+              },
+              "parent": "9d20b87daab515c400a1756ba95a0287853c0a6961d0069f22d98e2181139c31"
+            },
+            "residual": {
+              "validation": 0.9727095516569202,
+              "initial": 0.9727095516569202,
+              "epoch": 0,
+              "sha256": "b6708d5c256aef728f7e3d1c61b586489be63e9852280e1caedd8bfe7d3df3e1",
+              "predictions": "53d66dc8881c5de2428946d691c58a9fb66f87ee41d626db58bd92c457cf5d73",
+              "test": {
+                "accuracy": 0.5555555555555556,
+                "macro_f1": 0.5512952777292747,
+                "recall": [
+                  0.3949579831932773,
+                  0.967391304347826,
+                  0.4122137404580153
+                ],
+                "confusion": [
+                  [
+                    47,
+                    30,
+                    42
+                  ],
+                  [
+                    0,
+                    89,
+                    3
+                  ],
+                  [
+                    0,
+                    77,
+                    54
+                  ]
+                ]
+              },
+              "parent": "b6708d5c256aef728f7e3d1c61b586489be63e9852280e1caedd8bfe7d3df3e1"
+            },
+            "dilated": {
+              "validation": 0.9865465465465467,
+              "initial": 0.9727095516569202,
+              "epoch": 3,
+              "sha256": "3a080a02d51d9078b32bd42e965fc3547ada53c910662fda1d671bff1413f1ad",
+              "predictions": "fea0d38dc084dbc6e01fcc002136827ecd6bcb5f2d0366be23e393b266f3f87d",
+              "test": {
+                "accuracy": 0.7105263157894737,
+                "macro_f1": 0.7079460113913593,
+                "recall": [
+                  0.453781512605042,
+                  0.9565217391304348,
+                  0.7709923664122137
+                ],
+                "confusion": [
+                  [
+                    54,
+                    6,
+                    59
+                  ],
+                  [
+                    0,
+                    88,
+                    4
+                  ],
+                  [
+                    0,
+                    30,
+                    101
+                  ]
+                ]
+              },
+              "parent": "52ee7b87b28c5c6b5332ded1dbdef90e8cb1e734565ec1b8f363a93a0e9d155e"
+            },
+            "resnet18": {
+              "validation": 0.9868867814073293,
+              "initial": 0.09302325581395349,
+              "epoch": 8,
+              "sha256": "edb5e455d451c9c0e1c6e819a55d2dc1c49513239b21b601de057bc333993175",
+              "predictions": "3816910832e1fee43d3aba91b700b3c7e36d18d0dbec8ac4ff9d53dd5916998a",
+              "test": {
+                "accuracy": 0.5497076023391813,
+                "macro_f1": 0.5400091847685129,
+                "recall": [
+                  0.5294117647058824,
+                  1.0,
+                  0.25190839694656486
+                ],
+                "confusion": [
+                  [
+                    63,
+                    18,
+                    38
+                  ],
+                  [
+                    0,
+                    92,
+                    0
+                  ],
+                  [
+                    8,
+                    90,
+                    33
+                  ]
+                ]
+              },
+              "parent": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec"
+            }
+          }
+        },
+        "137": {
+          "selected": "resnet18",
+          "models": {
+            "cnn": {
+              "validation": 0.9865465465465467,
+              "initial": 0.9727095516569202,
+              "epoch": 5,
+              "sha256": "47e6fbe04399166fd203f3fa4e17232ef12e5aa75018b5721ddb0c7079098a8f",
+              "predictions": "b8bb687e1773a5d6d11e17a5fc4730fbdfcc6b59628d0791b199ca9a01e5374c",
+              "test": {
+                "accuracy": 0.6052631578947368,
+                "macro_f1": 0.6008245173629789,
+                "recall": [
+                  0.42016806722689076,
+                  1.0,
+                  0.4961832061068702
+                ],
+                "confusion": [
+                  [
+                    50,
+                    25,
+                    44
+                  ],
+                  [
+                    0,
+                    92,
+                    0
+                  ],
+                  [
+                    0,
+                    66,
+                    65
+                  ]
+                ]
+              },
+              "parent": "9d20b87daab515c400a1756ba95a0287853c0a6961d0069f22d98e2181139c31"
+            },
+            "residual": {
+              "validation": 0.9727095516569202,
+              "initial": 0.9727095516569202,
+              "epoch": 0,
+              "sha256": "b6708d5c256aef728f7e3d1c61b586489be63e9852280e1caedd8bfe7d3df3e1",
+              "predictions": "53d66dc8881c5de2428946d691c58a9fb66f87ee41d626db58bd92c457cf5d73",
+              "test": {
+                "accuracy": 0.5555555555555556,
+                "macro_f1": 0.5512952777292747,
+                "recall": [
+                  0.3949579831932773,
+                  0.967391304347826,
+                  0.4122137404580153
+                ],
+                "confusion": [
+                  [
+                    47,
+                    30,
+                    42
+                  ],
+                  [
+                    0,
+                    89,
+                    3
+                  ],
+                  [
+                    0,
+                    77,
+                    54
+                  ]
+                ]
+              },
+              "parent": "b6708d5c256aef728f7e3d1c61b586489be63e9852280e1caedd8bfe7d3df3e1"
+            },
+            "dilated": {
+              "validation": 0.9865465465465467,
+              "initial": 0.9727095516569202,
+              "epoch": 5,
+              "sha256": "fcaad2965d200f472eb62a12c8ebd176010a34f44e1d4f3c9bdf61b18ba60930",
+              "predictions": "5fb5ad69f122ac14a9f6644e4de199d5f1fccebbcdbb2c620186f1012b910a5a",
+              "test": {
+                "accuracy": 0.5935672514619883,
+                "macro_f1": 0.590815687433586,
+                "recall": [
+                  0.4369747899159664,
+                  1.0,
+                  0.45038167938931295
+                ],
+                "confusion": [
+                  [
+                    52,
+                    21,
+                    46
+                  ],
+                  [
+                    0,
+                    92,
+                    0
+                  ],
+                  [
+                    0,
+                    72,
+                    59
+                  ]
+                ]
+              },
+              "parent": "52ee7b87b28c5c6b5332ded1dbdef90e8cb1e734565ec1b8f363a93a0e9d155e"
+            },
+            "resnet18": {
+              "validation": 0.9868867814073293,
+              "initial": 0.5144596651445966,
+              "epoch": 6,
+              "sha256": "3ff39e6b520701927c8ed33d7c00b901992499ab6484172ba5f4624595a972d4",
+              "predictions": "80179577d03e0550893290387e1a22623343547296daaf73aefb4e9094b20df3",
+              "test": {
+                "accuracy": 0.43567251461988304,
+                "macro_f1": 0.4097431401588702,
+                "recall": [
+                  0.23529411764705882,
+                  1.0,
+                  0.22137404580152673
+                ],
+                "confusion": [
+                  [
+                    28,
+                    25,
+                    66
+                  ],
+                  [
+                    0,
+                    92,
+                    0
+                  ],
+                  [
+                    0,
+                    102,
+                    29
+                  ]
+                ]
+              },
+              "parent": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec"
+            }
+          }
+        },
+        "2026": {
+          "selected": "resnet18",
+          "models": {
+            "cnn": {
+              "validation": 0.9727095516569202,
+              "initial": 0.9727095516569202,
+              "epoch": 0,
+              "sha256": "9d20b87daab515c400a1756ba95a0287853c0a6961d0069f22d98e2181139c31",
+              "predictions": "fa67cb8829671b77902364512f6e8d19344801a852ea70cb108f9fb9768de640",
+              "test": {
+                "accuracy": 0.7280701754385965,
+                "macro_f1": 0.7233949248147115,
+                "recall": [
+                  0.44537815126050423,
+                  0.9347826086956522,
+                  0.8396946564885496
+                ],
+                "confusion": [
+                  [
+                    53,
+                    7,
+                    59
+                  ],
+                  [
+                    0,
+                    86,
+                    6
+                  ],
+                  [
+                    0,
+                    21,
+                    110
+                  ]
+                ]
+              },
+              "parent": "9d20b87daab515c400a1756ba95a0287853c0a6961d0069f22d98e2181139c31"
+            },
+            "residual": {
+              "validation": 0.9727095516569202,
+              "initial": 0.9727095516569202,
+              "epoch": 0,
+              "sha256": "b6708d5c256aef728f7e3d1c61b586489be63e9852280e1caedd8bfe7d3df3e1",
+              "predictions": "53d66dc8881c5de2428946d691c58a9fb66f87ee41d626db58bd92c457cf5d73",
+              "test": {
+                "accuracy": 0.5555555555555556,
+                "macro_f1": 0.5512952777292747,
+                "recall": [
+                  0.3949579831932773,
+                  0.967391304347826,
+                  0.4122137404580153
+                ],
+                "confusion": [
+                  [
+                    47,
+                    30,
+                    42
+                  ],
+                  [
+                    0,
+                    89,
+                    3
+                  ],
+                  [
+                    0,
+                    77,
+                    54
+                  ]
+                ]
+              },
+              "parent": "b6708d5c256aef728f7e3d1c61b586489be63e9852280e1caedd8bfe7d3df3e1"
+            },
+            "dilated": {
+              "validation": 0.9865465465465467,
+              "initial": 0.9727095516569202,
+              "epoch": 6,
+              "sha256": "6e74d10b954871e82577e32fd20fb6fbd22d6d63e735a3df16a732c73b3bc9cf",
+              "predictions": "20428f8311668e2e0d66caaf2c561c5ba5f14636e286359ecd43033a03ceb2cd",
+              "test": {
+                "accuracy": 0.6754385964912281,
+                "macro_f1": 0.6730506445449489,
+                "recall": [
+                  0.453781512605042,
+                  1.0,
+                  0.648854961832061
+                ],
+                "confusion": [
+                  [
+                    54,
+                    9,
+                    56
+                  ],
+                  [
+                    0,
+                    92,
+                    0
+                  ],
+                  [
+                    0,
+                    46,
+                    85
+                  ]
+                ]
+              },
+              "parent": "52ee7b87b28c5c6b5332ded1dbdef90e8cb1e734565ec1b8f363a93a0e9d155e"
+            },
+            "resnet18": {
+              "validation": 0.9868867814073293,
+              "initial": 0.404688366199414,
+              "epoch": 5,
+              "sha256": "a8fc36c4177eecc7ed234ca909f2b5180f25f1ba2f2a8216686581862c30ce66",
+              "predictions": "e6dbc7437f173b8b30717d9a522a630f4f3bf1165306366fdcf748485796e54c",
+              "test": {
+                "accuracy": 0.5350877192982456,
+                "macro_f1": 0.5264327936677519,
+                "recall": [
+                  0.3865546218487395,
+                  1.0,
+                  0.3435114503816794
+                ],
+                "confusion": [
+                  [
+                    46,
+                    18,
+                    55
+                  ],
+                  [
+                    0,
+                    92,
+                    0
+                  ],
+                  [
+                    7,
+                    79,
+                    45
+                  ]
+                ]
+              },
+              "parent": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec"
+            }
+          }
+        }
+      },
+      "stats": {
+        "cnn": {
+          "accuracy": {
+            "mean": 0.6871345029239766,
+            "sd": 0.07090266463732249,
+            "delta_vs_03_router": -0.040935672514619936
+          },
+          "macro_f1": {
+            "mean": 0.6825381223308006,
+            "sd": 0.07076605773693989,
+            "delta_vs_03_router": -0.04085680248391088
+          }
+        },
+        "residual": {
+          "accuracy": {
+            "mean": 0.5555555555555556,
+            "sd": 0.0,
+            "delta_vs_03_router": -0.17251461988304095
+          },
+          "macro_f1": {
+            "mean": 0.5512952777292747,
+            "sd": 0.0,
+            "delta_vs_03_router": -0.1720996470854368
+          }
+        },
+        "dilated": {
+          "accuracy": {
+            "mean": 0.6598440545808967,
+            "sd": 0.06001873028592847,
+            "delta_vs_03_router": -0.06822612085769986
+          },
+          "macro_f1": {
+            "mean": 0.6572707811232981,
+            "sd": 0.06013843417331126,
+            "delta_vs_03_router": -0.0661241436914134
+          }
+        },
+        "resnet18": {
+          "accuracy": {
+            "mean": 0.50682261208577,
+            "sd": 0.06204987930759065,
+            "delta_vs_03_router": -0.22124756335282658
+          },
+          "macro_f1": {
+            "mean": 0.4920617061983783,
+            "sd": 0.0716124244452794,
+            "delta_vs_03_router": -0.23133321861633316
+          }
+        },
+        "selected": {
+          "accuracy": {
+            "mean": 0.50682261208577,
+            "sd": 0.06204987930759065,
+            "delta_vs_03_router": -0.22124756335282658
+          },
+          "macro_f1": {
+            "mean": 0.4920617061983783,
+            "sd": 0.0716124244452794,
+            "delta_vs_03_router": -0.23133321861633316
+          }
+        }
+      },
+      "baseline": {
+        "accuracy": 0.7280701754385965,
+        "macro_f1": 0.7233949248147115
+      }
+    }
+  },
+  "weights": {
+    "42/lidar/pointnet/best.safetensors": "f6f621d8e98c182d2f14e43752cff629cae52eb712e57118608c34cea096c6b3",
+    "42/lidar/pointnet/epoch-01.safetensors": "47481aa370a9a560a94637610d33cfcd49c5ac28e6cd2ec4234dedbeb02e3e51",
+    "42/lidar/pointnet/epoch-02.safetensors": "01bec685ec947c27f3193bdcb88ed3d3012780a928ec73b4a27bebf7931bb578",
+    "42/lidar/pointnet/epoch-03.safetensors": "01b8299903d13dd021ffa5d856e1ee75f5da72bfc1d23a20ec4513a4efa437c4",
+    "42/lidar/pointnet/epoch-04.safetensors": "d9d361e50cfda48f1e356956d6f959aa8da43ea6ba98870643b4bad5252429f7",
+    "42/lidar/pointnet/epoch-05.safetensors": "6f05f406799a02f729f5c4774fcac539922a39228cbd163bf93b601b9edd8ed5",
+    "42/lidar/pointnet/epoch-06.safetensors": "7ef47146e9b65e8b08d6877cc22e65008211443e61f5a28618d994585f092d54",
+    "42/lidar/local/best.safetensors": "dd4958f68cdc95adaab67588ffc652c3fc26f506a09b3391e2ada441dd10097e",
+    "42/lidar/local/epoch-01.safetensors": "dbf46a00275025081aead4b3c143d2efcb2d00583f26cecf3862fb1f542b476a",
+    "42/lidar/local/epoch-02.safetensors": "02007cc10ea2ab6cdbcdb33b0ebb845303b439ad29ba5b286ec3f91b43edd3f6",
+    "42/lidar/local/epoch-03.safetensors": "9a54df9917b6aa72d52605e2dbc54a0c57e186f07ff0802b0d89b227478606e0",
+    "42/lidar/local/epoch-04.safetensors": "175977b5bc74328bd37902109b1e0427690880eb5581a91da693345761366488",
+    "42/lidar/local/epoch-05.safetensors": "76c03bc4f3ad9fd97d1c42150d4c95c08a01b9560217283bc927b2943a7e09ba",
+    "42/lidar/local/epoch-06.safetensors": "e9e086cb44c4cfbdbda931371fb9c0bf731be18057f1815df57b8fe655b08036",
+    "42/lidar/flat/best.safetensors": "30ef0dd4ed0f862367f8b552d3ffc06f84adf73736505d4b6098b1310868be7e",
+    "42/lidar/flat/epoch-01.safetensors": "30ef0dd4ed0f862367f8b552d3ffc06f84adf73736505d4b6098b1310868be7e",
+    "42/lidar/flat/epoch-02.safetensors": "1acf0626682131b1520bcf6643adef7d151d5acc63b2e02c4997e375678dbaec",
+    "42/lidar/flat/epoch-03.safetensors": "863b10beeb25fc89c36517a9e9765d6077a51abaf1f0ad209edac1f63a48e21b",
+    "42/lidar/flat/epoch-04.safetensors": "8c6ca1c6b1e500ddde865e91c605ad8a5e4f12f4e6433234799d7336f0e11d60",
+    "42/lidar/flat/epoch-05.safetensors": "a4932e1a95c434106d5c6d2a7eb40e18e59d5d473d33504f78dc2470d864e1c7",
+    "42/lidar/flat/epoch-06.safetensors": "8f9a9b2e83147237ca089c2b367f9a14e11e07b2890c9093362883db2b5f846f",
+    "42/lidar/flat/epoch-07.safetensors": "0aa5bdc8afb7917c2d90d1606124040a435df48249cd8c3c152f1afc9b0a2d52",
+    "137/lidar/pointnet/best.safetensors": "df648a44fe9d2c71b1afd47883a9e7911093a69452e90d21ea50e44338becbed",
+    "137/lidar/pointnet/epoch-01.safetensors": "7944556a8e1fad113982112f930eccaa820aa2dd97c8e17e7bcc8822cb709e67",
+    "137/lidar/pointnet/epoch-02.safetensors": "fb3901a9dfadbc46b902673072354056bdca87b444096f062587bf482aa867fd",
+    "137/lidar/pointnet/epoch-03.safetensors": "0cd1fe295af00c4a2f224d097bd50709f40293889f6931d7306f67f988fd233f",
+    "137/lidar/pointnet/epoch-04.safetensors": "f58270b4d0fc9d657289d0bfce3af0df87a46cbdbc7f7324f4c9d2520cba736d",
+    "137/lidar/pointnet/epoch-05.safetensors": "3b6048b2888982b5841a3546ed820e418fe08931f7915cf1e0f646c6a514d823",
+    "137/lidar/pointnet/epoch-06.safetensors": "97a2146594dcd30bfb5fae9ea3a88b3b7fd6d44ea876de384af063bf32433406",
+    "137/lidar/pointnet/epoch-07.safetensors": "caf776399da1b1dccffde467886a19aa2126458f1afa901e893e848e570397ac",
+    "137/lidar/pointnet/epoch-08.safetensors": "b15a09217a546e3ea76f252db1e6a099d17393e1ca58f5a5161cce706126065d",
+    "137/lidar/pointnet/epoch-09.safetensors": "885eb57cb1f1171b90623059b55eb1ab457653a8d873e96650edcc2af75fd027",
+    "137/lidar/pointnet/epoch-10.safetensors": "8841d20fdec53c5485ccbc8504b59f26b2bff789bb6b216dc4bb11f0d2f2e395",
+    "137/lidar/pointnet/epoch-11.safetensors": "088c44c63473f3d733ae92dd78be620038e64fbe9d594e54fbf861d8e8f9705b",
+    "137/lidar/pointnet/epoch-12.safetensors": "03adc7228a722db081863d3d605048effe6841319ffe95a88a7139f59eb08110",
+    "137/lidar/pointnet/epoch-13.safetensors": "df648a44fe9d2c71b1afd47883a9e7911093a69452e90d21ea50e44338becbed",
+    "137/lidar/pointnet/epoch-14.safetensors": "d13b48804aab260b690b7a804a6bbdc64bc148bb1fd71efa799aaf8292bdc8a8",
+    "137/lidar/pointnet/epoch-15.safetensors": "b5004fcea2c6c5a2f24dc2ae66eae1a865c5bf2799fa5477e511a7d3aa90a97b",
+    "137/lidar/local/best.safetensors": "dd4958f68cdc95adaab67588ffc652c3fc26f506a09b3391e2ada441dd10097e",
+    "137/lidar/local/epoch-01.safetensors": "d61218baae3358627ad0cbb5e0c3f024884a3e3522ec3ce4b526d201f9289ef2",
+    "137/lidar/local/epoch-02.safetensors": "2409c1e23cdba8bbf65ebf596943636025b150806ca30d3118b4e9a7b3f0d60f",
+    "137/lidar/local/epoch-03.safetensors": "533aed3834287f7d6f545f6cc3fe393d26c9b5fa620476064f674f50d81590e7",
+    "137/lidar/local/epoch-04.safetensors": "2048bc677f87d8b09c5c16cf9ca57a77d27b8c8b2d5a48837fc43eaa7eef349f",
+    "137/lidar/local/epoch-05.safetensors": "e072fba21d1e6ec914038453deafaa2176db691db725657436883a826a678f6a",
+    "137/lidar/local/epoch-06.safetensors": "6fc02bf28a4b86e8fce478620a1975330c50b55c5eaa6a72f8549773e0314aef",
+    "137/lidar/flat/best.safetensors": "0b90b717515977a5d6abc90ccdf59ffdaf27fc8704163df6a9a5321199b7efb7",
+    "137/lidar/flat/epoch-01.safetensors": "0b90b717515977a5d6abc90ccdf59ffdaf27fc8704163df6a9a5321199b7efb7",
+    "137/lidar/flat/epoch-02.safetensors": "d0e299db8bfc5bd9bcb293190504636b259c4eabbc033fcb1773d614962dda6e",
+    "137/lidar/flat/epoch-03.safetensors": "509ab53fe167a9db426b31e87accd8547642a420b30ac87669a248aab2d298a4",
+    "137/lidar/flat/epoch-04.safetensors": "2b19e39f98d7993311b3ab33ab397063806e66d3c57895b367526348e4d14a2f",
+    "137/lidar/flat/epoch-05.safetensors": "752fd38b5f15fa8d1eebb2f4e2c617c25e4ad7f0f58faf7483e46bd28dffa105",
+    "137/lidar/flat/epoch-06.safetensors": "e972f7608c14fc0528417203c7b04d97360b9683f2baa2764db180209e066ae8",
+    "137/lidar/flat/epoch-07.safetensors": "ad1199feb97fd35fc7de50e422d8cd7053e021e7f6108c2f25159bf801f03fa8",
+    "2026/lidar/pointnet/best.safetensors": "f6f621d8e98c182d2f14e43752cff629cae52eb712e57118608c34cea096c6b3",
+    "2026/lidar/pointnet/epoch-01.safetensors": "1d023144a2525a9102428cf20efa80abf236971097a4930fe3e08648cbfeeced",
+    "2026/lidar/pointnet/epoch-02.safetensors": "eaf015bcd4f7ad5fc7a39e0f3b5f34ceefc852e9eae12de1e1dd16ac7c48a2bf",
+    "2026/lidar/pointnet/epoch-03.safetensors": "e3f7416575e26131739683cc78724a0e72dc3d4ada8e58116ca0e5103e1ed115",
+    "2026/lidar/pointnet/epoch-04.safetensors": "b6bb6db534a6e08d85b242d7e686501468db0d6bd773fe1f0e11ac0af6c2d36c",
+    "2026/lidar/pointnet/epoch-05.safetensors": "15f0d8bff5f299378252aa97f28057a1d315ec95fce03a040243cc9004839ca6",
+    "2026/lidar/pointnet/epoch-06.safetensors": "2f21a17dba0e39ed4da99c08fd9be2a0dd2ef604550feb824d32427c91ab891c",
+    "2026/lidar/local/best.safetensors": "dd4958f68cdc95adaab67588ffc652c3fc26f506a09b3391e2ada441dd10097e",
+    "2026/lidar/local/epoch-01.safetensors": "8c3fe037fd5b690de10ccac35f9a45d41f92228ab5ee0412bce6cd994d3dbf67",
+    "2026/lidar/local/epoch-02.safetensors": "ad19df6b8abb05718e13311a30734c91241d155fadc9e75d24d914148440cfa8",
+    "2026/lidar/local/epoch-03.safetensors": "cd2865078a3f99a9d6c6e3392ccaa49d9bc3e9b50831215b3bc3aa09bf2f3372",
+    "2026/lidar/local/epoch-04.safetensors": "cb7c51653a572d8a0884f0b790f56bcf47178021da1b617d7b8c841dd8361dd4",
+    "2026/lidar/local/epoch-05.safetensors": "46f95e9a57ebacb2c71b48a5090cb5827c29d2e6c7d027617151067f1d5a525c",
+    "2026/lidar/local/epoch-06.safetensors": "951167f9c0dc34043bcf8f3ebec8e229117b3aae8456e8273714c6e397771c52",
+    "2026/lidar/flat/best.safetensors": "c378e04f1dd771150e8b8116b21d8f760e7dedf2f826188776e37790019b5082",
+    "2026/lidar/flat/epoch-01.safetensors": "c378e04f1dd771150e8b8116b21d8f760e7dedf2f826188776e37790019b5082",
+    "2026/lidar/flat/epoch-02.safetensors": "8f4fbe789ecfa84f1254243896aa4cbb141c6ecba1e980300f793f286736a3f0",
+    "2026/lidar/flat/epoch-03.safetensors": "1747774b8c64cf281587e315ba434b06c89532f34373eceebb4ebeab7798a4f1",
+    "2026/lidar/flat/epoch-04.safetensors": "b9c7f41e84b25cfd9dbedb48061e696b673104032e259168b69b501b67d6819e",
+    "2026/lidar/flat/epoch-05.safetensors": "6f96773eeec8bb8c3d629a0ecbdee1de9a677049e50947ec72eb2f4e8e85da15",
+    "2026/lidar/flat/epoch-06.safetensors": "629b74b535cf66fb9e4370e56a626c7c84ebfaef41e3cdcd8775b6595c17d6f0",
+    "2026/lidar/flat/epoch-07.safetensors": "ddf77bb47a20a7cb232c262bafd5f5f8f4d987009bd575e3f4362e745cee9f13",
+    "42/pan/cnn/best.safetensors": "9d20b87daab515c400a1756ba95a0287853c0a6961d0069f22d98e2181139c31",
+    "42/pan/cnn/epoch-01.safetensors": "b21b37c3c9fff249bbe5214ea1027f4fd209bac21b43004b2831830fdfcb7d35",
+    "42/pan/cnn/epoch-02.safetensors": "5e3488557130f417b2f50cfb4266d3f948561d533230692a669036a8716bf592",
+    "42/pan/cnn/epoch-03.safetensors": "af08a92bb9ffc64945b4f9175220b1f8d5a08a2b761cd73d806a588dd431f9f3",
+    "42/pan/cnn/epoch-04.safetensors": "02a3234a198882b50e85fe8fd89c26956bb47c4a759a08636dab959f479c6544",
+    "42/pan/cnn/epoch-05.safetensors": "ec9f6f5ced0e762ec0806f5d04776c79f821501e8afc123f8eede63fa238caa8",
+    "42/pan/cnn/epoch-06.safetensors": "28488f48bc31597889c925bfa951d1e67acc5e24fea1aba5730af902b6dfde20",
+    "42/pan/residual/best.safetensors": "b6708d5c256aef728f7e3d1c61b586489be63e9852280e1caedd8bfe7d3df3e1",
+    "42/pan/residual/epoch-01.safetensors": "35bccc875beedeb94bf66b52ae41512fc4d999c6ff446afeb6fba16816285f59",
+    "42/pan/residual/epoch-02.safetensors": "7d511f39b2da148fcd8dafa537301fbbede8b7706f29c9683eb3501f9b992502",
+    "42/pan/residual/epoch-03.safetensors": "85567de97c0922bedc5a9c69269bc96aa76d69aa9d2699b7b464ee6cd064d4bd",
+    "42/pan/residual/epoch-04.safetensors": "c02b31503db3ffc9e49f979e16374d81be3d3e6065950ffdf1f91757dbaecff3",
+    "42/pan/residual/epoch-05.safetensors": "29aedf823164b1c0f3343aa454f869216c61c86f889b15007ef9f98b8fea5bad",
+    "42/pan/residual/epoch-06.safetensors": "1ee33c08748a4af539fafa5612b92c2e774b7606a2d70bf4fbef535ecf919e5c",
+    "42/pan/dilated/best.safetensors": "3a080a02d51d9078b32bd42e965fc3547ada53c910662fda1d671bff1413f1ad",
+    "42/pan/dilated/epoch-01.safetensors": "f2c7afcba9dd2113c79b71e9b83afee86f669a7da89e7c6c4b5958d2d33ef9a4",
+    "42/pan/dilated/epoch-02.safetensors": "4d73c9caf8425565ae95f9cc7ee8803375dcb2978a9ec0816101dda70c0941e4",
+    "42/pan/dilated/epoch-03.safetensors": "3a080a02d51d9078b32bd42e965fc3547ada53c910662fda1d671bff1413f1ad",
+    "42/pan/dilated/epoch-04.safetensors": "bda600ff4961bf7491e0e44813d3f946b3e22e8595223b32e712f97525f768f5",
+    "42/pan/dilated/epoch-05.safetensors": "a30c7edf7f19debfe7c1c79fb391ee64f5d71d97c86530907dbc31f0df85a661",
+    "42/pan/dilated/epoch-06.safetensors": "7008f091989e54fcea032a1c29a83b7514f8a46650f0603530c4eb6920dc9009",
+    "42/pan/dilated/epoch-07.safetensors": "506442fb001718df9187f3fd9e7a2c575d5c1c65d71e65c5097debba9f99ca29",
+    "42/pan/dilated/epoch-08.safetensors": "7e1e913a15f0e9adab0e92b2b6c07069e28efc4f4d225524e8ea2494d35e5e5c",
+    "42/pan/dilated/epoch-09.safetensors": "90f708d200ee7cc04a993716f8c7114935b70087d808da665e7c5ef030f86923",
+    "42/pan/resnet18/best.safetensors": "edb5e455d451c9c0e1c6e819a55d2dc1c49513239b21b601de057bc333993175",
+    "42/pan/resnet18/epoch-01.safetensors": "2042c48cc60869407674b5e3ea4328810a083045983febfbd34b042b4db19fcd",
+    "42/pan/resnet18/epoch-02.safetensors": "84859ee12baed166f96c340e5ec3dc4467702b84b2b37f6353456f27a57161f2",
+    "42/pan/resnet18/epoch-03.safetensors": "26a64230e7f267bdfa72bf5478790c7cfccb11ee954d9332b12527b21d040ff5",
+    "42/pan/resnet18/epoch-04.safetensors": "26a49a4de17a5950b22301b5a85b27d950eb10140651bfa05778c9ab8593877f",
+    "42/pan/resnet18/epoch-05.safetensors": "eb3f1cef729d6d4836f5ffb2b76f9a039b6acba16c1e04bf760a32912f7160a1",
+    "42/pan/resnet18/epoch-06.safetensors": "298f8517c4fc4a73ea3a99377a0717902566f14d1c9a35094288c3565c7575aa",
+    "42/pan/resnet18/epoch-07.safetensors": "04aab996a8ff19d4b0b734079e4f4c2b7c7a3637231f562ce51ab4aaad857aa3",
+    "42/pan/resnet18/epoch-08.safetensors": "edb5e455d451c9c0e1c6e819a55d2dc1c49513239b21b601de057bc333993175",
+    "42/pan/resnet18/epoch-09.safetensors": "eec249a027e0833634e7c08f4969e85074d056d082db4dfcd821adc944af1227",
+    "42/pan/resnet18/epoch-10.safetensors": "8f7eaa3610f376707ddd767f0c1130638233c93b26680827979e6dabc8b7a67f",
+    "42/pan/resnet18/epoch-11.safetensors": "ff1dd7ebadd64f50d83e276f9da62e189d559d6c23646375215a2489485c482f",
+    "42/pan/resnet18/epoch-12.safetensors": "78b3327532641ab44a775e32c170f03290f5adf3415579e166a45533b21e0be1",
+    "42/pan/resnet18/epoch-13.safetensors": "fe62b482e5859efd4522ce8ce91f4cb329e02079115e5cb8fa5d713c1781e64b",
+    "42/pan/resnet18/epoch-14.safetensors": "800baa5bc8551861e8def0aa3572da19556eb94667f67c3193f2929da34dd084",
+    "137/pan/cnn/best.safetensors": "47e6fbe04399166fd203f3fa4e17232ef12e5aa75018b5721ddb0c7079098a8f",
+    "137/pan/cnn/epoch-01.safetensors": "cda6f73cd288dfb1622813024df79057e38f3d94040d75c2f98da1990299d768",
+    "137/pan/cnn/epoch-02.safetensors": "cae328af8ba59b61acfab1a41be7d1b125cb93953a97b80d403fb6abf366a67c",
+    "137/pan/cnn/epoch-03.safetensors": "c19f2648582166829c59b286110291be4cddc0462f47c495e8061ec94699ecf0",
+    "137/pan/cnn/epoch-04.safetensors": "5a57fbbe70ceee378100c91e00703313ac51523b92942149988c2a4cba3c5209",
+    "137/pan/cnn/epoch-05.safetensors": "47e6fbe04399166fd203f3fa4e17232ef12e5aa75018b5721ddb0c7079098a8f",
+    "137/pan/cnn/epoch-06.safetensors": "0f8446dfc71ecfb8ff4bb008828da1dc637fed6bcfa49fe6987eda0a7cb6a76a",
+    "137/pan/cnn/epoch-07.safetensors": "daecb18fb2896e1399112b22eb3de17377ad1c926ac62311b1dc353e072e64fa",
+    "137/pan/cnn/epoch-08.safetensors": "0786e89b483b8f258e56ab1846562133afe21ef11c04e6a658c1850cd8e2c7c0",
+    "137/pan/cnn/epoch-09.safetensors": "8c7277ab01ca128f6e6ea9c95a08f7aa8ca9885903ea42581ecda5aaa8e15000",
+    "137/pan/cnn/epoch-10.safetensors": "1c690385f529daa5685f1fc9f08f4a048655629b6d2364f2b79721c2209ad267",
+    "137/pan/cnn/epoch-11.safetensors": "4b53d40b9c540eb0aaa98607b811addcb85866b813c2453cccdd877ff1752fe1",
+    "137/pan/residual/best.safetensors": "b6708d5c256aef728f7e3d1c61b586489be63e9852280e1caedd8bfe7d3df3e1",
+    "137/pan/residual/epoch-01.safetensors": "00ca596472d87dd5725f6573e5dbe3e09f86a901b759150a1dbf44fc24c84fc9",
+    "137/pan/residual/epoch-02.safetensors": "6dde24523a9be7bf3613f0dd2950d1df3283e11f8b9091ad6d70c85f9c989e95",
+    "137/pan/residual/epoch-03.safetensors": "ba021f9050b386c8ac4a8b30bedf249ff144f9fa1ee3f923bab5c4767ce11bbe",
+    "137/pan/residual/epoch-04.safetensors": "c696f477d7ed6c1db3cff8e05e0c5df3856beef592ca67120a3a7f6bf452bcd5",
+    "137/pan/residual/epoch-05.safetensors": "536cc50fe50fda7a5fb6e304a8bb98e5acfeaf63ebc389fefb091d2134f57540",
+    "137/pan/residual/epoch-06.safetensors": "4056fdbd43f524fa89c7a160f27321193d491467e1039b3f7dac7897ceb9f63a",
+    "137/pan/dilated/best.safetensors": "fcaad2965d200f472eb62a12c8ebd176010a34f44e1d4f3c9bdf61b18ba60930",
+    "137/pan/dilated/epoch-01.safetensors": "8b45099fa63acfcace422059d3d1c7696e2b56b8b555e6a55cd35d88a58d18c7",
+    "137/pan/dilated/epoch-02.safetensors": "4fc1b3b8b43066e6122ccc467b109049982207c8a2eec905e1f1e87ab85f2e24",
+    "137/pan/dilated/epoch-03.safetensors": "e5ef039b5ac5073946f56f753d977cd7fe2c882fd3cd9ca6dcc839eb714c8987",
+    "137/pan/dilated/epoch-04.safetensors": "4c756046f3af005678a1bfc2932063298c10e3bab6a484c1fc71a178876a4d47",
+    "137/pan/dilated/epoch-05.safetensors": "fcaad2965d200f472eb62a12c8ebd176010a34f44e1d4f3c9bdf61b18ba60930",
+    "137/pan/dilated/epoch-06.safetensors": "9ace232c5ab5225bb1470a178bc67ad22705924bc7881610a36234d34127116c",
+    "137/pan/dilated/epoch-07.safetensors": "f19f16204e5d181e0b0c98f60662b49288d580574a33ee30eff3b2f850b300e9",
+    "137/pan/dilated/epoch-08.safetensors": "cd2cec595791332bed8d108d8c05077b48e57aefc3b36c8cc11c560f5f5a8ccb",
+    "137/pan/dilated/epoch-09.safetensors": "9bf23c867b797b3251da9250640851dd6e4cec4747c815ac5a005a052f1a8b5c",
+    "137/pan/dilated/epoch-10.safetensors": "c8e8c6bd06313888ef93720b57de98d56b177571f7351f745298b844ff8cc1eb",
+    "137/pan/dilated/epoch-11.safetensors": "9f22122d429257c0fa941063ea251d57f42885a3993d068f67a577badf0e3b75",
+    "137/pan/resnet18/best.safetensors": "3ff39e6b520701927c8ed33d7c00b901992499ab6484172ba5f4624595a972d4",
+    "137/pan/resnet18/epoch-01.safetensors": "2cd45fda827c07e1f041381129928ae2d798d53722613150f1398eb37640f861",
+    "137/pan/resnet18/epoch-02.safetensors": "06a1bf209c4e26fcf12ec62642632c268293646d73e77927c76608b0f4ed75cf",
+    "137/pan/resnet18/epoch-03.safetensors": "be037d48e7daee7c4524fcfa0182789beeffb10493c04269bcf27d97c7440864",
+    "137/pan/resnet18/epoch-04.safetensors": "ba155a30c6f4d23c6048ecef9b276275663452eb3ac7b5ddfffb7176ed9676bc",
+    "137/pan/resnet18/epoch-05.safetensors": "d70af63745921629d09bd012bbc2aa162e27498e532cc3ea7de750265f267c92",
+    "137/pan/resnet18/epoch-06.safetensors": "3ff39e6b520701927c8ed33d7c00b901992499ab6484172ba5f4624595a972d4",
+    "137/pan/resnet18/epoch-07.safetensors": "662b0f2d71cac17da97e28746453bc3c1ee184243eb18163e552dcd7a9dc6b38",
+    "137/pan/resnet18/epoch-08.safetensors": "5f867e839be536a6dcfa92eb40f2656687e9fbaf4ccb3d2070aa8171f25cb69c",
+    "137/pan/resnet18/epoch-09.safetensors": "dff81d4958fef32a0b74b759da18b910725c7b77e8c659be65ce6e1089f4bc85",
+    "137/pan/resnet18/epoch-10.safetensors": "5d0f9ef421d8af8042917c6d643f8771ce2a060ec8c6e6afc2ca460442f557cd",
+    "137/pan/resnet18/epoch-11.safetensors": "0fe88d2e46764aad69f61f4e628a58ff6fe0fce7b380b6174ee81b35843b6c14",
+    "137/pan/resnet18/epoch-12.safetensors": "8d6d22e815777a1f7538172ec34fa0f92312a9c85d34b392c62f30a2648664a2",
+    "2026/pan/cnn/best.safetensors": "9d20b87daab515c400a1756ba95a0287853c0a6961d0069f22d98e2181139c31",
+    "2026/pan/cnn/epoch-01.safetensors": "7cc1a403fc040f673ec630c166a0b14f358469ed8e45856bd8f4a5bca6a1e677",
+    "2026/pan/cnn/epoch-02.safetensors": "25ac1fa5a6d2a1c3b2513fbd193f9763bca73c63f91742dd0e92c6dc52ea59f5",
+    "2026/pan/cnn/epoch-03.safetensors": "25786f12b38caef93998437ff83f816266d73aea88e6786ce4413976a19b86de",
+    "2026/pan/cnn/epoch-04.safetensors": "45c449849fc887fefeb98ec5eac189e0eb8f81a8867c1b4c334b8a3b2ecce420",
+    "2026/pan/cnn/epoch-05.safetensors": "b550dd484cf5da341367351835190d80fda0e25f4de6513394a691188ecc8f57",
+    "2026/pan/cnn/epoch-06.safetensors": "aa164b533529dfe2bf23a0586ad3bc781509b75a911b467e68d3fb5ea1fe32cb",
+    "2026/pan/residual/best.safetensors": "b6708d5c256aef728f7e3d1c61b586489be63e9852280e1caedd8bfe7d3df3e1",
+    "2026/pan/residual/epoch-01.safetensors": "3ed783c495e5c9ebadb210c080b7dded595235dbcc81efa9b06135440da7d983",
+    "2026/pan/residual/epoch-02.safetensors": "b28d1a6cb242dd071c9cdd174de1b3184f21b4f5209d4bce607547eb55d4d8a3",
+    "2026/pan/residual/epoch-03.safetensors": "28a450ac94df812f74a5df810b4b58d61ae1dfa567d0fada9e222eb0745c34bf",
+    "2026/pan/residual/epoch-04.safetensors": "76239524c39f106f7c755bc1ded16b42429fea432e660a44be76281814cb1e63",
+    "2026/pan/residual/epoch-05.safetensors": "9d8d2d173558f5dd21e6c38635c0558da30c062b4632563abf24c4e4bd0de986",
+    "2026/pan/residual/epoch-06.safetensors": "f40f661612a25d85f0eb1184e7884f2c4c08caef2aba291f61c399d056a2fb98",
+    "2026/pan/dilated/best.safetensors": "6e74d10b954871e82577e32fd20fb6fbd22d6d63e735a3df16a732c73b3bc9cf",
+    "2026/pan/dilated/epoch-01.safetensors": "5ca42d278513741f98a5b33ab5eb23aecacc671f0daf7985a5f7038793840075",
+    "2026/pan/dilated/epoch-02.safetensors": "db910637dca0da5f2b3d2b5445ceb5ff39d305d8b9cdfe885d3a2448c7970120",
+    "2026/pan/dilated/epoch-03.safetensors": "899db8e6bb0397a1741c8728a04cd7bf224be834954799843176f2579d5f05be",
+    "2026/pan/dilated/epoch-04.safetensors": "bad3619db7666ef000e6d313c54900ec1d389557003caf22aef8ca0f83f8b921",
+    "2026/pan/dilated/epoch-05.safetensors": "3db2ecafa653089d522b7b6f27e613d25d7573c4055f7e4d6d22cf3678786036",
+    "2026/pan/dilated/epoch-06.safetensors": "6e74d10b954871e82577e32fd20fb6fbd22d6d63e735a3df16a732c73b3bc9cf",
+    "2026/pan/dilated/epoch-07.safetensors": "4df23794e3b81c2afc3594db4680383b9e182b8797dac41c34834a339b8c018c",
+    "2026/pan/dilated/epoch-08.safetensors": "1a4ec7d66c787f59ce9cbe7640b3511486a76fa206b4ff492083dc291d124a01",
+    "2026/pan/dilated/epoch-09.safetensors": "a707de18aca3110eab2db70bd8a9bc7d7c3a322dcd34773e9cb7203f0629baa6",
+    "2026/pan/dilated/epoch-10.safetensors": "50f6b7059b9c2cf9deaf0e3f1dcb70110bafa051ddea9b550fe3ba10006c1bfb",
+    "2026/pan/dilated/epoch-11.safetensors": "662117f26f9b91f07055ccb370fadd0c7b382e2fd4b6ab893ab3e2a9531c8c0a",
+    "2026/pan/dilated/epoch-12.safetensors": "9a847992a7879311402862c65af5744ba817124cd845b005736b8a1c73f867f4",
+    "2026/pan/resnet18/best.safetensors": "a8fc36c4177eecc7ed234ca909f2b5180f25f1ba2f2a8216686581862c30ce66",
+    "2026/pan/resnet18/epoch-01.safetensors": "b4728e5895be21f2f21e3c576016db72d0e4a451075419ff14352a0240f47363",
+    "2026/pan/resnet18/epoch-02.safetensors": "386eeec8d179801d3681a059127d2b28adc84d83c77e82decc3d8f0848569873",
+    "2026/pan/resnet18/epoch-03.safetensors": "c01fa3b1915df170a127a1655b64b336c828ea64c9ea4a9f57dec4c1b9350986",
+    "2026/pan/resnet18/epoch-04.safetensors": "68ebb1d7388b02ebba147088e6791d555cbfa24c41d5027ea985f10b754c2a40",
+    "2026/pan/resnet18/epoch-05.safetensors": "a8fc36c4177eecc7ed234ca909f2b5180f25f1ba2f2a8216686581862c30ce66",
+    "2026/pan/resnet18/epoch-06.safetensors": "60a6f84bac9e35704661b1e01c5dc8029b22c6d67a2b948d8fa8119e5f266739",
+    "2026/pan/resnet18/epoch-07.safetensors": "5984547d6776307e53b75b4fd124179148e10153a5e01a1b6d22e37a894f0767",
+    "2026/pan/resnet18/epoch-08.safetensors": "cc570db73884acac7f57d39be93236ffc216e3e5a6ea709c4af1bbcc86899217",
+    "2026/pan/resnet18/epoch-09.safetensors": "befb6a3c45e84c878d25d3cc813b2430a30a47710079f08089b852c97e8cf7c3",
+    "2026/pan/resnet18/epoch-10.safetensors": "f34e15dcae7f115717a05752c08ddb5bb19af6c448b26d18662139260a3d0cda",
+    "2026/pan/resnet18/epoch-11.safetensors": "371c3b598f9ed76f66ec7144590c61dc72d73d458230fa80f59d42144bbffa36"
+  },
+  "lanes": [
+    {
+      "done": 11,
+      "total": 11,
+      "complete": true
+    },
+    {
+      "done": 10,
+      "total": 10,
+      "complete": true
+    }
+  ]
+}
