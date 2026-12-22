@@ -1,0 +1,117 @@
+{
+  "study": "BreizhCrops FRH03 to FRH04",
+  "seed": 7,
+  "expert_seed": 42,
+  "validation_filter": {
+    "original": 24727,
+    "missing": 0,
+    "overlap": 716
+  },
+  "test_filter": {
+    "original": 23656,
+    "missing": 0,
+    "overlap": 568
+  },
+  "selection": {
+    "fold_sizes": [
+      12004,
+      6001,
+      6006
+    ],
+    "trials": 36,
+    "selected": {
+      "first": "breizh",
+      "mode": "conditional",
+      "escalate": 0.0,
+      "macro_f1": 0.7893733629819002,
+      "calls": 1.8983502749541743
+    },
+    "calibration_target_met": true
+  },
+  "test": {
+    "v6_multi": {
+      "count": 23088,
+      "coverage": 1.0,
+      "accuracy": 0.8357155232155232,
+      "macro_f1": 0.7779749484449134,
+      "calls_per_parcel": 1.6347020097020097
+    },
+    "v6_equal": {
+      "count": 23088,
+      "coverage": 1.0,
+      "accuracy": 0.8131496881496881,
+      "macro_f1": 0.7558201774714789,
+      "calls_per_parcel": 2.6347020097020097
+    },
+    "v6_at_v7_count": {
+      "count": 19191,
+      "coverage": 0.8312110187110187,
+      "accuracy": 0.9034443228596738,
+      "macro_f1": 0.8183245886030297
+    },
+    "v7": {
+      "all": {
+        "count": 23088,
+        "coverage": 1.0,
+        "accuracy": 0.8321638946638946,
+        "macro_f1": 0.7706954992428164
+      },
+      "accepted": {
+        "count": 19191,
+        "coverage": 0.8312110187110187,
+        "accuracy": 0.8982856547339899,
+        "macro_f1": 0.8150425539527648
+      },
+      "calls_per_parcel": 1.9063149688149688,
+      "single_family": 2163,
+      "second_family": 20925,
+      "blended": 16894,
+      "corrected_vs_v6": 454,
+      "new_errors_vs_v6": 536,
+      "classes": {
+        "0": {
+          "count": 3901,
+          "coverage": 0.9682132786465009,
+          "recall": 0.9677005895924122,
+          "v6_recall": 0.9641117662137914
+        },
+        "1": {
+          "count": 3962,
+          "coverage": 0.9371529530540131,
+          "recall": 0.9164563351842504,
+          "v6_recall": 0.9439676930843008
+        },
+        "2": {
+          "count": 2930,
+          "coverage": 0.9829351535836177,
+          "recall": 0.9716723549488054,
+          "v6_recall": 0.9658703071672355
+        },
+        "3": {
+          "count": 3977,
+          "coverage": 0.9519738496354035,
+          "recall": 0.9693236107618808,
+          "v6_recall": 0.9680663816947448
+        },
+        "5": {
+          "count": 377,
+          "coverage": 0.4535809018567639,
+          "recall": 0.27586206896551724,
+          "v6_recall": 0.33421750663129973
+        },
+        "7": {
+          "count": 3959,
+          "coverage": 0.6122758272290982,
+          "recall": 0.6430916898206618,
+          "v6_recall": 0.6665824703207881
+        },
+        "8": {
+          "count": 3982,
+          "coverage": 0.6127574083375188,
+          "recall": 0.6165243596182822,
+          "v6_recall": 0.589904570567554
+        }
+      }
+    }
+  }
+}

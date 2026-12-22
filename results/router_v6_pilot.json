@@ -1,0 +1,70 @@
+{
+  "filter": {
+    "original": 23656,
+    "missing": 0,
+    "overlap": 568
+  },
+  "lead": {
+    "count": 23088,
+    "coverage": 1.0,
+    "accuracy": 0.8321205821205822,
+    "macro_f1": 0.7677508636982564
+  },
+  "always_three": {
+    "count": 23088,
+    "coverage": 1.0,
+    "accuracy": 0.8356722106722106,
+    "macro_f1": 0.777938936122004
+  },
+  "multi": {
+    "all": {
+      "count": 23088,
+      "coverage": 1.0,
+      "accuracy": 0.8357155232155232,
+      "macro_f1": 0.7779749484449134
+    },
+    "accepted": {
+      "count": 16022,
+      "coverage": 0.693953568953569,
+      "accuracy": 0.9568093870927474,
+      "macro_f1": 0.8620448416644421
+    },
+    "calls_per_parcel": 1.6347020097020097
+  },
+  "breizh": {
+    "all": {
+      "count": 23088,
+      "coverage": 1.0,
+      "accuracy": 0.590956340956341,
+      "macro_f1": 0.5528590022355246
+    },
+    "accepted": {
+      "count": 6927,
+      "coverage": 0.3000259875259875,
+      "accuracy": 0.9218998123285693,
+      "macro_f1": 0.5820159154837731
+    },
+    "calls_per_parcel": 1.0
+  },
+  "fusion": {
+    "all": {
+      "count": 23088,
+      "coverage": 1.0,
+      "accuracy": 0.8131496881496881,
+      "macro_f1": 0.7558201774714789
+    },
+    "accepted": {
+      "count": 6397,
+      "coverage": 0.27707033957033955,
+      "accuracy": 0.9870251680475223,
+      "macro_f1": 0.7065696325166024
+    },
+    "disagreements": 8593
+  },
+  "multi_at_fusion_coverage": {
+    "count": 6397,
+    "coverage": 0.27707033957033955,
+    "accuracy": 0.9979677974050336,
+    "macro_f1": 0.5700912180465919
+  }
+}

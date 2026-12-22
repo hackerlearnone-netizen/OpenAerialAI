@@ -2,9 +2,13 @@
 
 Founded and led by **Yehuda Rubin (יהודה רובין)** ([public attribution](AUTHORS.md)).
 
+## Multi-family routing
+
+[Router V6](docs/ROUTER_V6.md) runs compatible specialists on prepared inputs. [Router V7](docs/ROUTER_V7.md) learns when to consult a second representation for BreizhCrops. On 23,088 filtered FRH04 parcels, V6 adaptive ten-band inference led with 77.80% macro F1 versus 77.07% for V7 and 75.58% for fixed averaging. [V6 results](results/router_v6_pilot.json) · [V7 results](results/router_v7_pilot.json). Model files and the learned routing policy remain private.
+
 ## OpenAerialAI Open Weights v2 (preview)
 
-Weights pending joint publication on GitHub and Hugging Face · [CPU instructions](releases/open-weights-v2/README.md) · [100 file manifest](releases/open-weights-v2/manifest.json) · [Credits and terms](releases/open-weights-v2/NOTICE)
+Weights remain private pending [review and explicit owner approval](docs/DATA_GOVERNANCE.md#publication) · [CPU instructions](releases/open-weights-v2/README.md) · [100 file manifest](releases/open-weights-v2/manifest.json) · [Credits and terms](releases/open-weights-v2/NOTICE)
 
 The v2 ZIP includes all 42 v1 files plus 58 additions across radar, crop time series, multispectral data and LiDAR. There are 87 complete models and 13 heads for separately downloadable encoders. Six adapted MoCo networks use CC BY 4.0. The other 94 files use Apache-2.0.
 

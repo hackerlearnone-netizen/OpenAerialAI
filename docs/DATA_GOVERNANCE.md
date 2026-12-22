@@ -11,6 +11,8 @@
 
 ## Publication
 
+**Public model releases require explicit approval from Yehuda Rubin for the specific version.** Before publication, review performance, known limitations, reproducibility, licenses and the exact files together with the project owner. Resolve outstanding concerns to his satisfaction and obtain his approval for the release and destination. This applies to GitHub, Hugging Face and every other public channel, including hosted inference, checkpoints, adapters, trained heads and fitted routing policies. Keep them private while review or approval is pending. Passing tests, a favorable license review, an earlier release or approval to publish code and aggregate metrics does not authorize a new model release.
+
 Consult the [release review](WEIGHT_RELEASE.md) for the decisions on completed studies and the evidence still needed for each family. It supersedes the initial source inventory for these uses.
 
 By default, publish project code and aggregate results where permitted. Keep source images, labels and trained checkpoints private until the review covers their release. The project's Apache-2.0 license applies to original code. Each third-party component retains its own terms.
