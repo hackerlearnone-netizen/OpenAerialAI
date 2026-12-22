@@ -1,5 +1,7 @@
 # Which OpenAerialAI weights can we publish?
 
+**Release update.** The [v1 manifest](../releases/open-weights-v1/manifest.json) selects 42 distinct files from the review below for public release under Apache-2.0. [Release and usage](../releases/open-weights-v1/README.md). All other artifacts remain outside this release. The counts and local availability below describe the original review snapshot.
+
 Reviewed 2026-12-22 against source snapshot `1a44be0`, the available private exports and the [dataset policy](DATA_GOVERNANCE.md). This release assessment supersedes the [preliminary inventory](THIRD_PARTY_LICENSES.md) for the runs below. It is a project decision about public download, including reuse by organizations. It does not grant a license or determine whether a particular model is legally derivative. No weights were uploaded.
 
 ## Release shortlist

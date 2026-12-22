@@ -1,5 +1,7 @@
 # Model registry
 
+For public weights, use the [Open Weights v1 manifest](../releases/open-weights-v1/manifest.json) and [download instructions](../releases/open-weights-v1/README.md). The historical catalog records private training origins. The release manifest determines which exact files are available publicly.
+
 The [release review](WEIGHT_RELEASE.md) covers this catalog plus Sensors09, Vision3b and Vision4b. Join the [review table](../results/weight_release_review.csv) on reference and SHA-256. A matching digest establishes file identity only.
 
 The [public catalog](../results/model_registry.json) lists 190 private checkpoint references from ten published Sensors and Maps reports. Each entry links to the original report by repository path and identifies the study, task, digest and available aggregate test metrics. These are references, not downloadable weights. Some studies retain an earlier checkpoint. The count does not imply 190 distinct models. Raw scores from different splits or metrics should never be used as a common ranking. Build it with `python tools/build_sensor_registry.py`.

@@ -2,6 +2,12 @@
 
 Founded and led by **Yehuda Rubin (יהודה רובין)** ([public attribution](AUTHORS.md)).
 
+## OpenAerialAI Open Weights v1
+
+[Download 42 classifiers](https://github.com/hackerlearnone-netizen/OpenAerialAI/releases/tag/open-weights-v1) · [CPU quick start and model card](releases/open-weights-v1/README.md) · [Model manifest](releases/open-weights-v1/manifest.json) · [Attribution](releases/open-weights-v1/NOTICE)
+
+The named ZIP includes 12 radar land-cover models, 15 thermal presence models and 15 Crop time-series models. Original v1 weights and inference code are licensed under Apache-2.0. Use the release asset for inference. Source archives contain the packaging code and metadata.
+
 ## Sensor benchmarks
 
 [Vision4b and Sensors09 measured results](docs/KAGGLE_RESULTS_VISION4_SENSORS09.md) cover retrieval, vehicle tracking and thermal transfer. The [Vision5–9 Kaggle guide](docs/VISION59.md) describes AID search, cross-camera VeRi retrieval, interrupted tracks, LLVIP evaluation and the full-frame pilot.
@@ -314,7 +320,7 @@ Python 3.11+ is sufficient; the offline package has no runtime dependencies. Mod
 
 ## Rights and provenance
 
-See the [weight release review](docs/WEIGHT_RELEASE.md) for decisions by dataset and model family, the [checkpoint table](results/weight_release_review.csv) for individual SHA-256 references, and the [Smart02 table](results/smart02_release_review.csv) for Colab benchmark rows. All weights remain private.
+See the [weight release review](docs/WEIGHT_RELEASE.md) for decisions by dataset and model family, the [checkpoint table](results/weight_release_review.csv) for individual SHA-256 references, and the [Smart02 table](results/smart02_release_review.csv) for Colab benchmark rows. Only the v1 manifest entries are released.
 
 Our [dataset licensing policy](docs/DATA_GOVERNANCE.md#dataset-licensing-policy) reviews each source and release for the intended use. We check individual files only when a specific licensing concern calls for it.
 

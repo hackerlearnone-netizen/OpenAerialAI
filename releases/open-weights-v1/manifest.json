@@ -1,0 +1,2382 @@
+{
+  "version": "open-weights-v1",
+  "license": "Apache-2.0",
+  "models": {
+    "sensors01/sar/cnn": {
+      "file": "weights/sensors01/sar/cnn.safetensors",
+      "sha256": "5a7904be6c537c17f1f2e13361bb6bd120e7d73c483e4fbb017a3bb64011c8fb",
+      "bytes": 1024368,
+      "task": "sar",
+      "kind": "cnn",
+      "source": "EuroSAT-SAR",
+      "seed": 42,
+      "parent": null,
+      "epoch": 12,
+      "shape": [
+        2,
+        64,
+        64
+      ],
+      "labels": [
+        "AnnualCrop",
+        "Forest",
+        "HerbaceousVegetation",
+        "Highway",
+        "Industrial",
+        "Pasture",
+        "PermanentCrop",
+        "Residential",
+        "River",
+        "SeaLake"
+      ],
+      "mean": [
+        -11.679863929748535,
+        -18.542821884155273
+      ],
+      "std": [
+        6.167588710784912,
+        6.297450542449951
+      ],
+      "activation": "softmax",
+      "test": {
+        "accuracy": 0.7991120976692564,
+        "macro_f1": 0.7851014362805568
+      },
+      "zero_input_scores": [
+        0.06398917734622955,
+        0.1904221624135971,
+        0.17386162281036377,
+        0.03219278156757355,
+        0.12884844839572906,
+        0.01962575688958168,
+        0.014925426803529263,
+        0.3051835298538208,
+        0.01338632870465517,
+        0.05756470933556557
+      ]
+    },
+    "sensors01/sar/dilated": {
+      "file": "weights/sensors01/sar/dilated.safetensors",
+      "sha256": "ae7a5cb474597b4d341c62175c3bbeb4e93deccfcf777e6fdc712ce0c6571bf4",
+      "bytes": 1024368,
+      "task": "sar",
+      "kind": "dilated",
+      "source": "EuroSAT-SAR",
+      "seed": 42,
+      "parent": null,
+      "epoch": 12,
+      "shape": [
+        2,
+        64,
+        64
+      ],
+      "labels": [
+        "AnnualCrop",
+        "Forest",
+        "HerbaceousVegetation",
+        "Highway",
+        "Industrial",
+        "Pasture",
+        "PermanentCrop",
+        "Residential",
+        "River",
+        "SeaLake"
+      ],
+      "mean": [
+        -11.679863929748535,
+        -18.542821884155273
+      ],
+      "std": [
+        6.167588710784912,
+        6.297450542449951
+      ],
+      "activation": "softmax",
+      "test": {
+        "accuracy": 0.7961524232334444,
+        "macro_f1": 0.7916694914231306
+      },
+      "zero_input_scores": [
+        0.0011184725444763899,
+        0.09001835435628891,
+        0.013083155266940594,
+        0.0026454494800418615,
+        0.0025590581353753805,
+        0.0002936535747721791,
+        0.00302373175509274,
+        0.8866552710533142,
+        0.0001764262851793319,
+        0.0004264867166057229
+      ]
+    },
+    "sensors01/sar/residual": {
+      "file": "weights/sensors01/sar/residual.safetensors",
+      "sha256": "c06c3defc61b7553750b727bc22b0e40fcc9d719c83fd42e75c9213649640015",
+      "bytes": 1024368,
+      "task": "sar",
+      "kind": "residual",
+      "source": "EuroSAT-SAR",
+      "seed": 42,
+      "parent": null,
+      "epoch": 11,
+      "shape": [
+        2,
+        64,
+        64
+      ],
+      "labels": [
+        "AnnualCrop",
+        "Forest",
+        "HerbaceousVegetation",
+        "Highway",
+        "Industrial",
+        "Pasture",
+        "PermanentCrop",
+        "Residential",
+        "River",
+        "SeaLake"
+      ],
+      "mean": [
+        -11.679863929748535,
+        -18.542821884155273
+      ],
+      "std": [
+        6.167588710784912,
+        6.297450542449951
+      ],
+      "activation": "softmax",
+      "test": {
+        "accuracy": 0.7972623011468738,
+        "macro_f1": 0.7879259592673276
+      },
+      "zero_input_scores": [
+        0.0005514613003470004,
+        0.9262397289276123,
+        0.0579010508954525,
+        0.002228050958365202,
+        0.00150051258970052,
+        8.753810107009485e-05,
+        0.0010653132339939475,
+        0.01020090188831091,
+        0.00016166620480362326,
+        6.357584788929671e-05
+      ]
+    },
+    "sensors01/temporal/conv1d": {
+      "file": "weights/sensors01/temporal/conv1d.safetensors",
+      "sha256": "eed7f04a7d7ec953595603636168b2de6a9c551df13f62695856a95925e9f9fa",
+      "bytes": 325152,
+      "task": "temporal",
+      "kind": "conv1d",
+      "source": "Crop",
+      "seed": 42,
+      "parent": null,
+      "epoch": 12,
+      "shape": [
+        1,
+        46
+      ],
+      "labels": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16",
+        "17",
+        "18",
+        "19",
+        "20",
+        "21",
+        "22",
+        "23",
+        "24"
+      ],
+      "mean": [
+        0.44846898317337036
+      ],
+      "std": [
+        0.22062130272388458
+      ],
+      "activation": "softmax",
+      "test": {
+        "accuracy": 0.6683928571428571,
+        "macro_f1": 0.6595404458530392
+      },
+      "zero_input_scores": [
+        5.3999695475781886e-14,
+        1.3483719349394185e-11,
+        2.440945081616519e-06,
+        0.009688634425401688,
+        8.12824396234646e-07,
+        3.4030139817176064e-12,
+        1.4632043519452866e-24,
+        1.7065433970610803e-20,
+        2.8132585150331124e-10,
+        1.5467281855308102e-06,
+        0.0024128861259669065,
+        1.6074823250278314e-08,
+        9.221948853962819e-24,
+        3.999594966330733e-08,
+        5.808670049117234e-17,
+        6.083283200127556e-23,
+        1.4535444245802887e-12,
+        1.2474202443560345e-12,
+        1.1223437457186236e-10,
+        1.4010146287546377e-07,
+        8.286121035330132e-21,
+        0.014427478425204754,
+        0.3908277451992035,
+        0.5826382637023926
+      ]
+    },
+    "sensors01/temporal/gru": {
+      "file": "weights/sensors01/temporal/gru.safetensors",
+      "sha256": "21dd6e630bc71934fe7d0df653a831d8b6e513b76ec914ba040f77ee3c04f9a0",
+      "bytes": 68904,
+      "task": "temporal",
+      "kind": "gru",
+      "source": "Crop",
+      "seed": 42,
+      "parent": null,
+      "epoch": 12,
+      "shape": [
+        1,
+        46
+      ],
+      "labels": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16",
+        "17",
+        "18",
+        "19",
+        "20",
+        "21",
+        "22",
+        "23",
+        "24"
+      ],
+      "mean": [
+        0.44846898317337036
+      ],
+      "std": [
+        0.22062130272388458
+      ],
+      "activation": "softmax",
+      "test": {
+        "accuracy": 0.5700595238095238,
+        "macro_f1": 0.5557642974223082
+      },
+      "zero_input_scores": [
+        0.0012034933315590024,
+        0.00028033729176968336,
+        0.0001078596105799079,
+        0.0013876584125682712,
+        1.9025646906811744e-05,
+        2.164890702260891e-06,
+        2.9078400984872133e-05,
+        4.308849838707829e-06,
+        5.3942767408443615e-06,
+        0.003967831842601299,
+        0.061417803168296814,
+        1.1968644457738264e-06,
+        3.118894937870209e-07,
+        0.0010977135971188545,
+        0.00014688448572997004,
+        2.304341677472621e-07,
+        0.00010231819760520011,
+        0.00014203212049324065,
+        0.00047006283421069384,
+        0.003703444730490446,
+        0.00022253494535107166,
+        0.004309152252972126,
+        0.12488123029470444,
+        0.7964979410171509
+      ]
+    },
+    "sensors01/temporal/transformer": {
+      "file": "weights/sensors01/temporal/transformer.safetensors",
+      "sha256": "abc87ba1ade47f08ef75a4a7eba3f700becae3cb8763ea427e6e1afff5bc3a93",
+      "bytes": 628776,
+      "task": "temporal",
+      "kind": "transformer",
+      "source": "Crop",
+      "seed": 42,
+      "parent": null,
+      "epoch": 12,
+      "shape": [
+        1,
+        46
+      ],
+      "labels": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16",
+        "17",
+        "18",
+        "19",
+        "20",
+        "21",
+        "22",
+        "23",
+        "24"
+      ],
+      "mean": [
+        0.44846898317337036
+      ],
+      "std": [
+        0.22062130272388458
+      ],
+      "activation": "softmax",
+      "test": {
+        "accuracy": 0.634702380952381,
+        "macro_f1": 0.6157879114349639
+      },
+      "zero_input_scores": [
+        0.0043492186814546585,
+        9.116101136896759e-05,
+        0.00546098779886961,
+        0.09201309829950333,
+        0.0008293417049571872,
+        0.00014995905803516507,
+        0.002262583002448082,
+        0.0007071843137964606,
+        0.0001284511381527409,
+        0.0008534620865248144,
+        0.02377203106880188,
+        0.0003610897110775113,
+        0.0011872652685269713,
+        0.00019149058789480478,
+        0.0007278581615537405,
+        0.0009717129287309945,
+        0.0014358863700181246,
+        0.0005103389848954976,
+        5.742745634051971e-05,
+        4.940700819133781e-06,
+        0.0006590953562408686,
+        0.12552154064178467,
+        0.22013449668884277,
+        0.5176193714141846
+      ]
+    },
+    "sensors01/thermal/cnn": {
+      "file": "weights/sensors01/thermal/cnn.safetensors",
+      "sha256": "dec94a132a5ca2cfcad204fd677e431e486d3b4ee85f57de47919c78c8000c7e",
+      "bytes": 1019640,
+      "task": "thermal",
+      "kind": "cnn",
+      "source": "HIT-UAV",
+      "seed": 42,
+      "parent": null,
+      "epoch": 10,
+      "shape": [
+        1,
+        256,
+        320
+      ],
+      "labels": [
+        "Person",
+        "Car",
+        "Bicycle",
+        "OtherVehicle"
+      ],
+      "mean": [
+        126.4403305053711
+      ],
+      "std": [
+        40.80984878540039
+      ],
+      "activation": "sigmoid",
+      "test": {
+        "macro_ap": 0.631978862120012
+      },
+      "zero_input_scores": [
+        0.42011746764183044,
+        0.8251670002937317,
+        0.0802898183465004,
+        0.016476264223456383
+      ]
+    },
+    "sensors01/thermal/dilated": {
+      "file": "weights/sensors01/thermal/dilated.safetensors",
+      "sha256": "3e4e6da3ba92c7d9c820ef1db3c09eeb71a0e39a0e5ca145b039f193bacd34d2",
+      "bytes": 1019640,
+      "task": "thermal",
+      "kind": "dilated",
+      "source": "HIT-UAV",
+      "seed": 42,
+      "parent": null,
+      "epoch": 12,
+      "shape": [
+        1,
+        256,
+        320
+      ],
+      "labels": [
+        "Person",
+        "Car",
+        "Bicycle",
+        "OtherVehicle"
+      ],
+      "mean": [
+        126.4403305053711
+      ],
+      "std": [
+        40.80984878540039
+      ],
+      "activation": "sigmoid",
+      "test": {
+        "macro_ap": 0.6394188761962807
+      },
+      "zero_input_scores": [
+        0.18793050944805145,
+        0.8467377424240112,
+        0.13373878598213196,
+        0.021269243210554123
+      ]
+    },
+    "sensors01/thermal/residual": {
+      "file": "weights/sensors01/thermal/residual.safetensors",
+      "sha256": "4ede43922dc8479637dc4fd61fa1c7f78c87a365dcf46ef0c6b93d3726846c04",
+      "bytes": 1019640,
+      "task": "thermal",
+      "kind": "residual",
+      "source": "HIT-UAV",
+      "seed": 42,
+      "parent": null,
+      "epoch": 11,
+      "shape": [
+        1,
+        256,
+        320
+      ],
+      "labels": [
+        "Person",
+        "Car",
+        "Bicycle",
+        "OtherVehicle"
+      ],
+      "mean": [
+        126.4403305053711
+      ],
+      "std": [
+        40.80984878540039
+      ],
+      "activation": "sigmoid",
+      "test": {
+        "macro_ap": 0.5938819665890163
+      },
+      "zero_input_scores": [
+        0.1159743070602417,
+        0.9381017088890076,
+        0.18572360277175903,
+        0.16397318243980408
+      ]
+    },
+    "sensors02/sar/cnn": {
+      "file": "weights/sensors02/sar/cnn.safetensors",
+      "sha256": "d4498d70792592f409a22157771f3abba0711084ca9d4fd9ef4b2d4c97fc6094",
+      "bytes": 1024368,
+      "task": "sar",
+      "kind": "cnn",
+      "source": "EuroSAT-SAR",
+      "seed": 42,
+      "parent": "sensors01/sar/cnn",
+      "epoch": 23,
+      "shape": [
+        2,
+        64,
+        64
+      ],
+      "labels": [
+        "AnnualCrop",
+        "Forest",
+        "HerbaceousVegetation",
+        "Highway",
+        "Industrial",
+        "Pasture",
+        "PermanentCrop",
+        "Residential",
+        "River",
+        "SeaLake"
+      ],
+      "mean": [
+        -11.679863929748535,
+        -18.542821884155273
+      ],
+      "std": [
+        6.167588710784912,
+        6.297450542449951
+      ],
+      "activation": "softmax",
+      "test": {
+        "accuracy": 0.8316685164631891,
+        "macro_f1": 0.824372022956584
+      },
+      "zero_input_scores": [
+        0.02517007850110531,
+        0.23425887525081635,
+        0.42506614327430725,
+        0.021302007138729095,
+        0.08213912695646286,
+        0.010155693627893925,
+        0.004712048918008804,
+        0.16793577373027802,
+        0.018319975584745407,
+        0.010940227657556534
+      ]
+    },
+    "sensors02/sar/dilated": {
+      "file": "weights/sensors02/sar/dilated.safetensors",
+      "sha256": "a482ece81ebe84a741bdb34bdc19bc8f7cba801996c13b30c6eea4d1dca5220e",
+      "bytes": 1024368,
+      "task": "sar",
+      "kind": "dilated",
+      "source": "EuroSAT-SAR",
+      "seed": 42,
+      "parent": "sensors01/sar/dilated",
+      "epoch": 31,
+      "shape": [
+        2,
+        64,
+        64
+      ],
+      "labels": [
+        "AnnualCrop",
+        "Forest",
+        "HerbaceousVegetation",
+        "Highway",
+        "Industrial",
+        "Pasture",
+        "PermanentCrop",
+        "Residential",
+        "River",
+        "SeaLake"
+      ],
+      "mean": [
+        -11.679863929748535,
+        -18.542821884155273
+      ],
+      "std": [
+        6.167588710784912,
+        6.297450542449951
+      ],
+      "activation": "softmax",
+      "test": {
+        "accuracy": 0.830928597854236,
+        "macro_f1": 0.8242859763151728
+      },
+      "zero_input_scores": [
+        0.003252884140238166,
+        0.8881945013999939,
+        0.06869680434465408,
+        0.0041646030731499195,
+        0.0010228091850876808,
+        0.0015901048900559545,
+        0.0020590461790561676,
+        0.02389415353536606,
+        0.006398418918251991,
+        0.0007266739849001169
+      ]
+    },
+    "sensors02/sar/residual": {
+      "file": "weights/sensors02/sar/residual.safetensors",
+      "sha256": "7dc9422531fb1afcf48ecfa281ea7c29c5afc448a033982e205f91b35f84b876",
+      "bytes": 1024368,
+      "task": "sar",
+      "kind": "residual",
+      "source": "EuroSAT-SAR",
+      "seed": 42,
+      "parent": "sensors01/sar/residual",
+      "epoch": 40,
+      "shape": [
+        2,
+        64,
+        64
+      ],
+      "labels": [
+        "AnnualCrop",
+        "Forest",
+        "HerbaceousVegetation",
+        "Highway",
+        "Industrial",
+        "Pasture",
+        "PermanentCrop",
+        "Residential",
+        "River",
+        "SeaLake"
+      ],
+      "mean": [
+        -11.679863929748535,
+        -18.542821884155273
+      ],
+      "std": [
+        6.167588710784912,
+        6.297450542449951
+      ],
+      "activation": "softmax",
+      "test": {
+        "accuracy": 0.8442471328153903,
+        "macro_f1": 0.837996468068766
+      },
+      "zero_input_scores": [
+        8.538711881556083e-06,
+        0.032002925872802734,
+        0.018313290551304817,
+        8.728053217055276e-05,
+        0.0013529803836718202,
+        8.903093839762732e-05,
+        8.799319039098918e-05,
+        0.9459452033042908,
+        0.0018497988348826766,
+        0.0002629307273309678
+      ]
+    },
+    "sensors02/temporal/conv1d": {
+      "file": "weights/sensors02/temporal/conv1d.safetensors",
+      "sha256": "43c323d2c80dd9468895f2cd5e2ad0885b788ad4fc8fae908a0d8a01207f915a",
+      "bytes": 325152,
+      "task": "temporal",
+      "kind": "conv1d",
+      "source": "Crop",
+      "seed": 42,
+      "parent": "sensors01/temporal/conv1d",
+      "epoch": 30,
+      "shape": [
+        1,
+        46
+      ],
+      "labels": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16",
+        "17",
+        "18",
+        "19",
+        "20",
+        "21",
+        "22",
+        "23",
+        "24"
+      ],
+      "mean": [
+        0.44846898317337036
+      ],
+      "std": [
+        0.22062130272388458
+      ],
+      "activation": "softmax",
+      "test": {
+        "accuracy": 0.6952380952380952,
+        "macro_f1": 0.6902894382950601
+      },
+      "zero_input_scores": [
+        2.0009718716828434e-16,
+        4.8303029599131714e-14,
+        9.78073694568593e-06,
+        0.04165663197636604,
+        1.114628594223177e-05,
+        3.514954644077799e-14,
+        8.801119426490383e-33,
+        1.1971099051824961e-26,
+        2.3611236663750867e-12,
+        1.5642112316527346e-07,
+        0.0023530686739832163,
+        3.207706045227354e-10,
+        2.1048063303450843e-31,
+        4.6759836891396844e-08,
+        5.579444303285627e-22,
+        8.453793906601014e-32,
+        9.87282756836536e-16,
+        2.8640410055132397e-16,
+        6.085310588765935e-10,
+        8.597801359755408e-10,
+        6.193905805556183e-30,
+        0.05827949196100235,
+        0.10395587235689163,
+        0.7937337756156921
+      ]
+    },
+    "sensors02/temporal/gru": {
+      "file": "weights/sensors02/temporal/gru.safetensors",
+      "sha256": "e2eb7088886114af2baf3a05553981f188d27a3c7d312b1611e636b37f1ddc42",
+      "bytes": 68904,
+      "task": "temporal",
+      "kind": "gru",
+      "source": "Crop",
+      "seed": 42,
+      "parent": "sensors01/temporal/gru",
+      "epoch": 40,
+      "shape": [
+        1,
+        46
+      ],
+      "labels": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16",
+        "17",
+        "18",
+        "19",
+        "20",
+        "21",
+        "22",
+        "23",
+        "24"
+      ],
+      "mean": [
+        0.44846898317337036
+      ],
+      "std": [
+        0.22062130272388458
+      ],
+      "activation": "softmax",
+      "test": {
+        "accuracy": 0.6050595238095238,
+        "macro_f1": 0.5940113030770163
+      },
+      "zero_input_scores": [
+        0.0002738645125646144,
+        0.0003306515864096582,
+        3.9028574974508956e-05,
+        0.00134681211784482,
+        7.517206086049555e-06,
+        1.1074509984609904e-06,
+        3.38764839398209e-05,
+        3.2940929486358073e-06,
+        3.394729219508008e-06,
+        0.002001459477469325,
+        0.06165781989693642,
+        5.666144033966702e-07,
+        1.5863723490383563e-07,
+        0.0004858544562011957,
+        2.82020937447669e-05,
+        2.065102648884931e-07,
+        6.752007902832702e-05,
+        3.0507408155244775e-05,
+        0.00017864894471131265,
+        0.0017539208056405187,
+        8.000853267731145e-05,
+        0.0008024002308957279,
+        0.11252398043870926,
+        0.8183491826057434
+      ]
+    },
+    "sensors02/temporal/transformer": {
+      "file": "weights/sensors02/temporal/transformer.safetensors",
+      "sha256": "ec993899927ede39e3667d470fbd0e6dc8fff4cbedd8b735dec83cb5c8e98dc1",
+      "bytes": 628776,
+      "task": "temporal",
+      "kind": "transformer",
+      "source": "Crop",
+      "seed": 42,
+      "parent": "sensors01/temporal/transformer",
+      "epoch": 40,
+      "shape": [
+        1,
+        46
+      ],
+      "labels": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16",
+        "17",
+        "18",
+        "19",
+        "20",
+        "21",
+        "22",
+        "23",
+        "24"
+      ],
+      "mean": [
+        0.44846898317337036
+      ],
+      "std": [
+        0.22062130272388458
+      ],
+      "activation": "softmax",
+      "test": {
+        "accuracy": 0.6954166666666667,
+        "macro_f1": 0.6891655027413089
+      },
+      "zero_input_scores": [
+        0.0015847778413444757,
+        3.635923712863587e-05,
+        0.002292123157531023,
+        0.09779604524374008,
+        0.0008015882922336459,
+        7.682209979975596e-05,
+        0.000672092370223254,
+        0.00018924132746178657,
+        3.183038279530592e-05,
+        0.0006012841477058828,
+        0.01668611913919449,
+        6.345289148157462e-05,
+        0.0013253949582576752,
+        1.4950618606235366e-05,
+        0.00011150145292049274,
+        0.00016496457101311535,
+        0.0002334622258786112,
+        0.00023767066886648536,
+        5.360025170375593e-05,
+        2.9030663426965475e-05,
+        0.0029614935629069805,
+        0.1284831315279007,
+        0.515295147895813,
+        0.23025794327259064
+      ]
+    },
+    "sensors02/thermal/cnn": {
+      "file": "weights/sensors02/thermal/cnn.safetensors",
+      "sha256": "0e58a44de9e3b41bce2035cd2c8eee3280236c22da74f5c981531370e967f43c",
+      "bytes": 1019640,
+      "task": "thermal",
+      "kind": "cnn",
+      "source": "HIT-UAV",
+      "seed": 42,
+      "parent": "sensors01/thermal/cnn",
+      "epoch": 40,
+      "shape": [
+        1,
+        256,
+        320
+      ],
+      "labels": [
+        "Person",
+        "Car",
+        "Bicycle",
+        "OtherVehicle"
+      ],
+      "mean": [
+        126.4403305053711
+      ],
+      "std": [
+        40.80984878540039
+      ],
+      "activation": "sigmoid",
+      "test": {
+        "macro_ap": 0.8041758746903505
+      },
+      "zero_input_scores": [
+        0.9545832276344299,
+        0.09569678455591202,
+        0.019120270386338234,
+        0.0002090012130793184
+      ]
+    },
+    "sensors02/thermal/dilated": {
+      "file": "weights/sensors02/thermal/dilated.safetensors",
+      "sha256": "d6221be8863b57f66a671635d390f35a2d8e8afb821d48158d427ce6124efc13",
+      "bytes": 1019640,
+      "task": "thermal",
+      "kind": "dilated",
+      "source": "HIT-UAV",
+      "seed": 42,
+      "parent": "sensors01/thermal/dilated",
+      "epoch": 40,
+      "shape": [
+        1,
+        256,
+        320
+      ],
+      "labels": [
+        "Person",
+        "Car",
+        "Bicycle",
+        "OtherVehicle"
+      ],
+      "mean": [
+        126.4403305053711
+      ],
+      "std": [
+        40.80984878540039
+      ],
+      "activation": "sigmoid",
+      "test": {
+        "macro_ap": 0.8114692026904538
+      },
+      "zero_input_scores": [
+        0.5495498180389404,
+        0.44180983304977417,
+        0.005208935588598251,
+        0.0018409315962344408
+      ]
+    },
+    "sensors02/thermal/residual": {
+      "file": "weights/sensors02/thermal/residual.safetensors",
+      "sha256": "dd145013636e3fbe0fa9cb4930bfc985946f3c6ea2095045ffa719b763378ff5",
+      "bytes": 1019640,
+      "task": "thermal",
+      "kind": "residual",
+      "source": "HIT-UAV",
+      "seed": 42,
+      "parent": "sensors01/thermal/residual",
+      "epoch": 40,
+      "shape": [
+        1,
+        256,
+        320
+      ],
+      "labels": [
+        "Person",
+        "Car",
+        "Bicycle",
+        "OtherVehicle"
+      ],
+      "mean": [
+        126.4403305053711
+      ],
+      "std": [
+        40.80984878540039
+      ],
+      "activation": "sigmoid",
+      "test": {
+        "macro_ap": 0.7440552962403146
+      },
+      "zero_input_scores": [
+        0.998348593711853,
+        0.00723437312990427,
+        0.018622053787112236,
+        0.002615932608023286
+      ]
+    },
+    "sensors04/137/sar/residual": {
+      "file": "weights/sensors04/137/sar/residual.safetensors",
+      "sha256": "52dbba50a61f8b4da4e9551710e27c155fb80d154f1d1aaa07e7e2696b34f623",
+      "bytes": 1024368,
+      "task": "sar",
+      "kind": "residual",
+      "source": "EuroSAT-SAR",
+      "seed": 137,
+      "parent": "sensors02/sar/residual",
+      "epoch": 3,
+      "shape": [
+        2,
+        64,
+        64
+      ],
+      "labels": [
+        "AnnualCrop",
+        "Forest",
+        "HerbaceousVegetation",
+        "Highway",
+        "Industrial",
+        "Pasture",
+        "PermanentCrop",
+        "Residential",
+        "River",
+        "SeaLake"
+      ],
+      "mean": [
+        -11.679863929748535,
+        -18.542821884155273
+      ],
+      "std": [
+        6.167588710784912,
+        6.297450542449951
+      ],
+      "activation": "softmax",
+      "test": {
+        "accuracy": 0.8435072142064373,
+        "macro_f1": 0.8363929418579532
+      },
+      "zero_input_scores": [
+        8.478118616039865e-06,
+        0.017640668898820877,
+        0.01580832712352276,
+        8.810775761958212e-05,
+        0.004070259630680084,
+        0.00015381058619823307,
+        8.552068175049499e-05,
+        0.9551483988761902,
+        0.006553953979164362,
+        0.0004424794460646808
+      ]
+    },
+    "sensors04/137/temporal/gru": {
+      "file": "weights/sensors04/137/temporal/gru.safetensors",
+      "sha256": "66b4c56379b5aeb1be8c451cfef69bbedc27287a39f39f207dfa5a4df552fbb1",
+      "bytes": 68904,
+      "task": "temporal",
+      "kind": "gru",
+      "source": "Crop",
+      "seed": 137,
+      "parent": "sensors02/temporal/gru",
+      "epoch": 14,
+      "shape": [
+        1,
+        46
+      ],
+      "labels": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16",
+        "17",
+        "18",
+        "19",
+        "20",
+        "21",
+        "22",
+        "23",
+        "24"
+      ],
+      "mean": [
+        0.44846898317337036
+      ],
+      "std": [
+        0.22062130272388458
+      ],
+      "activation": "softmax",
+      "test": {
+        "accuracy": 0.6077380952380952,
+        "macro_f1": 0.5965278296174699
+      },
+      "zero_input_scores": [
+        0.00021730830485466868,
+        0.0003196306643076241,
+        3.5027795092901215e-05,
+        0.001384753966704011,
+        7.36468655304634e-06,
+        9.86461600405164e-07,
+        3.109075623797253e-05,
+        3.2190841920964886e-06,
+        3.146791186736664e-06,
+        0.001815427909605205,
+        0.059761159121990204,
+        5.14745579494047e-07,
+        1.423382940402007e-07,
+        0.00043917499715462327,
+        2.354033313167747e-05,
+        2.181495517561416e-07,
+        6.141597987152636e-05,
+        2.626815330586396e-05,
+        0.00014970275515224785,
+        0.0013279515551403165,
+        6.017779014655389e-05,
+        0.000657562748529017,
+        0.1062554344534874,
+        0.8274187445640564
+      ]
+    },
+    "sensors04/137/temporal/transformer": {
+      "file": "weights/sensors04/137/temporal/transformer.safetensors",
+      "sha256": "c38d93af5242b87c85c5ea167952248757d8148071ef4e6ae267ce8d2db6467d",
+      "bytes": 628776,
+      "task": "temporal",
+      "kind": "transformer",
+      "source": "Crop",
+      "seed": 137,
+      "parent": "sensors02/temporal/transformer",
+      "epoch": 4,
+      "shape": [
+        1,
+        46
+      ],
+      "labels": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16",
+        "17",
+        "18",
+        "19",
+        "20",
+        "21",
+        "22",
+        "23",
+        "24"
+      ],
+      "mean": [
+        0.44846898317337036
+      ],
+      "std": [
+        0.22062130272388458
+      ],
+      "activation": "softmax",
+      "test": {
+        "accuracy": 0.7036904761904762,
+        "macro_f1": 0.6983997602191749
+      },
+      "zero_input_scores": [
+        0.0010148274013772607,
+        2.542584843467921e-05,
+        0.0013559249928221107,
+        0.09431947022676468,
+        0.0006503795157186687,
+        5.4979049309622496e-05,
+        0.0005334950401447713,
+        0.00014968274626880884,
+        2.5751456632860936e-05,
+        0.00041470633004792035,
+        0.019766932353377342,
+        4.393297422211617e-05,
+        0.001034498680382967,
+        1.7521288100397214e-05,
+        8.43920570332557e-05,
+        0.00010643491987138987,
+        0.00016556460468564183,
+        0.00010497524635866284,
+        4.1562387195881456e-05,
+        2.172290078306105e-05,
+        0.0017782184295356274,
+        0.06211027875542641,
+        0.6085498929023743,
+        0.2076295167207718
+      ]
+    },
+    "sensors04/137/thermal/cnn": {
+      "file": "weights/sensors04/137/thermal/cnn.safetensors",
+      "sha256": "0beb4de0caf06c59e4408f69f7aecb824ade761bb47743fb5acc4195e3379c81",
+      "bytes": 1019640,
+      "task": "thermal",
+      "kind": "cnn",
+      "source": "HIT-UAV",
+      "seed": 137,
+      "parent": "sensors02/thermal/cnn",
+      "epoch": 14,
+      "shape": [
+        1,
+        256,
+        320
+      ],
+      "labels": [
+        "Person",
+        "Car",
+        "Bicycle",
+        "OtherVehicle"
+      ],
+      "mean": [
+        126.4403305053711
+      ],
+      "std": [
+        40.80984878540039
+      ],
+      "activation": "sigmoid",
+      "test": {
+        "macro_ap": 0.8345742915891352
+      },
+      "zero_input_scores": [
+        0.9521809220314026,
+        0.07846951484680176,
+        0.012309033423662186,
+        7.922751683508977e-05
+      ]
+    },
+    "sensors04/137/thermal/dilated": {
+      "file": "weights/sensors04/137/thermal/dilated.safetensors",
+      "sha256": "28e895b7748bf95e8f5245df0facdb8b7faf2a5e5c26fa31347f6f273f880e64",
+      "bytes": 1019640,
+      "task": "thermal",
+      "kind": "dilated",
+      "source": "HIT-UAV",
+      "seed": 137,
+      "parent": "sensors02/thermal/dilated",
+      "epoch": 14,
+      "shape": [
+        1,
+        256,
+        320
+      ],
+      "labels": [
+        "Person",
+        "Car",
+        "Bicycle",
+        "OtherVehicle"
+      ],
+      "mean": [
+        126.4403305053711
+      ],
+      "std": [
+        40.80984878540039
+      ],
+      "activation": "sigmoid",
+      "test": {
+        "macro_ap": 0.842120006545149
+      },
+      "zero_input_scores": [
+        0.6729339957237244,
+        0.24875666201114655,
+        0.0016230304026976228,
+        0.0009734593331813812
+      ]
+    },
+    "sensors04/137/thermal/residual": {
+      "file": "weights/sensors04/137/thermal/residual.safetensors",
+      "sha256": "4487eb0ff4997975762c103627c327ddce633260b8b5f333bc16f6c353f466f9",
+      "bytes": 1019640,
+      "task": "thermal",
+      "kind": "residual",
+      "source": "HIT-UAV",
+      "seed": 137,
+      "parent": "sensors02/thermal/residual",
+      "epoch": 10,
+      "shape": [
+        1,
+        256,
+        320
+      ],
+      "labels": [
+        "Person",
+        "Car",
+        "Bicycle",
+        "OtherVehicle"
+      ],
+      "mean": [
+        126.4403305053711
+      ],
+      "std": [
+        40.80984878540039
+      ],
+      "activation": "sigmoid",
+      "test": {
+        "macro_ap": 0.767096016461684
+      },
+      "zero_input_scores": [
+        0.9997547268867493,
+        0.0008613515528850257,
+        0.027302252128720284,
+        0.0009250102448277175
+      ]
+    },
+    "sensors04/2026/sar/residual": {
+      "file": "weights/sensors04/2026/sar/residual.safetensors",
+      "sha256": "23bd07559d1a0c29be751524d465c7fe526674e7548af846ea644178e92cf3cf",
+      "bytes": 1024368,
+      "task": "sar",
+      "kind": "residual",
+      "source": "EuroSAT-SAR",
+      "seed": 2026,
+      "parent": "sensors02/sar/residual",
+      "epoch": 1,
+      "shape": [
+        2,
+        64,
+        64
+      ],
+      "labels": [
+        "AnnualCrop",
+        "Forest",
+        "HerbaceousVegetation",
+        "Highway",
+        "Industrial",
+        "Pasture",
+        "PermanentCrop",
+        "Residential",
+        "River",
+        "SeaLake"
+      ],
+      "mean": [
+        -11.679863929748535,
+        -18.542821884155273
+      ],
+      "std": [
+        6.167588710784912,
+        6.297450542449951
+      ],
+      "activation": "softmax",
+      "test": {
+        "accuracy": 0.8483166851646319,
+        "macro_f1": 0.842569679664164
+      },
+      "zero_input_scores": [
+        2.1715306502301246e-05,
+        0.05212036892771721,
+        0.028615310788154602,
+        0.00010352297249482945,
+        0.003620921866968274,
+        0.00026652513770386577,
+        0.00015918964345473796,
+        0.9070587158203125,
+        0.0071837748400866985,
+        0.0008498745737597346
+      ]
+    },
+    "sensors04/2026/temporal/gru": {
+      "file": "weights/sensors04/2026/temporal/gru.safetensors",
+      "sha256": "88f71e486ee749a69fb7095e6dc25545d8dc05de097f811b4e9eeee2b9847d9f",
+      "bytes": 68904,
+      "task": "temporal",
+      "kind": "gru",
+      "source": "Crop",
+      "seed": 2026,
+      "parent": "sensors02/temporal/gru",
+      "epoch": 14,
+      "shape": [
+        1,
+        46
+      ],
+      "labels": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16",
+        "17",
+        "18",
+        "19",
+        "20",
+        "21",
+        "22",
+        "23",
+        "24"
+      ],
+      "mean": [
+        0.44846898317337036
+      ],
+      "std": [
+        0.22062130272388458
+      ],
+      "activation": "softmax",
+      "test": {
+        "accuracy": 0.6082738095238095,
+        "macro_f1": 0.5978483564329121
+      },
+      "zero_input_scores": [
+        0.00021861467394046485,
+        0.00033300582435913384,
+        3.5024040698772296e-05,
+        0.001439452520571649,
+        7.463053407263942e-06,
+        9.633481568016578e-07,
+        3.249038854846731e-05,
+        3.2364971502829576e-06,
+        3.179392933816416e-06,
+        0.0018406629096716642,
+        0.06019744277000427,
+        5.191736249798851e-07,
+        1.4864306763229251e-07,
+        0.00043967776582576334,
+        2.3196196707431227e-05,
+        2.171088482327832e-07,
+        6.308784213615581e-05,
+        2.6372641514171846e-05,
+        0.0001535506744403392,
+        0.0013758689165115356,
+        6.254133768379688e-05,
+        0.0006574001163244247,
+        0.10978478193283081,
+        0.8233010768890381
+      ]
+    },
+    "sensors04/2026/temporal/transformer": {
+      "file": "weights/sensors04/2026/temporal/transformer.safetensors",
+      "sha256": "fcc9570b64aa24910b224b2ee4645ec89b35d159b1f9412b94263d2b70fe81ed",
+      "bytes": 628776,
+      "task": "temporal",
+      "kind": "transformer",
+      "source": "Crop",
+      "seed": 2026,
+      "parent": "sensors02/temporal/transformer",
+      "epoch": 13,
+      "shape": [
+        1,
+        46
+      ],
+      "labels": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16",
+        "17",
+        "18",
+        "19",
+        "20",
+        "21",
+        "22",
+        "23",
+        "24"
+      ],
+      "mean": [
+        0.44846898317337036
+      ],
+      "std": [
+        0.22062130272388458
+      ],
+      "activation": "softmax",
+      "test": {
+        "accuracy": 0.7038095238095238,
+        "macro_f1": 0.6975600317638194
+      },
+      "zero_input_scores": [
+        0.0007888742838986218,
+        1.482575316913426e-05,
+        0.0011119149858132005,
+        0.08315447717905045,
+        0.0006699438090436161,
+        5.795953984488733e-05,
+        0.0005535907694138587,
+        0.00011826023546746,
+        2.4409964680671692e-05,
+        0.00032228915370069444,
+        0.02278587967157364,
+        3.5000026400666684e-05,
+        0.0006707778084091842,
+        1.5551293472526595e-05,
+        8.164404425770044e-05,
+        6.045824193279259e-05,
+        0.000158789218403399,
+        8.312556747114286e-05,
+        3.906501297024079e-05,
+        2.4014272639760748e-05,
+        0.001677816384471953,
+        0.07016005367040634,
+        0.7226429581642151,
+        0.09474828094244003
+      ]
+    },
+    "sensors04/2026/thermal/cnn": {
+      "file": "weights/sensors04/2026/thermal/cnn.safetensors",
+      "sha256": "756335f788e2643f7a14bb47d170d5acd1ecf282a12804bd38484fc869aeccdd",
+      "bytes": 1019640,
+      "task": "thermal",
+      "kind": "cnn",
+      "source": "HIT-UAV",
+      "seed": 2026,
+      "parent": "sensors02/thermal/cnn",
+      "epoch": 12,
+      "shape": [
+        1,
+        256,
+        320
+      ],
+      "labels": [
+        "Person",
+        "Car",
+        "Bicycle",
+        "OtherVehicle"
+      ],
+      "mean": [
+        126.4403305053711
+      ],
+      "std": [
+        40.80984878540039
+      ],
+      "activation": "sigmoid",
+      "test": {
+        "macro_ap": 0.8317116983601913
+      },
+      "zero_input_scores": [
+        0.966651976108551,
+        0.07305726408958435,
+        0.031206853687763214,
+        0.00014277997252065688
+      ]
+    },
+    "sensors04/2026/thermal/dilated": {
+      "file": "weights/sensors04/2026/thermal/dilated.safetensors",
+      "sha256": "e2e5fc2f26315b4b45c6259a8e2d07180db6ec413eee6ceaf1bf1660c8f15ef5",
+      "bytes": 1019640,
+      "task": "thermal",
+      "kind": "dilated",
+      "source": "HIT-UAV",
+      "seed": 2026,
+      "parent": "sensors02/thermal/dilated",
+      "epoch": 12,
+      "shape": [
+        1,
+        256,
+        320
+      ],
+      "labels": [
+        "Person",
+        "Car",
+        "Bicycle",
+        "OtherVehicle"
+      ],
+      "mean": [
+        126.4403305053711
+      ],
+      "std": [
+        40.80984878540039
+      ],
+      "activation": "sigmoid",
+      "test": {
+        "macro_ap": 0.842267194668961
+      },
+      "zero_input_scores": [
+        0.7874729633331299,
+        0.18174602091312408,
+        0.0018454055534675717,
+        0.0006369201582856476
+      ]
+    },
+    "sensors04/2026/thermal/residual": {
+      "file": "weights/sensors04/2026/thermal/residual.safetensors",
+      "sha256": "3fd680caf6f1b01e6069fd436c6238a29ca8ee4a216c5e28d6d38aa86ab87483",
+      "bytes": 1019640,
+      "task": "thermal",
+      "kind": "residual",
+      "source": "HIT-UAV",
+      "seed": 2026,
+      "parent": "sensors02/thermal/residual",
+      "epoch": 11,
+      "shape": [
+        1,
+        256,
+        320
+      ],
+      "labels": [
+        "Person",
+        "Car",
+        "Bicycle",
+        "OtherVehicle"
+      ],
+      "mean": [
+        126.4403305053711
+      ],
+      "std": [
+        40.80984878540039
+      ],
+      "activation": "sigmoid",
+      "test": {
+        "macro_ap": 0.7899002817200205
+      },
+      "zero_input_scores": [
+        0.9979887008666992,
+        0.007505127228796482,
+        0.5005127191543579,
+        0.042254332453012466
+      ]
+    },
+    "sensors04/42/sar/residual": {
+      "file": "weights/sensors04/42/sar/residual.safetensors",
+      "sha256": "3140bab60fa4513a403b1b83e0bed0e880e3b74055a1d5ef56b2bdc0fea46e01",
+      "bytes": 1024368,
+      "task": "sar",
+      "kind": "residual",
+      "source": "EuroSAT-SAR",
+      "seed": 42,
+      "parent": "sensors02/sar/residual",
+      "epoch": 14,
+      "shape": [
+        2,
+        64,
+        64
+      ],
+      "labels": [
+        "AnnualCrop",
+        "Forest",
+        "HerbaceousVegetation",
+        "Highway",
+        "Industrial",
+        "Pasture",
+        "PermanentCrop",
+        "Residential",
+        "River",
+        "SeaLake"
+      ],
+      "mean": [
+        -11.679863929748535,
+        -18.542821884155273
+      ],
+      "std": [
+        6.167588710784912,
+        6.297450542449951
+      ],
+      "activation": "softmax",
+      "test": {
+        "accuracy": 0.8464668886422494,
+        "macro_f1": 0.8410032336692719
+      },
+      "zero_input_scores": [
+        2.198806032538414e-05,
+        0.058722686022520065,
+        0.039838340133428574,
+        7.758235005894676e-05,
+        0.00773170031607151,
+        0.0006809832993894815,
+        0.00015382576384581625,
+        0.8665823340415955,
+        0.024808194488286972,
+        0.0013823428889736533
+      ]
+    },
+    "sensors04/42/temporal/gru": {
+      "file": "weights/sensors04/42/temporal/gru.safetensors",
+      "sha256": "89cb60d54ecc9eb2b92c3a1c1ee085471a4a10eb57b4c9b2aea1c7225a971348",
+      "bytes": 68904,
+      "task": "temporal",
+      "kind": "gru",
+      "source": "Crop",
+      "seed": 42,
+      "parent": "sensors02/temporal/gru",
+      "epoch": 15,
+      "shape": [
+        1,
+        46
+      ],
+      "labels": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16",
+        "17",
+        "18",
+        "19",
+        "20",
+        "21",
+        "22",
+        "23",
+        "24"
+      ],
+      "mean": [
+        0.44846898317337036
+      ],
+      "std": [
+        0.22062130272388458
+      ],
+      "activation": "softmax",
+      "test": {
+        "accuracy": 0.6103571428571428,
+        "macro_f1": 0.6009028220057707
+      },
+      "zero_input_scores": [
+        0.0002139326825272292,
+        0.0003271174500696361,
+        3.419020868022926e-05,
+        0.0013820056337863207,
+        7.255583113874309e-06,
+        9.609926792109036e-07,
+        3.1320050766225904e-05,
+        3.2343959901481867e-06,
+        3.1641964142181678e-06,
+        0.0017931524198502302,
+        0.06072453781962395,
+        5.08921232267312e-07,
+        1.4666188974388206e-07,
+        0.0004305258917156607,
+        2.2676824301015586e-05,
+        2.1191496557548817e-07,
+        6.216012843651697e-05,
+        2.5975015887524933e-05,
+        0.00015128128870856017,
+        0.0013129472499713302,
+        5.997490370646119e-05,
+        0.0006518524023704231,
+        0.10550245642662048,
+        0.8272584080696106
+      ]
+    },
+    "sensors04/42/temporal/transformer": {
+      "file": "weights/sensors04/42/temporal/transformer.safetensors",
+      "sha256": "6c28f7d31b806e41b1cdbf02768487eb3e80a0972a7bf4bf747e22113c14384e",
+      "bytes": 628776,
+      "task": "temporal",
+      "kind": "transformer",
+      "source": "Crop",
+      "seed": 42,
+      "parent": "sensors02/temporal/transformer",
+      "epoch": 13,
+      "shape": [
+        1,
+        46
+      ],
+      "labels": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16",
+        "17",
+        "18",
+        "19",
+        "20",
+        "21",
+        "22",
+        "23",
+        "24"
+      ],
+      "mean": [
+        0.44846898317337036
+      ],
+      "std": [
+        0.22062130272388458
+      ],
+      "activation": "softmax",
+      "test": {
+        "accuracy": 0.7088095238095238,
+        "macro_f1": 0.7032157149328292
+      },
+      "zero_input_scores": [
+        0.0007373184780590236,
+        1.5936942872940563e-05,
+        0.0012873936211690307,
+        0.09339413046836853,
+        0.0009300947422161698,
+        6.228602433111519e-05,
+        0.0008354148594662547,
+        0.00013177553773857653,
+        2.375485564698465e-05,
+        0.0005139143322594464,
+        0.03343967720866203,
+        4.000842454843223e-05,
+        0.0008361637010239065,
+        1.9846636860165745e-05,
+        6.64897306705825e-05,
+        7.955115870572627e-05,
+        0.00019336822151672095,
+        0.00016280550335068256,
+        3.707387077156454e-05,
+        1.720150248729624e-05,
+        0.002378363162279129,
+        0.08881381154060364,
+        0.6962206363677979,
+        0.07976288348436356
+      ]
+    },
+    "sensors04/42/thermal/cnn": {
+      "file": "weights/sensors04/42/thermal/cnn.safetensors",
+      "sha256": "3a213d242b4700dd90d377f2599281fa1d184a392bc0c8a308ef162a4c1dceee",
+      "bytes": 1019640,
+      "task": "thermal",
+      "kind": "cnn",
+      "source": "HIT-UAV",
+      "seed": 42,
+      "parent": "sensors02/thermal/cnn",
+      "epoch": 9,
+      "shape": [
+        1,
+        256,
+        320
+      ],
+      "labels": [
+        "Person",
+        "Car",
+        "Bicycle",
+        "OtherVehicle"
+      ],
+      "mean": [
+        126.4403305053711
+      ],
+      "std": [
+        40.80984878540039
+      ],
+      "activation": "sigmoid",
+      "test": {
+        "macro_ap": 0.8129044465109434
+      },
+      "zero_input_scores": [
+        0.935174286365509,
+        0.16602924466133118,
+        0.014488293789327145,
+        0.00012146357767051086
+      ]
+    },
+    "sensors04/42/thermal/dilated": {
+      "file": "weights/sensors04/42/thermal/dilated.safetensors",
+      "sha256": "2b735b1460e62d4847f90b06dceef9e1720fd3770dd4ee29bf7ed90e7c4bbaf1",
+      "bytes": 1019640,
+      "task": "thermal",
+      "kind": "dilated",
+      "source": "HIT-UAV",
+      "seed": 42,
+      "parent": "sensors02/thermal/dilated",
+      "epoch": 1,
+      "shape": [
+        1,
+        256,
+        320
+      ],
+      "labels": [
+        "Person",
+        "Car",
+        "Bicycle",
+        "OtherVehicle"
+      ],
+      "mean": [
+        126.4403305053711
+      ],
+      "std": [
+        40.80984878540039
+      ],
+      "activation": "sigmoid",
+      "test": {
+        "macro_ap": 0.8212353965076504
+      },
+      "zero_input_scores": [
+        0.5612000226974487,
+        0.45473942160606384,
+        0.003423071699216962,
+        0.0012948538642376661
+      ]
+    },
+    "sensors04/42/thermal/residual": {
+      "file": "weights/sensors04/42/thermal/residual.safetensors",
+      "sha256": "80f9faa7c3475ca0013d2a080d01d49290e49ca1d6e69bf1a44f7d92b096e4ba",
+      "bytes": 1019640,
+      "task": "thermal",
+      "kind": "residual",
+      "source": "HIT-UAV",
+      "seed": 42,
+      "parent": "sensors02/thermal/residual",
+      "epoch": 14,
+      "shape": [
+        1,
+        256,
+        320
+      ],
+      "labels": [
+        "Person",
+        "Car",
+        "Bicycle",
+        "OtherVehicle"
+      ],
+      "mean": [
+        126.4403305053711
+      ],
+      "std": [
+        40.80984878540039
+      ],
+      "activation": "sigmoid",
+      "test": {
+        "macro_ap": 0.7942751988526537
+      },
+      "zero_input_scores": [
+        0.9995176792144775,
+        0.0017412075540050864,
+        0.561357319355011,
+        0.006337576080113649
+      ]
+    },
+    "sensors68/137/crop/transformer": {
+      "file": "weights/sensors68/137/crop/transformer.safetensors",
+      "sha256": "381877c1a2d879892dce6547873a1c9531e9ea442978e545e4da728e3ba70899",
+      "bytes": 628776,
+      "task": "temporal",
+      "kind": "transformer",
+      "source": "Crop",
+      "seed": 137,
+      "parent": null,
+      "epoch": 16,
+      "shape": [
+        1,
+        46
+      ],
+      "labels": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16",
+        "17",
+        "18",
+        "19",
+        "20",
+        "21",
+        "22",
+        "23",
+        "24"
+      ],
+      "mean": [
+        0.4602973461151123
+      ],
+      "std": [
+        0.2115050107240677
+      ],
+      "activation": "softmax",
+      "test": {
+        "accuracy": 0.6081290722928948,
+        "macro_f1": 0.57716439655494
+      },
+      "zero_input_scores": [
+        4.2855859646806493e-05,
+        7.439839100698009e-05,
+        0.012643987312912941,
+        0.2501189112663269,
+        0.002359706209972501,
+        0.00013083562953397632,
+        0.0008680294849909842,
+        0.0004373147094156593,
+        8.41498767840676e-05,
+        0.00026234477991238236,
+        0.00012585506192408502,
+        0.00031779930577613413,
+        0.00025978824123740196,
+        6.690993905067444e-05,
+        3.0738545319763944e-05,
+        0.00026710890233516693,
+        4.370736860437319e-05,
+        0.0005529148620553315,
+        7.206587179098278e-05,
+        0.00016248304746113718,
+        0.0007952901651151478,
+        0.6991962790489197,
+        0.015396847389638424,
+        0.015689682215452194
+      ]
+    },
+    "sensors68/137/sar/residual": {
+      "file": "weights/sensors68/137/sar/residual.safetensors",
+      "sha256": "a60c2f6ae521bfe5c4cfa2d1b739626a2b203b3ce8cc3be438ee8d3ed88b212f",
+      "bytes": 1024368,
+      "task": "sar",
+      "kind": "residual",
+      "source": "EuroSAT-SAR",
+      "seed": 137,
+      "parent": null,
+      "epoch": 7,
+      "shape": [
+        2,
+        64,
+        64
+      ],
+      "labels": [
+        "AnnualCrop",
+        "Forest",
+        "HerbaceousVegetation",
+        "Highway",
+        "Industrial",
+        "Pasture",
+        "PermanentCrop",
+        "Residential",
+        "River",
+        "SeaLake"
+      ],
+      "mean": [
+        -11.23695182800293,
+        -18.04681968688965
+      ],
+      "std": [
+        5.5638275146484375,
+        5.6348652839660645
+      ],
+      "activation": "softmax",
+      "test": {
+        "accuracy": 0.747037037037037,
+        "macro_f1": 0.6874072519118333
+      },
+      "zero_input_scores": [
+        9.480246262683067e-06,
+        3.161682980135083e-05,
+        4.357699799584225e-05,
+        0.0028004564810544252,
+        0.27329882979393005,
+        4.144476042711176e-05,
+        5.637508365907706e-05,
+        0.7235495448112488,
+        0.00010724199819378555,
+        6.136247247923166e-05
+      ]
+    },
+    "sensors68/2026/crop/transformer": {
+      "file": "weights/sensors68/2026/crop/transformer.safetensors",
+      "sha256": "6d6ef1696093c090c5014d67a4d90ad8fd42290d7ffe68834391c6efa498273b",
+      "bytes": 628776,
+      "task": "temporal",
+      "kind": "transformer",
+      "source": "Crop",
+      "seed": 2026,
+      "parent": null,
+      "epoch": 14,
+      "shape": [
+        1,
+        46
+      ],
+      "labels": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16",
+        "17",
+        "18",
+        "19",
+        "20",
+        "21",
+        "22",
+        "23",
+        "24"
+      ],
+      "mean": [
+        0.4602973461151123
+      ],
+      "std": [
+        0.2115050107240677
+      ],
+      "activation": "softmax",
+      "test": {
+        "accuracy": 0.6134036611852312,
+        "macro_f1": 0.575348468352711
+      },
+      "zero_input_scores": [
+        0.0002649196540005505,
+        0.00011474210623418912,
+        0.012687521055340767,
+        0.1354757845401764,
+        0.0020153948571532965,
+        0.00017748451500665396,
+        0.0002592960372567177,
+        0.00017009435396175832,
+        0.00016235052316915244,
+        0.00010438842582516372,
+        0.00023168983170762658,
+        0.0002405113773420453,
+        0.006042132619768381,
+        6.660254439339042e-05,
+        0.00016349625366274267,
+        0.0030890905763953924,
+        0.021677890792489052,
+        0.0010279268026351929,
+        0.0003515671705827117,
+        2.9979690225445665e-05,
+        9.577941818861291e-05,
+        0.6548629403114319,
+        0.03221851959824562,
+        0.12846991419792175
+      ]
+    },
+    "sensors68/2026/sar/residual": {
+      "file": "weights/sensors68/2026/sar/residual.safetensors",
+      "sha256": "d1d97a20d487e55cba3ecc1238ef89b1b9de1f575568aacb2f7dd50caed96a4c",
+      "bytes": 1024368,
+      "task": "sar",
+      "kind": "residual",
+      "source": "EuroSAT-SAR",
+      "seed": 2026,
+      "parent": null,
+      "epoch": 8,
+      "shape": [
+        2,
+        64,
+        64
+      ],
+      "labels": [
+        "AnnualCrop",
+        "Forest",
+        "HerbaceousVegetation",
+        "Highway",
+        "Industrial",
+        "Pasture",
+        "PermanentCrop",
+        "Residential",
+        "River",
+        "SeaLake"
+      ],
+      "mean": [
+        -11.23695182800293,
+        -18.04681968688965
+      ],
+      "std": [
+        5.5638275146484375,
+        5.6348652839660645
+      ],
+      "activation": "softmax",
+      "test": {
+        "accuracy": 0.747037037037037,
+        "macro_f1": 0.689599004352694
+      },
+      "zero_input_scores": [
+        0.003383244387805462,
+        0.7476661205291748,
+        0.009021146222949028,
+        0.013928361237049103,
+        0.013388286344707012,
+        0.0004664457810577005,
+        0.005877512972801924,
+        0.20620165765285492,
+        4.149863525526598e-05,
+        2.5759469281183556e-05
+      ]
+    },
+    "sensors68/42/crop/transformer": {
+      "file": "weights/sensors68/42/crop/transformer.safetensors",
+      "sha256": "219a6044203cbc3eb5d78874b2d449c918eb200311bc076e85b311c4e107522f",
+      "bytes": 628776,
+      "task": "temporal",
+      "kind": "transformer",
+      "source": "Crop",
+      "seed": 42,
+      "parent": null,
+      "epoch": 15,
+      "shape": [
+        1,
+        46
+      ],
+      "labels": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16",
+        "17",
+        "18",
+        "19",
+        "20",
+        "21",
+        "22",
+        "23",
+        "24"
+      ],
+      "mean": [
+        0.4602973461151123
+      ],
+      "std": [
+        0.2115050107240677
+      ],
+      "activation": "softmax",
+      "test": {
+        "accuracy": 0.6086720446788706,
+        "macro_f1": 0.5767279643884055
+      },
+      "zero_input_scores": [
+        0.0008713212446309626,
+        0.0004354194679763168,
+        0.005471646785736084,
+        0.10642953962087631,
+        0.0017615966498851776,
+        7.765638292767107e-05,
+        0.001273182686418295,
+        0.0001317307323915884,
+        6.518687587231398e-05,
+        0.0003831737267319113,
+        0.005888430867344141,
+        0.00011461260146461427,
+        0.009497515857219696,
+        0.00015945470659062266,
+        0.0001626893354114145,
+        0.004967046901583672,
+        0.011817076243460178,
+        0.0002646608045324683,
+        3.623438169597648e-05,
+        5.353368760552257e-05,
+        0.0002739368355832994,
+        0.061349086463451385,
+        0.1339476853609085,
+        0.654567539691925
+      ]
+    },
+    "sensors68/42/sar/residual": {
+      "file": "weights/sensors68/42/sar/residual.safetensors",
+      "sha256": "d8f97c610ac3ad31d7b9b1aed8e2f0f312d06e635ef8bf0ab9e4615ad5331eb7",
+      "bytes": 1024368,
+      "task": "sar",
+      "kind": "residual",
+      "source": "EuroSAT-SAR",
+      "seed": 42,
+      "parent": null,
+      "epoch": 9,
+      "shape": [
+        2,
+        64,
+        64
+      ],
+      "labels": [
+        "AnnualCrop",
+        "Forest",
+        "HerbaceousVegetation",
+        "Highway",
+        "Industrial",
+        "Pasture",
+        "PermanentCrop",
+        "Residential",
+        "River",
+        "SeaLake"
+      ],
+      "mean": [
+        -11.23695182800293,
+        -18.04681968688965
+      ],
+      "std": [
+        5.5638275146484375,
+        5.6348652839660645
+      ],
+      "activation": "softmax",
+      "test": {
+        "accuracy": 0.7459259259259259,
+        "macro_f1": 0.6880709312068427
+      },
+      "zero_input_scores": [
+        0.07268881052732468,
+        0.030324729159474373,
+        0.005556116346269846,
+        0.06577617675065994,
+        0.013656970113515854,
+        0.0018710637232288718,
+        0.004622367676347494,
+        0.8050251007080078,
+        0.00046069134259596467,
+        1.801673170120921e-05
+      ]
+    }
+  }
+}
