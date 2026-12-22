@@ -26,6 +26,13 @@ Read the [Sensors04 report](docs/KAGGLE_RESULTS_SENSORS04.md) and
 outputs to [CPU preparation](notebooks/kaggle_sensors06_08_prepare.ipynb), then
 attach the prepared bank to the [dual-T4 queue](notebooks/kaggle_sensors06_08_queue.ipynb).
 
+## Maps23 results and Maps04
+
+The [Maps23 report](docs/COLAB_RESULTS_MAPS23.md) compares detection and
+segmentation with Maps01. [Maps04](docs/MAPS04.md) continues the detector
+and land model using the existing Drive cache. Run [CPU preparation](https://colab.research.google.com/github/hackerlearnone-netizen/OpenAerialAI/blob/main/notebooks/maps04_prepare.ipynb)
+before the [L4 or A100 queue](https://colab.research.google.com/github/hackerlearnone-netizen/OpenAerialAI/blob/main/notebooks/maps04_queue.ipynb).
+
 ## Maps01 results and Maps02 through Maps03
 
 Read the [Maps01 measurements](docs/COLAB_RESULTS_MAPS01.md) and the

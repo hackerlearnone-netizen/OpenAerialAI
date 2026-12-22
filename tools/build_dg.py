@@ -41,12 +41,13 @@ PAUSABLE = """    # Use a separate process group so a single cell interrupt can 
 """
 
 
-def build(train, *, hl=False, arena=False, maps=False, maps23=False, sensors=False, champions=False):
+def build(train, *, hl=False, arena=False, maps=False, maps23=False, maps04=False, sensors=False, champions=False):
+    maps23 = maps23 or maps04
     maps = maps or maps23
     hl = hl or arena or maps or sensors or champions
     series = "champions" if champions else "sensors" if sensors else "maps" if maps else "arena" if arena else "H-L" if hl else "D-G"
     if maps23:
-        series = "maps23"
+        series = "maps04" if maps04 else "maps23"
     job = series if train else "prepare"
     action = series if train else "prepare-" + series
     intro = f"""# OpenAerialAI · {"D → E → F → G on one L4" if train else "CPU preparation for D through G"}
@@ -162,6 +163,13 @@ expected={action!r}
         args = args.replace("maps-v1", "maps23-v1").replace("min(150,", "min(240,")
         if not train:
             args += '    run_dir = root/"maps23-v1"/"data"\n'
+    if maps04:
+        intro = (intro.replace("Maps02 then Maps03", "Maps04 detection then land mapping")
+                 .replace("Maps23", "Maps04").replace("MAPS23.md", "MAPS04.md")
+                 .replace("original Maps01 Drive run and data", "Maps01 data and completed Maps23 run and data"))
+        settings = settings.replace("maps23", "maps04")
+        ready = ready.replace("maps23", "maps04")
+        args = args.replace("maps23", "maps04")
     if champions:
         intro = (
             intro.replace("H → I → J → K → L", "Router V2 → Champions")
@@ -222,6 +230,8 @@ run(**a)
             if champions
             else ("hl", "arena", "sensors")
             if sensors
+            else ("hl", "arena", "maps", "maps23", "maps04")
+            if maps04
             else ("hl", "arena", "maps", "maps23")
             if maps23
             else ("hl", "arena", "maps")
@@ -237,6 +247,8 @@ run(**a)
             "from openaerialai_studies import run",
             "from champions import run"
             if champions
+            else "from maps04 import run"
+            if maps04
             else "from maps23 import run"
             if maps23
             else "from maps import run"
