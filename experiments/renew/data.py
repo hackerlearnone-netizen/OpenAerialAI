@@ -44,14 +44,20 @@ CHECKSUMS = {
 }
 
 
-def fetch(cache, task, name, deadline):
-    record = RECORDS[task]
+def fetch(cache, task, name, deadline, *, record=None, expected=None):
+    record = record or RECORDS[task]
     key = Path(name).name
     dest = cache / key
     receipt = cache / (key + ".json")
-    if dest.exists() and receipt.exists() and digest(dest) == load(receipt)["sha256"]:
+    if (
+        dest.exists()
+        and receipt.exists()
+        and load(receipt)["record"] == record
+        and load(receipt)["md5"] == (expected or CHECKSUMS[name])
+        and digest(dest) == load(receipt)["sha256"]
+    ):
         return dest
-    expected = CHECKSUMS[name]
+    expected = expected or CHECKSUMS[name]
     partial = dest.with_suffix(".part")
     urls = [
         f"https://zenodo.org/records/{record}/files/{name}?download=1",
