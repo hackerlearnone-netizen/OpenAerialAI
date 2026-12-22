@@ -186,7 +186,7 @@ def parcels(x, policy, predict):
     return execute(policy, refs, get, len(x))
 
 
-def run(streams, policy, predict, workers=1):
+def run(streams, policy, predict, workers=1, *, parcel_fn=parcels, version='v7'):
     plans = v6.prepare(streams)
     if not 1 <= workers <= len(v6.PROTOCOLS):
         raise ValueError("Invalid worker count")
@@ -214,7 +214,7 @@ def run(streams, policy, predict, workers=1):
         if task != "multi":
             return dict(v6.evaluate(plans[task], catalog, predict, 3, 0.75), policy="v6")
         _, x, ids = plans[task]
-        scores, alpha, trace = parcels(x, policy, predict)
+        scores, alpha, trace = parcel_fn(x, policy, predict)
         rows = {}
         for i, key in enumerate(ids):
             p = scores[i]
@@ -222,7 +222,7 @@ def run(streams, policy, predict, workers=1):
             rows[key] = dict(scores=p.tolist(), accepted=accepted, experts=trace[i],
                              label=LABELS[p.argmax()] if accepted else None,
                              second_family_share=float(alpha[i]))
-        return dict(source="BreizhCrops", policy="v7", labels=LABELS, primary=policy["first"], rows=rows)
+        return dict(source="BreizhCrops", policy=version, labels=LABELS, primary=policy["first"], rows=rows)
 
     with ThreadPoolExecutor(max_workers=workers) as pool:
         return dict(experimental=True, paired_inputs=len(paired),
