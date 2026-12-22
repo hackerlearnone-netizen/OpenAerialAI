@@ -4,6 +4,8 @@ Founded and led by **Yehuda Rubin (יהודה רובין)** ([public attribution
 
 ## Sensor benchmarks
 
+[Vision4b and Sensors09 measured results](docs/KAGGLE_RESULTS_VISION4_SENSORS09.md) cover retrieval, vehicle tracking and thermal transfer. The [Vision5–9 Kaggle guide](docs/VISION59.md) describes AID search, cross-camera VeRi retrieval, interrupted tracks, LLVIP evaluation and the full-frame pilot.
+
 [Sensors14–17 results](docs/KAGGLE_RESULTS_SENSORS14_17.md) cover geographic transfer, unfamiliar sensors and Router V4 coverage. [Sensors18–22](docs/SENSORS1822.md) adds nine-class crop studies, PAN adaptation, LiDAR diagnostics, radar water masks, Salinas and Router V5. See the [model registry](docs/MODEL_REGISTRY.md) for historical references and private checkpoint loading.
 
 [Vision4 on Kaggle](docs/VISION4.md) evaluates visual search, vehicle tracking and within-video vehicle re-identification. The private CPU and dual-T4 notebooks include three experts per family, saved retrieval indexes and resumable training.

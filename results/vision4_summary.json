@@ -1,0 +1,213 @@
+{
+  "tasks": {
+    "search": {
+      "avg": {
+        "test": {
+          "mAP": 0.9310550689697266,
+          "rank1": 0.9571428298950195,
+          "rank5": 0.9857142567634583,
+          "queries": 210,
+          "gallery": 210
+        },
+        "epoch": 4,
+        "score": 0.9397959113121033,
+        "prediction": "index.safetensors",
+        "sha": "21c75db5e6146cfc8ecda1d25e23b68285fa5a6ad1cb08005d782a37399e8506"
+      },
+      "dual": {
+        "test": {
+          "mAP": 0.9279327392578125,
+          "rank1": 0.9571428298950195,
+          "rank5": 0.9857142567634583,
+          "queries": 210,
+          "gallery": 210
+        },
+        "epoch": 6,
+        "score": 0.9250361919403076,
+        "prediction": "index.safetensors",
+        "sha": "e3af3c85399164f20a6e12c6557197dadf255dbb478b1b0b826048d74dc26d63"
+      },
+      "gem": {
+        "test": {
+          "mAP": 0.9293383359909058,
+          "rank1": 0.9666666388511658,
+          "rank5": 0.976190447807312,
+          "queries": 210,
+          "gallery": 210
+        },
+        "epoch": 6,
+        "score": 0.9263817071914673,
+        "prediction": "index.safetensors",
+        "sha": "ee698f6ba5bff1105a1c7dcb37b826f8e92c4fd7aa419fa3168693c089d275b6"
+      },
+      "selected": "avg"
+    },
+    "reid": {
+      "gem": {
+        "test": {
+          "mAP": 0.5106930732727051,
+          "rank1": 0.6911764740943909,
+          "rank5": 0.8860294222831726,
+          "queries": 272,
+          "gallery": 816
+        },
+        "epoch": 6,
+        "score": 0.407201886177063,
+        "prediction": "index.safetensors",
+        "sha": "6d76d8be4901ac7746f412c1e20825a4920f0ba98659f94e33dbc07fe2cc88b8"
+      },
+      "avg": {
+        "test": {
+          "mAP": 0.5030097961425781,
+          "rank1": 0.6875,
+          "rank5": 0.8676470518112183,
+          "queries": 272,
+          "gallery": 816
+        },
+        "epoch": 6,
+        "score": 0.41318732500076294,
+        "prediction": "index.safetensors",
+        "sha": "7cc8e4f58f2935b32656382ac679b3fe8c5e46d7ec5a746cae3e39dc49fc35b2"
+      },
+      "dual": {
+        "test": {
+          "mAP": 0.519011914730072,
+          "rank1": 0.7058823704719543,
+          "rank5": 0.8676470518112183,
+          "queries": 272,
+          "gallery": 816
+        },
+        "epoch": 6,
+        "score": 0.44911420345306396,
+        "prediction": "index.safetensors",
+        "sha": "adbc010597be6869120381f258dd21630df73794473873093931d325a5442e96"
+      },
+      "selected": "dual"
+    },
+    "tracking": {
+      "appearance": {
+        "test": {
+          "IDF1": 0.2672470218615002,
+          "IDPrecision": 0.2602128608756612,
+          "IDRecall": 0.2746720484359233,
+          "truth": 14865,
+          "detections": 15691
+        },
+        "epoch": 5,
+        "score": 0.2180293501048218,
+        "prediction": "tracks.json",
+        "sha": "40ebb65195f8b06188521f033f9f7e6715382a034f93462470536441ea4ff17c"
+      },
+      "motion": {
+        "test": {
+          "IDF1": 0.6450451629794476,
+          "IDPrecision": 0.6280670448027532,
+          "IDRecall": 0.6629667003027245,
+          "truth": 14865,
+          "detections": 15691
+        },
+        "epoch": 1,
+        "score": 0.40461215932914046,
+        "prediction": "tracks.json",
+        "sha": "7b700fbf36082328b0f678f690ab27e753fbb9c4688ff2c8216d79f5b9c322f2"
+      },
+      "hybrid": {
+        "test": {
+          "IDF1": 0.6419688440895405,
+          "IDPrecision": 0.6250716971512332,
+          "IDRecall": 0.6598049108644467,
+          "truth": 14865,
+          "detections": 15691
+        },
+        "epoch": 1,
+        "score": 0.40461215932914046,
+        "prediction": "tracks.json",
+        "sha": "5e418a300d8a4d6d66b363f452bf06e67c04847c15fc2fdc8f82f9bfdc878695"
+      },
+      "selected": "motion"
+    }
+  },
+  "weights": {
+    "search/avg/best.safetensors": "ae27280577cd3399d1a6360edacda9f0469cf94d84727e58e4e647c1651d8cd0",
+    "search/avg/epoch-01.safetensors": "9c9d6e1f6c15f90f28246d6147e58bcbcf371a577d93585fcee854451a669eef",
+    "search/avg/epoch-02.safetensors": "d6e7c8ad63b343ae10fe1fb1879a559c975cd73996f165189f108e6edf7b9688",
+    "search/avg/epoch-03.safetensors": "395a148b45b4c18f49cf0f7e611e0e1bf68db119ea22a6586b9486afbf6cd005",
+    "search/avg/epoch-04.safetensors": "ae27280577cd3399d1a6360edacda9f0469cf94d84727e58e4e647c1651d8cd0",
+    "search/avg/epoch-05.safetensors": "e85aa6351da2d9364c5250e80740a55ce9bb5bd04caddc29e2b2f5eac3cbb4c8",
+    "search/avg/epoch-06.safetensors": "c07a0557a269c6a617ce51f19e7d402b0126cd59544c55f8baeb23c011cf0c61",
+    "reid/gem/best.safetensors": "2b41105d15cf8b1db6e481f7149c17d354858eacd7d6158f014ae3e8821d9394",
+    "reid/gem/epoch-01.safetensors": "49229981958c3f501679651e3e847fb23a9659e7b7ab052dcc6cb6de96fcc552",
+    "reid/gem/epoch-02.safetensors": "4d7707f799bb31e1f9afca200bd4192c027d0772860d33a13dfd4a263e4e13b0",
+    "reid/gem/epoch-03.safetensors": "562877db9acd43b1bc6be79ece91f631eb0f8e756541b253eaf5cd40bd11a093",
+    "reid/gem/epoch-04.safetensors": "6fef88bb2519e0e29f6f19f32b87f71217177073230f767255f95725dafcdb56",
+    "reid/gem/epoch-05.safetensors": "0f2906217d25cbf86d1516b9c2ed1f1e174177400c6c706d4be64d40a698efd7",
+    "reid/gem/epoch-06.safetensors": "2b41105d15cf8b1db6e481f7149c17d354858eacd7d6158f014ae3e8821d9394",
+    "tracking/appearance/best.safetensors": "0f33373c798b580a0f3d74a06581464f497e0c51709e768427cab5336e26da35",
+    "tracking/appearance/epoch-01.safetensors": "eb0174efcd546aa0ccb110ed4bb8d029470686764521213ee90fc71ef085d799",
+    "tracking/appearance/epoch-02.safetensors": "a5832e3147a60a2a7ffcb15c0c4cf2b98bba40e911e80233dc39a1dce94d5d5c",
+    "tracking/appearance/epoch-03.safetensors": "552cb7d1a1977bd3a45ccd9a6cc69a5687396ad4f451ef8b5fcacfdf61638056",
+    "tracking/appearance/epoch-04.safetensors": "828c3c7740fee3aced80e829dd95001bad6fea8dda54c31392105064de0e0d2d",
+    "tracking/appearance/epoch-05.safetensors": "0f33373c798b580a0f3d74a06581464f497e0c51709e768427cab5336e26da35",
+    "tracking/appearance/epoch-06.safetensors": "435a04e5e19486858688e3fcd9a6c5ca4c261338415962a079dfe0daf09b0544",
+    "search/dual/best.safetensors": "8722cb8afda12879e88275915ac54f492f5437fa1a0db34ec981944cfc3c1a8c",
+    "search/dual/epoch-01.safetensors": "6dd6144751cd9ac025e95e3df2c68d66a1af6a9affe072f461de37604b9ab991",
+    "search/dual/epoch-02.safetensors": "12e1f4aac557df3c7d23164c3392e6b79469969077bb4a454d396ca89fcfdfaa",
+    "search/dual/epoch-03.safetensors": "68c42f910fccb822d02f415b17f6c7315a267ef0eae4494b308c4cbb59484ceb",
+    "search/dual/epoch-04.safetensors": "ba461c7c017764ac8c4605be66225b75d0c278a654ed8a47291d548c7b17db98",
+    "search/dual/epoch-05.safetensors": "c9b7b378dfe4bd88724040cf863c6c412b7778712962bfe75f59d858447735bb",
+    "search/dual/epoch-06.safetensors": "8722cb8afda12879e88275915ac54f492f5437fa1a0db34ec981944cfc3c1a8c",
+    "tracking/motion/best.safetensors": "7eefd18329d80e81490214aada7a3d270a7e0176de29f5351278465c6edd947c",
+    "tracking/motion/epoch-01.safetensors": "7eefd18329d80e81490214aada7a3d270a7e0176de29f5351278465c6edd947c",
+    "tracking/motion/epoch-02.safetensors": "5b27e73c0ffbcec025627959199f0dfba6c7663ab9dea68cf22d6050db438d1e",
+    "tracking/motion/epoch-03.safetensors": "de46c24612841f9f84eb7cf3d6134a38fe82a228bff1d8ae1abf8ddc698baa84",
+    "tracking/motion/epoch-04.safetensors": "78334c7004f0b26e57233e8be80978b07bce704fe3e8b9067bb56ee03e3abf22",
+    "tracking/motion/epoch-05.safetensors": "e5e5dcc15a292110de76748f81296e00547dcccce935deef519e45662639c371",
+    "tracking/motion/epoch-06.safetensors": "7cbf39a2880bfa87a3efee80022b39c4b9124af6328bcdbf02ab7aaec6c9750c",
+    "reid/avg/best.safetensors": "d32c6bb22bef6c2a048ee8408da9ef6df8db8ebedd6eb56adaee5e69f1831dae",
+    "reid/avg/epoch-01.safetensors": "75ba5bba70dc9c7526c04081f5b310e30fc17d91d7983c848597db05ea9b0769",
+    "reid/avg/epoch-02.safetensors": "acaf7ac6146bd0ff41754b64704e2bcb69ef5e501b0ccf6dfc15f9e4da383eb6",
+    "reid/avg/epoch-03.safetensors": "68f5df15d67df265289ab88ca24d5c1ab6735da9ae68bf9253994ce5ef7368ff",
+    "reid/avg/epoch-04.safetensors": "5bdd9ea1e4ba5d1fc3784fa2cd3b2c90b8a8388a3a8f2b1eb3e1aca4bb5264fd",
+    "reid/avg/epoch-05.safetensors": "eb7f873b6c4e81571cd3de92ee8aab72f1ab7421d816ec292b4d6bb92d87dafe",
+    "reid/avg/epoch-06.safetensors": "d32c6bb22bef6c2a048ee8408da9ef6df8db8ebedd6eb56adaee5e69f1831dae",
+    "tracking/hybrid/best.safetensors": "d0accf96fb3a2bd4f2b7f68d196740b4c3bc0846ffe4fb6b2e765ff4d4586759",
+    "tracking/hybrid/epoch-01.safetensors": "d0accf96fb3a2bd4f2b7f68d196740b4c3bc0846ffe4fb6b2e765ff4d4586759",
+    "tracking/hybrid/epoch-02.safetensors": "360e544e3b6d7c4e34902ebcc6f8ca35d1219761d641ff39d8ddcbf86f208857",
+    "tracking/hybrid/epoch-03.safetensors": "d74faf002fbdec1d417bed01b7d3ff9284f87af8f48b4d13b78a8ce74d8260e7",
+    "tracking/hybrid/epoch-04.safetensors": "53d58ec1dc6948c80da354b0e9ab4d700b6c143912204da7daa3abbdbff329fd",
+    "tracking/hybrid/epoch-05.safetensors": "98e17b3c45dce93218c49845584afa6fad553b06d2817e78deba98734f093ff0",
+    "tracking/hybrid/epoch-06.safetensors": "850ba3ed95babd0cc222af74a08e8563e292c94a2b1b6ad2805ce950c17219a8",
+    "search/gem/best.safetensors": "5f377d1c1d408eec5eb67acdb2c14cafc3f6e5dd45d46a8c1cd9b524ca53550a",
+    "search/gem/epoch-01.safetensors": "462b7955fcfb6a3019768d2c76b8be167edba1673f620109e1dbb8b589ab6901",
+    "search/gem/epoch-02.safetensors": "9425423286ffbf1304e8c2d792f3cd12f7a492d1629a9548110c7687a6ec35dc",
+    "search/gem/epoch-03.safetensors": "3931f51d1f94156f726515329a269fa975fd05d6dc433c8783159f732ca9f084",
+    "search/gem/epoch-04.safetensors": "bdccc1e5c4b84d41c8db53fb0a6e4167fd0da5f5099371915afdf2e503591460",
+    "search/gem/epoch-05.safetensors": "58f5b6322bd35d3edc6abb675c0c83fd071623d1b5b784245660b4c313364e33",
+    "search/gem/epoch-06.safetensors": "5f377d1c1d408eec5eb67acdb2c14cafc3f6e5dd45d46a8c1cd9b524ca53550a",
+    "reid/dual/best.safetensors": "3f2f1842548471d52bc2f5d4b34c79a372fd95d77d9b26d52e515b93bb9aa8e3",
+    "reid/dual/epoch-01.safetensors": "770472d1731b36cfabdcd4678532e0cb6284dd3a2c2d9be83d92b9f3bfb5a696",
+    "reid/dual/epoch-02.safetensors": "96732a38b96f8a1146e8348a500bf428d8d3badf62f0ba336ca55e4637922bd3",
+    "reid/dual/epoch-03.safetensors": "9c6d0c04e7d5d9515d10e1df045d8e8f0de8b1b1984d0e7dd44013b6b029ae03",
+    "reid/dual/epoch-04.safetensors": "f65a137c694e0848e579e9f7324bb0f65d1e9120e7c4d3e883c912358f7f6c61",
+    "reid/dual/epoch-05.safetensors": "84d4557364615e088268aa46c37dbee6e785cbfc55a0d92df38b589fd85fc7df",
+    "reid/dual/epoch-06.safetensors": "3f2f1842548471d52bc2f5d4b34c79a372fd95d77d9b26d52e515b93bb9aa8e3"
+  },
+  "lanes": [
+    {
+      "done": 5,
+      "total": 5,
+      "complete": true
+    },
+    {
+      "done": 4,
+      "total": 4,
+      "complete": true
+    }
+  ],
+  "cpu_sha": "29b182a07e17843f5e405a25fe06ab42dc674888406060428dc399e90e45fc69",
+  "support": {
+    "train": 362,
+    "validation": 179,
+    "test": 272
+  }
+}

@@ -1,0 +1,219 @@
+{
+  "tasks": {
+    "detection": {
+      "metric": "AP50",
+      "stats": {
+        "frcnn": {
+          "mean": 0.8112611266249021,
+          "sd": 0.0035865101103807863,
+          "change_vs_06": 0.00794078196168102
+        },
+        "router_v3": {
+          "mean": 0.8047173707527804,
+          "sd": 0.014909424977943482
+        },
+        "flir": {
+          "mean": 0.5362977631172741,
+          "sd": 0.012345196894873242
+        },
+        "router_flir": {
+          "mean": 0.5362977631172741
+        }
+      },
+      "runs": {
+        "42": {
+          "frcnn": {
+            "test": {
+              "AP50": 0.8071368042815104,
+              "per_class": {
+                "Person": 0.9043640241357788,
+                "Car": 0.9537899557011486,
+                "Bicycle": 0.8673660681454778,
+                "OtherVehicle": 0.5030271691436363
+              },
+              "flir": {
+                "AP50": 0.5321614461426512,
+                "per_class": {
+                  "Person": 0.5997954826481479,
+                  "Car": 0.7454730879137323,
+                  "Bicycle": 0.25121576786607314,
+                  "OtherVehicle": null
+                }
+              }
+            },
+            "ms": null,
+            "epoch": 3,
+            "validation": 0.6899842267204312,
+            "sha256": "a3c3f215fcc1bbcc02e055eed8743dd9c954ad7b3822642f82551d9760124cf0",
+            "predictions": "c456c640a9a15d07f21f535e3dfc502290e1ff5ef3678901303fc54342686256"
+          },
+          "router_v3": {
+            "sources": {
+              "hit": "parent",
+              "flir": "mixed"
+            },
+            "validation": {
+              "parent": {
+                "hit": 0.8161242076934222,
+                "flir": 0.05513846501819156
+              },
+              "mixed": {
+                "hit": 0.8061166090351233,
+                "flir": 0.5738518444057391
+              }
+            },
+            "test": {
+              "AP50": 0.7875055366651451,
+              "flir": {
+                "AP50": 0.5321614461426512,
+                "per_class": {
+                  "Person": 0.5997954826481479,
+                  "Car": 0.7454730879137323,
+                  "Bicycle": 0.25121576786607314,
+                  "OtherVehicle": null
+                }
+              }
+            }
+          }
+        },
+        "137": {
+          "frcnn": {
+            "test": {
+              "AP50": 0.8129984360185308,
+              "per_class": {
+                "Person": 0.8888788589495186,
+                "Car": 0.952835412404336,
+                "Bicycle": 0.8640525084453233,
+                "OtherVehicle": 0.5462269642749457
+              },
+              "flir": {
+                "AP50": 0.5265518601612345,
+                "per_class": {
+                  "Person": 0.5933890510835855,
+                  "Car": 0.7269032426071527,
+                  "Bicycle": 0.25936328679296516,
+                  "OtherVehicle": null
+                }
+              }
+            },
+            "ms": null,
+            "epoch": 3,
+            "validation": 0.7009697469532254,
+            "sha256": "3ee3285a15721bf4a4a61c31ce9f016880a29198921982b080102bf3f4da9fa2",
+            "predictions": "ffa8d10158a86abd98047a319eaac59c19eccae5013193c393b989d8cab95b07"
+          },
+          "router_v3": {
+            "sources": {
+              "hit": "mixed",
+              "flir": "mixed"
+            },
+            "validation": {
+              "parent": {
+                "hit": 0.8190717544166882,
+                "flir": 0.045563772307509985
+              },
+              "mixed": {
+                "hit": 0.8407450246893318,
+                "flir": 0.5611944692171192
+              }
+            },
+            "test": {
+              "AP50": 0.8129984360185308,
+              "flir": {
+                "AP50": 0.5265518601612345,
+                "per_class": {
+                  "Person": 0.5933890510835855,
+                  "Car": 0.7269032426071527,
+                  "Bicycle": 0.25936328679296516,
+                  "OtherVehicle": null
+                }
+              }
+            }
+          }
+        },
+        "2026": {
+          "frcnn": {
+            "test": {
+              "AP50": 0.8136481395746651,
+              "per_class": {
+                "Person": 0.9041902143896152,
+                "Car": 0.9563278311713292,
+                "Bicycle": 0.8623409803165589,
+                "OtherVehicle": 0.5317335324211568
+              },
+              "flir": {
+                "AP50": 0.5501799830479365,
+                "per_class": {
+                  "Person": 0.6431941263163078,
+                  "Car": 0.7417196937403265,
+                  "Bicycle": 0.26562612908717526,
+                  "OtherVehicle": null
+                }
+              }
+            },
+            "ms": null,
+            "epoch": 3,
+            "validation": 0.7014827139550732,
+            "sha256": "f80d6cedd73ab77894a8f19a9ade307305bdb95465211abcc147b8d3b13b8c70",
+            "predictions": "4726eda8df7b6fe3493cfd89e9f046a10adad1be5aed033a924d25824230abed"
+          },
+          "router_v3": {
+            "sources": {
+              "hit": "mixed",
+              "flir": "mixed"
+            },
+            "validation": {
+              "parent": {
+                "hit": 0.7973147183537223,
+                "flir": 0.04284039291032506
+              },
+              "mixed": {
+                "hit": 0.8115539080240386,
+                "flir": 0.5914115198861079
+              }
+            },
+            "test": {
+              "AP50": 0.8136481395746651,
+              "flir": {
+                "AP50": 0.5501799830479365,
+                "per_class": {
+                  "Person": 0.6431941263163078,
+                  "Car": 0.7417196937403265,
+                  "Bicycle": 0.26562612908717526,
+                  "OtherVehicle": null
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "weights": {
+    "42/detection/frcnn/best.safetensors": "a3c3f215fcc1bbcc02e055eed8743dd9c954ad7b3822642f82551d9760124cf0",
+    "42/detection/frcnn/epoch-01.safetensors": "98e06baf5bced6304896469641516f0426743f3874a82eed74c1c4ccd369fa46",
+    "42/detection/frcnn/epoch-02.safetensors": "10db114993b2cf13fa8369afd47d88fcd030fbbf67669d44e5f2b8068b992681",
+    "42/detection/frcnn/epoch-03.safetensors": "a3c3f215fcc1bbcc02e055eed8743dd9c954ad7b3822642f82551d9760124cf0",
+    "137/detection/frcnn/best.safetensors": "3ee3285a15721bf4a4a61c31ce9f016880a29198921982b080102bf3f4da9fa2",
+    "137/detection/frcnn/epoch-01.safetensors": "eb59ebfb79695401a8f74d89fbf31b1c3d1bdf8107b4e23d3c5de007253c44e5",
+    "137/detection/frcnn/epoch-02.safetensors": "1e6aea1a2845ac34a0e6544b197e3ea25ac7eb5a18d276ddb406e32510e06598",
+    "137/detection/frcnn/epoch-03.safetensors": "3ee3285a15721bf4a4a61c31ce9f016880a29198921982b080102bf3f4da9fa2",
+    "2026/detection/frcnn/best.safetensors": "f80d6cedd73ab77894a8f19a9ade307305bdb95465211abcc147b8d3b13b8c70",
+    "2026/detection/frcnn/epoch-01.safetensors": "333ca425cde1e45f7079e309e17837cce7aa0a36abb73619cd00cfe7667e7180",
+    "2026/detection/frcnn/epoch-02.safetensors": "4992296503bcf19fa9612b46f2fb9c09e97aa75ec52860c9d8d0aa62af72901e",
+    "2026/detection/frcnn/epoch-03.safetensors": "f80d6cedd73ab77894a8f19a9ade307305bdb95465211abcc147b8d3b13b8c70"
+  },
+  "lanes": [
+    {
+      "complete": true,
+      "done": 2,
+      "total": 2
+    },
+    {
+      "complete": true,
+      "done": 1,
+      "total": 1
+    }
+  ],
+  "cpu_sha": "43881876edeb5077da98db58dd6aaf142a9c9612b4c9ed7e71067c4c628e0dc3"
+}
