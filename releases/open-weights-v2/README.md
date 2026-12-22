@@ -1,6 +1,6 @@
 # OpenAerialAI Open Weights v2
 
-[Download ZIP](https://github.com/hackerlearnone-netizen/OpenAerialAI/releases/download/open-weights-v2/openaerialai-open-weights-v2.zip) · [SHA-256](https://github.com/hackerlearnone-netizen/OpenAerialAI/releases/download/open-weights-v2/openaerialai-open-weights-v2.zip.sha256) · [Model manifest](manifest.json) · [Attribution](NOTICE)
+**Preview.** The v2 weights are pending joint publication on GitHub and Hugging Face. [Download v1](https://github.com/hackerlearnone-netizen/OpenAerialAI/releases/tag/open-weights-v1) · [v2 manifest](manifest.json) · [Attribution](NOTICE)
 
 The named release ZIP contains **100 distinct safetensors files**. It retains the 42 v1 files byte for byte. There are 87 complete classifiers and 13 heads. Several checkpoints share architectures, parent weights and splits. The GitHub source snapshots omit weights.
 
@@ -71,4 +71,4 @@ Use argmax over softmax for single-label tasks. For thermal images use Pillow `i
 
 The six adapted MoCo networks are distributed under CC BY 4.0. The remaining 94 files and inference code are offered under Apache-2.0. Retain LICENSE, NOTICE, applicable credits and modification notices. The optional downloaded bases keep their own terms. [NOTICE](NOTICE) describes original authors, modifications, dataset licenses and links. Installation dependencies are separate. No imagery, point clouds, sequences, optimizer states or individual predictions from the evaluation sets are shipped.
 
-Suggested citation: Yehuda Rubin, OpenAerialAI Open Weights v2, 2026, https://github.com/hackerlearnone-netizen/OpenAerialAI/releases/tag/open-weights-v2. Include the model ID and SHA-256.
+Suggested citation after publication: Yehuda Rubin, OpenAerialAI Open Weights v2, 2026. Include the model ID and SHA-256.

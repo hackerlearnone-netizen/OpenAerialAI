@@ -2,9 +2,9 @@
 
 Founded and led by **Yehuda Rubin (יהודה רובין)** ([public attribution](AUTHORS.md)).
 
-## OpenAerialAI Open Weights v2
+## OpenAerialAI Open Weights v2 (preview)
 
-[Download v2](https://github.com/hackerlearnone-netizen/OpenAerialAI/releases/tag/open-weights-v2) · [CPU instructions](releases/open-weights-v2/README.md) · [100 file manifest](releases/open-weights-v2/manifest.json) · [Credits and terms](releases/open-weights-v2/NOTICE)
+Weights pending joint publication on GitHub and Hugging Face · [CPU instructions](releases/open-weights-v2/README.md) · [100 file manifest](releases/open-weights-v2/manifest.json) · [Credits and terms](releases/open-weights-v2/NOTICE)
 
 The v2 ZIP includes all 42 v1 files plus 58 additions across radar, crop time series, multispectral data and LiDAR. There are 87 complete models and 13 heads for separately downloadable encoders. Six adapted MoCo networks use CC BY 4.0. The other 94 files use Apache-2.0.
 
@@ -326,7 +326,7 @@ Python 3.11+ is sufficient; the offline package has no runtime dependencies. Mod
 
 ## Rights and provenance
 
-See the [weight release review](docs/WEIGHT_RELEASE.md) for decisions by dataset and model family, the [checkpoint table](results/weight_release_review.csv) for individual SHA-256 references, and the [Smart02 table](results/smart02_release_review.csv) for Colab benchmark rows. The v2 manifest identifies released files.
+See the [weight release review](docs/WEIGHT_RELEASE.md) for decisions by dataset and model family, the [checkpoint table](results/weight_release_review.csv) for individual SHA-256 references, and the [Smart02 table](results/smart02_release_review.csv) for Colab benchmark rows. The v1 manifest identifies the current public release. The v2 manifest describes the planned release.
 
 Our [dataset licensing policy](docs/DATA_GOVERNANCE.md#dataset-licensing-policy) reviews each source and release for the intended use. We check individual files only when a specific licensing concern calls for it.
 
