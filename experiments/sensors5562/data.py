@@ -19,6 +19,9 @@ from openaerialai.tracks.prepare import digest
 
 from .models import MENUS, NEW
 
+# Original 55–62 notebook. Only the flood conversion changed.
+PRE_FLOOD_FIX = "0960b0c2ef44c0672d5776e27d0485a1f501c128f2c10c36f45959c8c47bd048"
+
 TEST = ("brazil", "germany", "laos", "niger")
 ADAPT = (
     "greece_thessaly/1",
@@ -115,7 +118,10 @@ def floods(bank, cache, deadline):
                     ys.append(y)
                     labels.append(event)
                 if event not in labels:
-                    raise ValueError("No cloud-free pixels " + event)
+                    print("Skipping", part, event, "no common clear pixels", flush=True)
+            if not xs:
+                raise ValueError("No cloud-free pixels in flood split " + part)
+            print("Flood windows", part, len(xs), sorted(set(labels)), flush=True)
             old.save(
                 bank, "change-" + part, np.stack(xs).astype("float32") / 255, ys, labels
             )
@@ -284,10 +290,13 @@ def prepare(bank, source, deadline, tasks):
                 {"source": source, "files": {f: digest(bank / f) for f in files}},
             )
         state = load(marker)
-        if state["source"] != source:
+        reused = state["source"] == PRE_FLOOD_FIX and fn in (backbones, flight, points, world)
+        if state["source"] != source and not reused:
             raise ValueError("Changed code")
         for f in files:
             pin(bank / f, state["files"][f])
+        if reused:
+            print("Verified original", fn.__name__, flush=True)
     write(
         bank / "ready.json",
         {"source": source, "tasks": tasks, "private": True, "assets": assets},

@@ -67,6 +67,75 @@ def test_bundle():
     assert len(hashes) == 1
 
 
+def test_resume_before_floods(tmp_path, monkeypatch):
+    bank = tmp_path / "current/tasks/data"
+    bank.mkdir(parents=True)
+    prior = data.prior(bank)
+    (prior / "data").mkdir(parents=True)
+    (prior / "runs").mkdir()
+    write(prior / "data/ready.json", {"assets": {}})
+    weight = prior / "runs/test.bin"
+    weight.write_bytes(b"test")
+    monkeypatch.setattr(data, "old_path", lambda bank, n: weight)
+    monkeypatch.setattr(data, "MENUS", {})
+    write(prior / "runs/router-v15.json", {
+        "private": True, "version": 15, "groups": {}, "sha": {"39-all": data.digest(weight)}
+    })
+    for group, stems in [
+        ("backbones", ["55-swin.pth", "55-fcn.pth"]),
+        ("flight", ["urban-locked"]),
+        ("points", ["points-" + p for p in data.PARTS]),
+        ("world", ["world-expand", "world-locked"]),
+    ]:
+        files = {}
+        for stem in stems:
+            for ext in ([""] if group == "backbones" else [".json", ".safetensors"]):
+                path = bank / (stem + ext)
+                path.write_bytes(b"original")
+                files[path.name] = data.digest(path)
+        write(bank / (group + ".done.json"), {"source": data.PRE_FLOOD_FIX, "files": files})
+
+    def floods(bank, cache, deadline):
+        for part in ("adapt", "calibration", "locked"):
+            for ext in (".json", ".safetensors"):
+                (bank / ("change-" + part + ext)).write_bytes(b"new")
+
+    monkeypatch.setattr(data, "floods", floods)
+    data.prepare(bank, "new", float("inf"), [55])
+    assert data.load(bank / "ready.json")["source"] == "new"
+    with pytest.raises(ValueError, match="Changed code"):
+        data.prepare(bank, "different", float("inf"), [55])
+    (bank / "world-expand.json").write_bytes(b"changed")
+    with pytest.raises(ValueError, match="Changed input"):
+        data.prepare(bank, "new", float("inf"), [55])
+
+
+def test_cloudy_scene_does_not_discard_split(tmp_path, monkeypatch, capsys):
+    archive = tmp_path / "dataset.zip"
+    with zipfile.ZipFile(archive, "w"):
+        pass
+    monkeypatch.setattr(data, "fetch", lambda *a, **kw: archive)
+    saved = {}
+
+    def save(bank, key, xs, ys, labels):
+        saved[key] = labels
+
+    def windows(z, root, deadline):
+        if not root.endswith("spain_extremadura/1"):
+            yield np.zeros((9, 128, 128)), np.zeros((128, 128))
+
+    monkeypatch.setattr(data.old, "save", save)
+    monkeypatch.setattr(data, "patches", windows)
+    data.floods(tmp_path, tmp_path, float("inf"))
+    assert "Skipping adapt spain_extremadura/1" in capsys.readouterr().out
+    assert saved["change-adapt"] == [e for e in data.ADAPT if e != "spain_extremadura/1"]
+    assert saved["change-calibration"] == list(data.CALIBRATION)
+    assert saved["change-locked"] == list(data.TEST)
+    monkeypatch.setattr(data, "ADAPT", ("spain_extremadura/1",))
+    with pytest.raises(ValueError, match="split adapt"):
+        data.floods(tmp_path, tmp_path, float("inf"))
+
+
 def test_flood(tmp_path):
     def array(z, name, a):
         stream = io.BytesIO()
