@@ -1,5 +1,7 @@
 # Sensors63–70 and Router V17
 
+[Completed results and decisions](ROUND_ATLAS_V17.md) | [Next experiments](ROUTER_V18.md)
+
 [CPU preparation](https://colab.research.google.com/github/hackerlearnone-netizen/OpenAerialAI/blob/main/notebooks/sensors63_70_prepare.ipynb) · [L4/A100 queue](https://colab.research.google.com/github/hackerlearnone-netizen/OpenAerialAI/blob/main/notebooks/sensors63_70_queue.ipynb) · [Previous results](ROUND_1819_5562.md)
 
 Keep [Sensors55–62](SENSORS55_62.md) and all preceding Drive inputs,

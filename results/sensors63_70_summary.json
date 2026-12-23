@@ -1,0 +1,180 @@
+{
+  "63": {
+    "63-detail": 0.16304892301559448
+  },
+  "64": {
+    "64-drop": 0.11909133940935135
+  },
+  "65": {
+    "65-context": 0.10138905048370361
+  },
+  "66": {
+    "66-als": 0.6151689291000366
+  },
+  "67": {
+    "67-bands": 0.8542169332504272
+  },
+  "68": {
+    "68-shape": 0.4039824306964874
+  },
+  "69": {
+    "69-shift": 0.042060427367687225,
+    "69-flood": 0.23360306024551392
+  },
+  "70": {
+    "choices": {
+      "urban": "V16",
+      "world": "V16",
+      "forest": "V16",
+      "spectra": "V16",
+      "hyper": "V16",
+      "change": "V16",
+      "flood": "V16"
+    },
+    "panels": {
+      "urban-test": {
+        "V16": 0.1158597469329834,
+        "V15": 0.0970582589507103,
+        "V17": 0.1158597469329834,
+        "worse": 0,
+        "better": 0,
+        "total": 744,
+        "unsupported": 0,
+        "class_regressions": [],
+        "domain_regressions": []
+      },
+      "urban-external": {
+        "V16": 0.06526489555835724,
+        "V15": 0.08236051350831985,
+        "V17": 0.06526489555835724,
+        "worse": 0,
+        "better": 0,
+        "total": 330,
+        "unsupported": 0,
+        "class_regressions": [],
+        "domain_regressions": []
+      },
+      "urban-fresh": {
+        "V16": 0.11928944289684296,
+        "V15": 0.09904852509498596,
+        "V17": 0.11928944289684296,
+        "worse": 0,
+        "better": 0,
+        "total": 192,
+        "unsupported": 0,
+        "class_regressions": [],
+        "domain_regressions": []
+      },
+      "urban-locked": {
+        "V16": 0.06011973321437836,
+        "V15": 0.06802728772163391,
+        "V17": 0.06011973321437836,
+        "worse": 0,
+        "better": 0,
+        "total": 228,
+        "unsupported": 0,
+        "class_regressions": [],
+        "domain_regressions": []
+      },
+      "world-test": {
+        "V16": 0.46134278178215027,
+        "V15": 0.4613128900527954,
+        "V17": 0.46134278178215027,
+        "worse": 0,
+        "better": 0,
+        "total": 16,
+        "unsupported": 0,
+        "class_regressions": [],
+        "domain_regressions": []
+      },
+      "world-external": {
+        "V16": 0.5185757875442505,
+        "V15": 0.4919389486312866,
+        "V17": 0.5185757875442505,
+        "worse": 0,
+        "better": 0,
+        "total": 32,
+        "unsupported": 0,
+        "class_regressions": [],
+        "domain_regressions": []
+      },
+      "world-fresh": {
+        "V16": 0.5813552737236023,
+        "V15": 0.512844979763031,
+        "V17": 0.5813552737236023,
+        "worse": 0,
+        "better": 0,
+        "total": 32,
+        "unsupported": 0,
+        "class_regressions": [],
+        "domain_regressions": []
+      },
+      "world-locked": {
+        "V16": 0.5157369375228882,
+        "V15": 0.43493974208831787,
+        "V17": 0.5157369375228882,
+        "worse": 0,
+        "better": 0,
+        "total": 56,
+        "unsupported": 0,
+        "class_regressions": [],
+        "domain_regressions": []
+      },
+      "forest-test": {
+        "V16": 0.6126194596290588,
+        "V15": 0.6417434215545654,
+        "V17": 0.6126194596290588,
+        "worse": 0,
+        "better": 0,
+        "total": 19020,
+        "unsupported": 0,
+        "class_regressions": [],
+        "domain_regressions": []
+      },
+      "spectra-test": {
+        "V16": 0.5733664631843567,
+        "V15": 0.5845928192138672,
+        "V17": 0.5733664631843567,
+        "worse": 0,
+        "better": 0,
+        "total": 1269,
+        "unsupported": 0,
+        "class_regressions": [],
+        "domain_regressions": []
+      },
+      "hyper-test": {
+        "V16": 0.2974339425563812,
+        "V15": 0.2974339425563812,
+        "V17": 0.2974339425563812,
+        "worse": 0,
+        "better": 0,
+        "total": 7515,
+        "unsupported": 0,
+        "class_regressions": [],
+        "domain_regressions": []
+      },
+      "change-test": {
+        "V16": 0.3008774518966675,
+        "V15": 0.3008774518966675,
+        "V17": 0.3008774518966675,
+        "worse": 0,
+        "better": 0,
+        "total": 22,
+        "unsupported": 0,
+        "class_regressions": [],
+        "domain_regressions": []
+      },
+      "change-locked": {
+        "V16": 0.06578223407268524,
+        "V15": 0.06578223407268524,
+        "V17": 0.06578223407268524,
+        "worse": 0,
+        "better": 0,
+        "total": 343,
+        "unsupported": 0,
+        "class_regressions": [],
+        "domain_regressions": []
+      }
+    }
+  }
+}

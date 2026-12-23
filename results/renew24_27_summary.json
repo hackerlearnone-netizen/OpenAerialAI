@@ -1,0 +1,988 @@
+{
+  "person26": {
+    "training": {
+      "1": {
+        "parent": {
+          "frames": 240,
+          "AP50": 0.6443228069925282,
+          "classes": {
+            "person": {
+              "ap": 0.3396081950199559,
+              "hits": 236,
+              "clean": 0,
+              "tp": 1489,
+              "fp": 917,
+              "support": 3639
+            },
+            "car": {
+              "ap": 0.9490374189651004,
+              "hits": 240,
+              "clean": 0,
+              "tp": 30502,
+              "fp": 4537,
+              "support": 32582
+            }
+          }
+        },
+        "candidate": {
+          "frames": 240,
+          "AP50": 0.6697908225881123,
+          "classes": {
+            "person": {
+              "ap": 0.39187644108222786,
+              "hits": 238,
+              "clean": 0,
+              "tp": 1719,
+              "fp": 958,
+              "support": 3639
+            },
+            "car": {
+              "ap": 0.9477052040939967,
+              "hits": 240,
+              "clean": 0,
+              "tp": 30676,
+              "fp": 5325,
+              "support": 32582
+            }
+          }
+        },
+        "changes": {
+          "person": {
+            "hits": {
+              "lost": 0,
+              "gained": 2
+            },
+            "clean": {
+              "lost": 0,
+              "gained": 0
+            }
+          },
+          "car": {
+            "hits": {
+              "lost": 0,
+              "gained": 0
+            },
+            "clean": {
+              "lost": 0,
+              "gained": 0
+            }
+          }
+        },
+        "review": [
+          "person/counts_or_AP",
+          "car/counts_or_AP"
+        ]
+      },
+      "2": {
+        "parent": {
+          "frames": 240,
+          "AP50": 0.5811986900617137,
+          "classes": {
+            "person": {
+              "ap": 0.22734758522254975,
+              "hits": 234,
+              "clean": 0,
+              "tp": 1061,
+              "fp": 573,
+              "support": 3639
+            },
+            "car": {
+              "ap": 0.9350497949008776,
+              "hits": 240,
+              "clean": 0,
+              "tp": 30120,
+              "fp": 5213,
+              "support": 32582
+            }
+          }
+        },
+        "candidate": {
+          "frames": 240,
+          "AP50": 0.625057198116135,
+          "classes": {
+            "person": {
+              "ap": 0.30683462862213495,
+              "hits": 233,
+              "clean": 0,
+              "tp": 1314,
+              "fp": 524,
+              "support": 3639
+            },
+            "car": {
+              "ap": 0.9432797676101352,
+              "hits": 240,
+              "clean": 0,
+              "tp": 30475,
+              "fp": 5358,
+              "support": 32582
+            }
+          }
+        },
+        "changes": {
+          "person": {
+            "hits": {
+              "lost": 2,
+              "gained": 1
+            },
+            "clean": {
+              "lost": 0,
+              "gained": 0
+            }
+          },
+          "car": {
+            "hits": {
+              "lost": 0,
+              "gained": 0
+            },
+            "clean": {
+              "lost": 0,
+              "gained": 0
+            }
+          }
+        },
+        "review": [
+          "person/hits",
+          "car/counts_or_AP"
+        ]
+      },
+      "4": {
+        "parent": {
+          "frames": 240,
+          "AP50": 0.4569439200690279,
+          "classes": {
+            "person": {
+              "ap": 0.058596724130924184,
+              "hits": 163,
+              "clean": 0,
+              "tp": 300,
+              "fp": 417,
+              "support": 3639
+            },
+            "car": {
+              "ap": 0.8552911160071316,
+              "hits": 240,
+              "clean": 0,
+              "tp": 27757,
+              "fp": 7361,
+              "support": 32582
+            }
+          }
+        },
+        "candidate": {
+          "frames": 240,
+          "AP50": 0.49385800742151637,
+          "classes": {
+            "person": {
+              "ap": 0.10820840574762436,
+              "hits": 193,
+              "clean": 0,
+              "tp": 515,
+              "fp": 465,
+              "support": 3639
+            },
+            "car": {
+              "ap": 0.8795076090954084,
+              "hits": 240,
+              "clean": 0,
+              "tp": 28621,
+              "fp": 7273,
+              "support": 32582
+            }
+          }
+        },
+        "changes": {
+          "person": {
+            "hits": {
+              "lost": 1,
+              "gained": 31
+            },
+            "clean": {
+              "lost": 0,
+              "gained": 0
+            }
+          },
+          "car": {
+            "hits": {
+              "lost": 0,
+              "gained": 0
+            },
+            "clean": {
+              "lost": 0,
+              "gained": 0
+            }
+          }
+        },
+        "review": [
+          "person/hits",
+          "person/counts_or_AP"
+        ]
+      }
+    },
+    "routing": {
+      "24-1": {
+        "frames": 240,
+        "AP50": 0.6443228069925282,
+        "classes": {
+          "person": {
+            "ap": 0.3396081950199559,
+            "hits": 236,
+            "clean": 0,
+            "tp": 1489,
+            "fp": 917,
+            "support": 3639
+          },
+          "car": {
+            "ap": 0.9490374189651004,
+            "hits": 240,
+            "clean": 0,
+            "tp": 30502,
+            "fp": 4537,
+            "support": 32582
+          }
+        }
+      },
+      "25-1": {
+        "frames": 240,
+        "AP50": 0.6443228069925282,
+        "classes": {
+          "person": {
+            "ap": 0.3396081950199559,
+            "hits": 236,
+            "clean": 0,
+            "tp": 1489,
+            "fp": 917,
+            "support": 3639
+          },
+          "car": {
+            "ap": 0.9490374189651004,
+            "hits": 240,
+            "clean": 0,
+            "tp": 30502,
+            "fp": 4537,
+            "support": 32582
+          }
+        }
+      },
+      "24-2": {
+        "frames": 240,
+        "AP50": 0.5811986900617137,
+        "classes": {
+          "person": {
+            "ap": 0.22734758522254975,
+            "hits": 234,
+            "clean": 0,
+            "tp": 1061,
+            "fp": 573,
+            "support": 3639
+          },
+          "car": {
+            "ap": 0.9350497949008776,
+            "hits": 240,
+            "clean": 0,
+            "tp": 30120,
+            "fp": 5213,
+            "support": 32582
+          }
+        }
+      },
+      "25-2": {
+        "frames": 240,
+        "AP50": 0.5811986900617137,
+        "classes": {
+          "person": {
+            "ap": 0.22734758522254975,
+            "hits": 234,
+            "clean": 0,
+            "tp": 1061,
+            "fp": 573,
+            "support": 3639
+          },
+          "car": {
+            "ap": 0.9350497949008776,
+            "hits": 240,
+            "clean": 0,
+            "tp": 30120,
+            "fp": 5213,
+            "support": 32582
+          }
+        }
+      },
+      "24-4": {
+        "frames": 240,
+        "AP50": 0.4569439200690279,
+        "classes": {
+          "person": {
+            "ap": 0.058596724130924184,
+            "hits": 163,
+            "clean": 0,
+            "tp": 300,
+            "fp": 417,
+            "support": 3639
+          },
+          "car": {
+            "ap": 0.8552911160071316,
+            "hits": 240,
+            "clean": 0,
+            "tp": 27757,
+            "fp": 7361,
+            "support": 32582
+          }
+        }
+      },
+      "25-4": {
+        "frames": 240,
+        "AP50": 0.4569439200690279,
+        "classes": {
+          "person": {
+            "ap": 0.058596724130924184,
+            "hits": 163,
+            "clean": 0,
+            "tp": 300,
+            "fp": 417,
+            "support": 3639
+          },
+          "car": {
+            "ap": 0.8552911160071316,
+            "hits": 240,
+            "clean": 0,
+            "tp": 27757,
+            "fp": 7361,
+            "support": 32582
+          }
+        }
+      }
+    }
+  },
+  "tiny27": {
+    "training": {
+      "1": {
+        "parent": {
+          "frames": 500,
+          "AP50": 0.7792926702143224,
+          "classes": {
+            "car": {
+              "ap": 0.9864015081029082,
+              "hits": 500,
+              "clean": 79,
+              "tp": 21785,
+              "fp": 805,
+              "support": 22340
+            },
+            "bus": {
+              "ap": 0.9399338214938757,
+              "hits": 339,
+              "clean": 230,
+              "tp": 678,
+              "fp": 124,
+              "support": 739
+            },
+            "truck": {
+              "ap": 0.819238883495542,
+              "hits": 393,
+              "clean": 116,
+              "tp": 1085,
+              "fp": 358,
+              "support": 1391
+            },
+            "motorcycle": {
+              "ap": 0.37159646776496347,
+              "hits": 67,
+              "clean": 36,
+              "tp": 89,
+              "fp": 21,
+              "support": 354
+            }
+          }
+        },
+        "candidate": {
+          "frames": 500,
+          "AP50": 0.7847457854556026,
+          "classes": {
+            "car": {
+              "ap": 0.9864296891652433,
+              "hits": 500,
+              "clean": 63,
+              "tp": 21878,
+              "fp": 936,
+              "support": 22340
+            },
+            "bus": {
+              "ap": 0.9397993204381019,
+              "hits": 340,
+              "clean": 232,
+              "tp": 671,
+              "fp": 97,
+              "support": 739
+            },
+            "truck": {
+              "ap": 0.8213559147710333,
+              "hits": 396,
+              "clean": 113,
+              "tp": 1114,
+              "fp": 399,
+              "support": 1391
+            },
+            "motorcycle": {
+              "ap": 0.39139821744803166,
+              "hits": 65,
+              "clean": 34,
+              "tp": 88,
+              "fp": 20,
+              "support": 354
+            }
+          }
+        },
+        "changes": {
+          "car": {
+            "hits": {
+              "lost": 0,
+              "gained": 0
+            },
+            "clean": {
+              "lost": 27,
+              "gained": 11
+            }
+          },
+          "bus": {
+            "hits": {
+              "lost": 1,
+              "gained": 2
+            },
+            "clean": {
+              "lost": 10,
+              "gained": 12
+            }
+          },
+          "truck": {
+            "hits": {
+              "lost": 4,
+              "gained": 7
+            },
+            "clean": {
+              "lost": 20,
+              "gained": 17
+            }
+          },
+          "motorcycle": {
+            "hits": {
+              "lost": 6,
+              "gained": 4
+            },
+            "clean": {
+              "lost": 6,
+              "gained": 4
+            }
+          }
+        },
+        "review": [
+          "car/clean",
+          "car/counts_or_AP",
+          "bus/hits",
+          "bus/clean",
+          "bus/counts_or_AP",
+          "truck/hits",
+          "truck/clean",
+          "truck/counts_or_AP",
+          "motorcycle/hits",
+          "motorcycle/clean",
+          "motorcycle/counts_or_AP"
+        ]
+      },
+      "2": {
+        "parent": {
+          "frames": 500,
+          "AP50": 0.7381950661778613,
+          "classes": {
+            "car": {
+              "ap": 0.9833556993282586,
+              "hits": 500,
+              "clean": 55,
+              "tp": 21530,
+              "fp": 867,
+              "support": 22340
+            },
+            "bus": {
+              "ap": 0.937196696984781,
+              "hits": 338,
+              "clean": 234,
+              "tp": 671,
+              "fp": 119,
+              "support": 739
+            },
+            "truck": {
+              "ap": 0.7853919795012588,
+              "hits": 383,
+              "clean": 97,
+              "tp": 995,
+              "fp": 286,
+              "support": 1391
+            },
+            "motorcycle": {
+              "ap": 0.24683588889714703,
+              "hits": 46,
+              "clean": 18,
+              "tp": 56,
+              "fp": 28,
+              "support": 354
+            }
+          }
+        },
+        "candidate": {
+          "frames": 500,
+          "AP50": 0.7481048126836158,
+          "classes": {
+            "car": {
+              "ap": 0.9838987982600101,
+              "hits": 500,
+              "clean": 43,
+              "tp": 21682,
+              "fp": 1074,
+              "support": 22340
+            },
+            "bus": {
+              "ap": 0.9396184692453796,
+              "hits": 337,
+              "clean": 239,
+              "tp": 667,
+              "fp": 94,
+              "support": 739
+            },
+            "truck": {
+              "ap": 0.7838527462271123,
+              "hits": 390,
+              "clean": 91,
+              "tp": 1037,
+              "fp": 378,
+              "support": 1391
+            },
+            "motorcycle": {
+              "ap": 0.2850492370019611,
+              "hits": 55,
+              "clean": 27,
+              "tp": 70,
+              "fp": 29,
+              "support": 354
+            }
+          }
+        },
+        "changes": {
+          "car": {
+            "hits": {
+              "lost": 0,
+              "gained": 0
+            },
+            "clean": {
+              "lost": 24,
+              "gained": 12
+            }
+          },
+          "bus": {
+            "hits": {
+              "lost": 2,
+              "gained": 1
+            },
+            "clean": {
+              "lost": 13,
+              "gained": 18
+            }
+          },
+          "truck": {
+            "hits": {
+              "lost": 3,
+              "gained": 10
+            },
+            "clean": {
+              "lost": 28,
+              "gained": 22
+            }
+          },
+          "motorcycle": {
+            "hits": {
+              "lost": 1,
+              "gained": 10
+            },
+            "clean": {
+              "lost": 1,
+              "gained": 10
+            }
+          }
+        },
+        "review": [
+          "car/clean",
+          "car/counts_or_AP",
+          "bus/hits",
+          "bus/clean",
+          "bus/counts_or_AP",
+          "truck/hits",
+          "truck/clean",
+          "truck/counts_or_AP",
+          "motorcycle/hits",
+          "motorcycle/clean",
+          "motorcycle/counts_or_AP"
+        ]
+      },
+      "4": {
+        "parent": {
+          "frames": 500,
+          "AP50": 0.577411775577885,
+          "classes": {
+            "car": {
+              "ap": 0.9163982925102888,
+              "hits": 500,
+              "clean": 9,
+              "tp": 19295,
+              "fp": 2013,
+              "support": 22340
+            },
+            "bus": {
+              "ap": 0.8918743594977692,
+              "hits": 327,
+              "clean": 192,
+              "tp": 630,
+              "fp": 137,
+              "support": 739
+            },
+            "truck": {
+              "ap": 0.46618882581019727,
+              "hits": 311,
+              "clean": 27,
+              "tp": 663,
+              "fp": 605,
+              "support": 1391
+            },
+            "motorcycle": {
+              "ap": 0.035185624493284946,
+              "hits": 10,
+              "clean": 3,
+              "tp": 13,
+              "fp": 43,
+              "support": 354
+            }
+          }
+        },
+        "candidate": {
+          "frames": 500,
+          "AP50": 0.5942634014503262,
+          "classes": {
+            "car": {
+              "ap": 0.9286356171856313,
+              "hits": 500,
+              "clean": 9,
+              "tp": 19898,
+              "fp": 2447,
+              "support": 22340
+            },
+            "bus": {
+              "ap": 0.8997147763342276,
+              "hits": 328,
+              "clean": 198,
+              "tp": 628,
+              "fp": 127,
+              "support": 739
+            },
+            "truck": {
+              "ap": 0.48489361429285494,
+              "hits": 330,
+              "clean": 26,
+              "tp": 766,
+              "fp": 828,
+              "support": 1391
+            },
+            "motorcycle": {
+              "ap": 0.06380959798859125,
+              "hits": 16,
+              "clean": 4,
+              "tp": 19,
+              "fp": 31,
+              "support": 354
+            }
+          }
+        },
+        "changes": {
+          "car": {
+            "hits": {
+              "lost": 0,
+              "gained": 0
+            },
+            "clean": {
+              "lost": 3,
+              "gained": 3
+            }
+          },
+          "bus": {
+            "hits": {
+              "lost": 2,
+              "gained": 3
+            },
+            "clean": {
+              "lost": 19,
+              "gained": 25
+            }
+          },
+          "truck": {
+            "hits": {
+              "lost": 6,
+              "gained": 25
+            },
+            "clean": {
+              "lost": 9,
+              "gained": 8
+            }
+          },
+          "motorcycle": {
+            "hits": {
+              "lost": 1,
+              "gained": 7
+            },
+            "clean": {
+              "lost": 1,
+              "gained": 2
+            }
+          }
+        },
+        "review": [
+          "car/clean",
+          "car/counts_or_AP",
+          "bus/hits",
+          "bus/clean",
+          "bus/counts_or_AP",
+          "truck/hits",
+          "truck/clean",
+          "truck/counts_or_AP",
+          "motorcycle/hits",
+          "motorcycle/clean"
+        ]
+      }
+    },
+    "routing": {
+      "24-1": {
+        "frames": 500,
+        "AP50": 0.7755464731995896,
+        "classes": {
+          "car": {
+            "ap": 0.9863711130449747,
+            "hits": 500,
+            "clean": 77,
+            "tp": 21808,
+            "fp": 788,
+            "support": 22340
+          },
+          "bus": {
+            "ap": 0.9416891571485339,
+            "hits": 342,
+            "clean": 221,
+            "tp": 681,
+            "fp": 136,
+            "support": 739
+          },
+          "truck": {
+            "ap": 0.8156414689590413,
+            "hits": 391,
+            "clean": 114,
+            "tp": 1061,
+            "fp": 334,
+            "support": 1391
+          },
+          "motorcycle": {
+            "ap": 0.35848415364580827,
+            "hits": 71,
+            "clean": 35,
+            "tp": 92,
+            "fp": 28,
+            "support": 354
+          }
+        }
+      },
+      "25-1": {
+        "frames": 500,
+        "AP50": 0.7755464731995896,
+        "classes": {
+          "car": {
+            "ap": 0.9863711130449747,
+            "hits": 500,
+            "clean": 77,
+            "tp": 21808,
+            "fp": 788,
+            "support": 22340
+          },
+          "bus": {
+            "ap": 0.9416891571485339,
+            "hits": 342,
+            "clean": 221,
+            "tp": 681,
+            "fp": 136,
+            "support": 739
+          },
+          "truck": {
+            "ap": 0.8156414689590413,
+            "hits": 391,
+            "clean": 114,
+            "tp": 1061,
+            "fp": 334,
+            "support": 1391
+          },
+          "motorcycle": {
+            "ap": 0.35848415364580827,
+            "hits": 71,
+            "clean": 35,
+            "tp": 92,
+            "fp": 28,
+            "support": 354
+          }
+        }
+      },
+      "24-2": {
+        "frames": 500,
+        "AP50": 0.7381950661778613,
+        "classes": {
+          "car": {
+            "ap": 0.9833556993282586,
+            "hits": 500,
+            "clean": 55,
+            "tp": 21530,
+            "fp": 867,
+            "support": 22340
+          },
+          "bus": {
+            "ap": 0.937196696984781,
+            "hits": 338,
+            "clean": 234,
+            "tp": 671,
+            "fp": 119,
+            "support": 739
+          },
+          "truck": {
+            "ap": 0.7853919795012588,
+            "hits": 383,
+            "clean": 97,
+            "tp": 995,
+            "fp": 286,
+            "support": 1391
+          },
+          "motorcycle": {
+            "ap": 0.24683588889714703,
+            "hits": 46,
+            "clean": 18,
+            "tp": 56,
+            "fp": 28,
+            "support": 354
+          }
+        }
+      },
+      "25-2": {
+        "frames": 500,
+        "AP50": 0.7381950661778613,
+        "classes": {
+          "car": {
+            "ap": 0.9833556993282586,
+            "hits": 500,
+            "clean": 55,
+            "tp": 21530,
+            "fp": 867,
+            "support": 22340
+          },
+          "bus": {
+            "ap": 0.937196696984781,
+            "hits": 338,
+            "clean": 234,
+            "tp": 671,
+            "fp": 119,
+            "support": 739
+          },
+          "truck": {
+            "ap": 0.7853919795012588,
+            "hits": 383,
+            "clean": 97,
+            "tp": 995,
+            "fp": 286,
+            "support": 1391
+          },
+          "motorcycle": {
+            "ap": 0.24683588889714703,
+            "hits": 46,
+            "clean": 18,
+            "tp": 56,
+            "fp": 28,
+            "support": 354
+          }
+        }
+      },
+      "24-4": {
+        "frames": 500,
+        "AP50": 0.577411775577885,
+        "classes": {
+          "car": {
+            "ap": 0.9163982925102888,
+            "hits": 500,
+            "clean": 9,
+            "tp": 19295,
+            "fp": 2013,
+            "support": 22340
+          },
+          "bus": {
+            "ap": 0.8918743594977692,
+            "hits": 327,
+            "clean": 192,
+            "tp": 630,
+            "fp": 137,
+            "support": 739
+          },
+          "truck": {
+            "ap": 0.46618882581019727,
+            "hits": 311,
+            "clean": 27,
+            "tp": 663,
+            "fp": 605,
+            "support": 1391
+          },
+          "motorcycle": {
+            "ap": 0.035185624493284946,
+            "hits": 10,
+            "clean": 3,
+            "tp": 13,
+            "fp": 43,
+            "support": 354
+          }
+        }
+      },
+      "25-4": {
+        "frames": 500,
+        "AP50": 0.577411775577885,
+        "classes": {
+          "car": {
+            "ap": 0.9163982925102888,
+            "hits": 500,
+            "clean": 9,
+            "tp": 19295,
+            "fp": 2013,
+            "support": 22340
+          },
+          "bus": {
+            "ap": 0.8918743594977692,
+            "hits": 327,
+            "clean": 192,
+            "tp": 630,
+            "fp": 137,
+            "support": 739
+          },
+          "truck": {
+            "ap": 0.46618882581019727,
+            "hits": 311,
+            "clean": 27,
+            "tp": 663,
+            "fp": 605,
+            "support": 1391
+          },
+          "motorcycle": {
+            "ap": 0.035185624493284946,
+            "hits": 10,
+            "clean": 3,
+            "tp": 13,
+            "fp": 43,
+            "support": 354
+          }
+        }
+      }
+    }
+  }
+}

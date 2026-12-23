@@ -1,0 +1,677 @@
+{
+  "maps05": {
+    "chosen": "control",
+    "panels": {
+      "validation": {
+        "scores": {
+          "control": {
+            "mAP": 0.16543857243148194,
+            "AP50": 0.3171314890899217,
+            "AP75": 0.15133825049215904,
+            "recall100": 0.24854294432364007,
+            "per_class": {
+              "pedestrian": 0.15284831891793146,
+              "people": 0.12003741215245184,
+              "bicycle": 0.03839332200796935,
+              "car": 0.446050260355723,
+              "van": 0.20621628372401848,
+              "truck": 0.15213774390973242,
+              "tricycle": 0.0880822155255306,
+              "awning-tricycle": 0.05739503012824785,
+              "bus": 0.23287134610624685,
+              "motor": 0.1603537914869674
+            },
+            "false_positives": 7788
+          },
+          "full": {
+            "mAP": 0.16785629661325982,
+            "AP50": 0.31741195773517794,
+            "AP75": 0.1565347935835295,
+            "recall100": 0.24657859421153272,
+            "per_class": {
+              "pedestrian": 0.16569337414153829,
+              "people": 0.1161348068566084,
+              "bicycle": 0.042901801742660124,
+              "car": 0.4490026919706878,
+              "van": 0.20056872423469163,
+              "truck": 0.15061901157518529,
+              "tricycle": 0.09227206522919745,
+              "awning-tricycle": 0.056601306382234214,
+              "bus": 0.24698604097023888,
+              "motor": 0.1577831430295562
+            },
+            "false_positives": 9632
+          },
+          "combined": {
+            "mAP": 0.18498886787247718,
+            "AP50": 0.3448776575302572,
+            "AP75": 0.1774338284737352,
+            "recall100": 0.2716793387256163,
+            "per_class": {
+              "pedestrian": 0.20959679304529188,
+              "people": 0.12293162634513172,
+              "bicycle": 0.050129714406044024,
+              "car": 0.46785718359364703,
+              "van": 0.22239845126875793,
+              "truck": 0.18577993741278703,
+              "tricycle": 0.09199937917440196,
+              "awning-tricycle": 0.05324628259576771,
+              "bus": 0.270914227216069,
+              "motor": 0.17503508366687356
+            },
+            "false_positives": 17271
+          }
+        },
+        "audit": {
+          "control": {
+            "frames_with_fewer_matches": 0,
+            "class_regressions": [],
+            "review": false
+          },
+          "full": {
+            "frames_with_fewer_matches": 106,
+            "class_regressions": [
+              "people",
+              "van",
+              "truck",
+              "awning-tricycle",
+              "motor"
+            ],
+            "review": true
+          },
+          "combined": {
+            "frames_with_fewer_matches": 10,
+            "class_regressions": [
+              "awning-tricycle"
+            ],
+            "review": true
+          }
+        }
+      },
+      "test": {
+        "scores": {
+          "control": {
+            "mAP": 0.1275070034691306,
+            "AP50": 0.2530417177866862,
+            "AP75": 0.11708320687624069,
+            "recall100": 0.2196446491149187,
+            "per_class": {
+              "pedestrian": 0.08420879178543801,
+              "people": 0.041574534379162774,
+              "bicycle": 0.019170128423932394,
+              "car": 0.3566632504071366,
+              "van": 0.16087743497738985,
+              "truck": 0.14206939536947844,
+              "tricycle": 0.05590154041502864,
+              "awning-tricycle": 0.058286706200114266,
+              "bus": 0.2880413544797921,
+              "motor": 0.06827689825383307
+            },
+            "false_positives": 18007
+          },
+          "full": {
+            "mAP": 0.12389563156331793,
+            "AP50": 0.24482667611376493,
+            "AP75": 0.11459849061974053,
+            "recall100": 0.21527557208709103,
+            "per_class": {
+              "pedestrian": 0.08696142630449287,
+              "people": 0.03944469560345178,
+              "bicycle": 0.018289618233828464,
+              "car": 0.35352782248002973,
+              "van": 0.1554975706604132,
+              "truck": 0.1401718326424571,
+              "tricycle": 0.05410649795636382,
+              "awning-tricycle": 0.05080771079364841,
+              "bus": 0.27498158633073305,
+              "motor": 0.06516755462776087
+            },
+            "false_positives": 23909
+          },
+          "combined": {
+            "mAP": 0.1423585891257159,
+            "AP50": 0.2755763948253803,
+            "AP75": 0.1341668883983787,
+            "recall100": 0.24174585639563986,
+            "per_class": {
+              "pedestrian": 0.11252438634827697,
+              "people": 0.04937883431140225,
+              "bicycle": 0.025990953183056012,
+              "car": 0.3951024949705877,
+              "van": 0.18771046415238538,
+              "truck": 0.16107450891330072,
+              "tricycle": 0.0612849633147991,
+              "awning-tricycle": 0.06531384584789195,
+              "bus": 0.2842070827116573,
+              "motor": 0.08099835750380145
+            },
+            "false_positives": 44737
+          }
+        },
+        "audit": {
+          "control": {
+            "frames_with_fewer_matches": 0,
+            "class_regressions": [],
+            "review": false
+          },
+          "full": {
+            "frames_with_fewer_matches": 325,
+            "class_regressions": [
+              "people",
+              "bicycle",
+              "car",
+              "van",
+              "truck",
+              "tricycle",
+              "awning-tricycle",
+              "bus",
+              "motor"
+            ],
+            "review": true
+          },
+          "combined": {
+            "frames_with_fewer_matches": 24,
+            "class_regressions": [
+              "bus"
+            ],
+            "review": true
+          }
+        }
+      },
+      "half": {
+        "scores": {
+          "control": {
+            "mAP": 0.10071911937809147,
+            "AP50": 0.19840867938000586,
+            "AP75": 0.09385120535079264,
+            "recall100": 0.18131609595171772,
+            "per_class": {
+              "pedestrian": 0.06444691160667744,
+              "people": 0.03192279410415756,
+              "bicycle": 0.0102447586516924,
+              "car": 0.295166615590184,
+              "van": 0.11955941024877767,
+              "truck": 0.10463123304934607,
+              "tricycle": 0.04503659836873444,
+              "awning-tricycle": 0.05850752586332843,
+              "bus": 0.23705748053933276,
+              "motor": 0.04061786575868402
+            },
+            "false_positives": 10448
+          },
+          "full": {
+            "mAP": 0.10241023540428189,
+            "AP50": 0.20324297889546342,
+            "AP75": 0.09441055932157576,
+            "recall100": 0.18614903482296735,
+            "per_class": {
+              "pedestrian": 0.0669574296244458,
+              "people": 0.03178903287219006,
+              "bicycle": 0.012319432084769748,
+              "car": 0.3073706025869015,
+              "van": 0.12145655018539456,
+              "truck": 0.10660581977990619,
+              "tricycle": 0.04441781643799079,
+              "awning-tricycle": 0.053113867164904335,
+              "bus": 0.2375892465603595,
+              "motor": 0.04248255674595632
+            },
+            "false_positives": 19169
+          },
+          "combined": {
+            "mAP": 0.10424287454619312,
+            "AP50": 0.20415936782198849,
+            "AP75": 0.09750203323801293,
+            "recall100": 0.1906961667457051,
+            "per_class": {
+              "pedestrian": 0.07115133626765441,
+              "people": 0.0339828893678556,
+              "bicycle": 0.007776202222921153,
+              "car": 0.3197208122273798,
+              "van": 0.12555672196684364,
+              "truck": 0.10953930030775817,
+              "tricycle": 0.048102785366847166,
+              "awning-tricycle": 0.05322694554802425,
+              "bus": 0.23151401559823626,
+              "motor": 0.04185773658841071
+            },
+            "false_positives": 42330
+          }
+        },
+        "audit": {
+          "control": {
+            "frames_with_fewer_matches": 0,
+            "class_regressions": [],
+            "review": false
+          },
+          "full": {
+            "frames_with_fewer_matches": 93,
+            "class_regressions": [
+              "people",
+              "tricycle",
+              "awning-tricycle"
+            ],
+            "review": true
+          },
+          "combined": {
+            "frames_with_fewer_matches": 14,
+            "class_regressions": [
+              "bicycle",
+              "awning-tricycle",
+              "bus"
+            ],
+            "review": true
+          }
+        }
+      }
+    }
+  },
+  "maps06": {
+    "test": {
+      "mean_iou": 0.3498011050679946,
+      "dice": 0.3783876267391423,
+      "pixel_accuracy": 0.8546011373299319,
+      "iou": {
+        "background": 0.8184483738742782,
+        "building": 0.0,
+        "woodland": 0.9110106408942256,
+        "water": 0.019546510571469364,
+        "road": 0.0
+      }
+    },
+    "control": {
+      "mean_iou": 0.3118525541988003,
+      "dice": 0.35045695435474256,
+      "pixel_accuracy": 0.8231637967687074,
+      "iou": {
+        "background": 0.788730292774917,
+        "building": 0.0,
+        "woodland": 0.7705324782190843,
+        "water": 0.0,
+        "road": 0.0
+      }
+    },
+    "audit": {
+      "per_class_regressions": [],
+      "worse_images": 1,
+      "better_images": 5,
+      "count": 15,
+      "review": true
+    },
+    "half_detail": {
+      "test": {
+        "mean_iou": 0.3419810373671948,
+        "dice": 0.38014632482228466,
+        "pixel_accuracy": 0.8557105654761905,
+        "iou": {
+          "background": 0.8418928494408331,
+          "building": 0.0,
+          "woodland": 0.8250126099560453,
+          "water": 0.042999727439095616,
+          "road": 0.0
+        }
+      },
+      "control": {
+        "mean_iou": 0.3003084663638962,
+        "dice": 0.3429361204329221,
+        "pixel_accuracy": 0.8130434204931973,
+        "iou": {
+          "background": 0.7794194183523746,
+          "building": 0.0,
+          "woodland": 0.7221229134671064,
+          "water": 0.0,
+          "road": 0.0
+        }
+      },
+      "audit": {
+        "per_class_regressions": [],
+        "worse_images": 1,
+        "better_images": 5,
+        "count": 15,
+        "review": true
+      }
+    },
+    "validation_improved": true
+  },
+  "maps07": {
+    "test": {
+      "mean_iou": 0.8187266476796615,
+      "dice": 0.8954639174421246,
+      "pixel_accuracy": 0.9491497322682584,
+      "iou": {
+        "background": 0.9189011461248707,
+        "building": 0.739414674266915,
+        "woodland": 0.8966188884511901,
+        "water": 0.9147882383842137,
+        "road": 0.6239102911711182
+      }
+    },
+    "control": {
+      "mean_iou": 0.8246079835124858,
+      "dice": 0.8988486616209365,
+      "pixel_accuracy": 0.9520245506105649,
+      "iou": {
+        "background": 0.9233821962949164,
+        "building": 0.7391823482935073,
+        "woodland": 0.9021978007264635,
+        "water": 0.9299055935641775,
+        "road": 0.6283719786833644
+      }
+    },
+    "audit": {
+      "per_class_regressions": [
+        "background",
+        "woodland",
+        "water",
+        "road"
+      ],
+      "worse_images": 712,
+      "better_images": 636,
+      "count": 1602,
+      "review": true
+    },
+    "half_detail": {
+      "test": {
+        "mean_iou": 0.7956529801346026,
+        "dice": 0.8809190156761225,
+        "pixel_accuracy": 0.9416473426771224,
+        "iou": {
+          "background": 0.9074274017272942,
+          "building": 0.7112601609297805,
+          "woodland": 0.8852386877523036,
+          "water": 0.8754016150831521,
+          "road": 0.5989370351804827
+        }
+      },
+      "control": {
+        "mean_iou": 0.7502272889464907,
+        "dice": 0.8524371410665591,
+        "pixel_accuracy": 0.9234805553117197,
+        "iou": {
+          "background": 0.8838854867140501,
+          "building": 0.6664149943704881,
+          "woodland": 0.8522043478394886,
+          "water": 0.7658864056506715,
+          "road": 0.5827452101577554
+        }
+      },
+      "audit": {
+        "per_class_regressions": [],
+        "worse_images": 499,
+        "better_images": 888,
+        "count": 1602,
+        "review": true
+      }
+    },
+    "validation_improved": false
+  },
+  "champions02-137": {
+    "test": {
+      "n": 4000,
+      "macro_ap": 0.6808202934607621,
+      "micro_f1": 0.7646776437759399,
+      "macro_f1": 0.6209456920623779
+    },
+    "control": {
+      "n": 4000,
+      "macro_ap": 0.6699265188687625,
+      "micro_f1": 0.7565543055534363,
+      "macro_f1": 0.592634916305542
+    },
+    "audit": {
+      "per_class_regressions": [
+        "Industrial or commercial units",
+        "Arable land",
+        "Agro-forestry areas",
+        "Moors, heathland and sclerophyllous vegetation"
+      ],
+      "worse_images": 663,
+      "better_images": 721,
+      "count": 4000,
+      "review": true
+    },
+    "half_detail": {
+      "test": {
+        "n": 4000,
+        "macro_ap": 0.6661461590681094,
+        "micro_f1": 0.7553503513336182,
+        "macro_f1": 0.608511745929718
+      },
+      "control": {
+        "n": 4000,
+        "macro_ap": 0.6321838419854092,
+        "micro_f1": 0.7192575335502625,
+        "macro_f1": 0.5415975451469421
+      },
+      "audit": {
+        "per_class_regressions": [
+          "Arable land"
+        ],
+        "worse_images": 760,
+        "better_images": 982,
+        "count": 4000,
+        "review": true
+      }
+    },
+    "validation_improved": true
+  },
+  "champions02-2026": {
+    "test": {
+      "n": 4000,
+      "macro_ap": 0.6857356090892374,
+      "micro_f1": 0.7615442276000977,
+      "macro_f1": 0.6212172508239746
+    },
+    "control": {
+      "n": 4000,
+      "macro_ap": 0.6636385409683253,
+      "micro_f1": 0.7441777586936951,
+      "macro_f1": 0.5631234049797058
+    },
+    "audit": {
+      "per_class_regressions": [
+        "Urban fabric",
+        "Industrial or commercial units",
+        "Arable land",
+        "Pastures",
+        "Broad-leaved forest",
+        "Inland wetlands"
+      ],
+      "worse_images": 719,
+      "better_images": 736,
+      "count": 4000,
+      "review": true
+    },
+    "half_detail": {
+      "test": {
+        "n": 4000,
+        "macro_ap": 0.6678247637930866,
+        "micro_f1": 0.748245120048523,
+        "macro_f1": 0.604384183883667
+      },
+      "control": {
+        "n": 4000,
+        "macro_ap": 0.6338461233588415,
+        "micro_f1": 0.7200668454170227,
+        "macro_f1": 0.5289561748504639
+      },
+      "audit": {
+        "per_class_regressions": [
+          "Urban fabric",
+          "Industrial or commercial units",
+          "Pastures"
+        ],
+        "worse_images": 808,
+        "better_images": 892,
+        "count": 4000,
+        "review": true
+      }
+    },
+    "validation_improved": true
+  },
+  "champions03-137": {
+    "test": {
+      "mean_iou": 0.8958781832205717,
+      "dice": 0.9431963413097122,
+      "pixel_accuracy": 0.978239034468047,
+      "iou": {
+        "unburned": 0.9759174337588175,
+        "burned": 0.8158389326823259
+      }
+    },
+    "control": {
+      "mean_iou": 0.8886549586503085,
+      "dice": 0.9388048540599874,
+      "pixel_accuracy": 0.9776572120952328,
+      "iou": {
+        "unburned": 0.9754359380007521,
+        "burned": 0.801873979299865
+      }
+    },
+    "audit": {
+      "per_class_regressions": [],
+      "worse_images": 33,
+      "better_images": 86,
+      "count": 120,
+      "review": true
+    },
+    "half_detail": {
+      "test": {
+        "mean_iou": 0.896065477590269,
+        "dice": 0.9433009235534187,
+        "pixel_accuracy": 0.9783977592508999,
+        "iou": {
+          "unburned": 0.9761085917197696,
+          "burned": 0.8160223634607685
+        }
+      },
+      "control": {
+        "mean_iou": 0.8740544116211508,
+        "dice": 0.9298760221849486,
+        "pixel_accuracy": 0.9744228997737245,
+        "iou": {
+          "unburned": 0.9719335205602979,
+          "burned": 0.7761753026820036
+        }
+      },
+      "audit": {
+        "per_class_regressions": [],
+        "worse_images": 29,
+        "better_images": 91,
+        "count": 120,
+        "review": true
+      }
+    },
+    "validation_improved": true
+  },
+  "champions03-2026": {
+    "test": {
+      "mean_iou": 0.90270053744786,
+      "dice": 0.9472011719613695,
+      "pixel_accuracy": 0.9803265518085611,
+      "iou": {
+        "unburned": 0.9782824057316384,
+        "burned": 0.8271186691640816
+      }
+    },
+    "control": {
+      "mean_iou": 0.8885046598111856,
+      "dice": 0.9387193754872565,
+      "pixel_accuracy": 0.9775414542121968,
+      "iou": {
+        "unburned": 0.9752984810883368,
+        "burned": 0.8017108385340346
+      }
+    },
+    "audit": {
+      "per_class_regressions": [],
+      "worse_images": 27,
+      "better_images": 91,
+      "count": 120,
+      "review": true
+    },
+    "half_detail": {
+      "test": {
+        "mean_iou": 0.9004207143578189,
+        "dice": 0.9458531486340309,
+        "pixel_accuracy": 0.9798896374115998,
+        "iou": {
+          "unburned": 0.9778147724680938,
+          "burned": 0.8230266562475441
+        }
+      },
+      "control": {
+        "mean_iou": 0.8792393618459767,
+        "dice": 0.933069332900716,
+        "pixel_accuracy": 0.9756359143297307,
+        "iou": {
+          "unburned": 0.9732534342356634,
+          "burned": 0.7852252894562901
+        }
+      },
+      "audit": {
+        "per_class_regressions": [],
+        "worse_images": 23,
+        "better_images": 94,
+        "count": 120,
+        "review": true
+      }
+    },
+    "validation_improved": true
+  },
+  "champions03-change": {
+    "test": {
+      "mean_iou": 0.7124197675885952,
+      "dice": 0.8319119447691892,
+      "pixel_accuracy": 0.8329551989538282,
+      "iou": {
+        "background": 0.6930065222269677,
+        "change": 0.7318330129502226
+      }
+    },
+    "control": {
+      "mean_iou": 0.650453820944578,
+      "dice": 0.7875171690029352,
+      "pixel_accuracy": 0.7914825231016472,
+      "iou": {
+        "background": 0.6109416684427524,
+        "change": 0.6899659734464038
+      }
+    },
+    "audit": {
+      "per_class_regressions": [],
+      "worse_images": 2,
+      "better_images": 14,
+      "count": 22,
+      "review": true
+    },
+    "half_detail": {
+      "test": {
+        "mean_iou": 0.67991876840407,
+        "dice": 0.8090312218145337,
+        "pixel_accuracy": 0.8117442236034631,
+        "iou": {
+          "background": 0.6478121822174406,
+          "change": 0.7120253545906993
+        }
+      },
+      "control": {
+        "mean_iou": 0.6251017289513495,
+        "dice": 0.768004109458569,
+        "pixel_accuracy": 0.7749273272989389,
+        "iou": {
+          "background": 0.5722370696431379,
+          "change": 0.6779663882595611
+        }
+      },
+      "audit": {
+        "per_class_regressions": [],
+        "worse_images": 4,
+        "better_images": 13,
+        "count": 22,
+        "review": true
+      }
+    },
+    "validation_improved": false
+  }
+}

@@ -1,5 +1,7 @@
 # Maps05–07 and Champions02–03 on Colab
 
+[Completed results and decisions](ROUND_ATLAS_V17.md) | [Next experiments](ROUTER_V18.md)
+
 [CPU preparation](https://colab.research.google.com/github/hackerlearnone-netizen/OpenAerialAI/blob/main/notebooks/atlas_prepare.ipynb) · [L4/A100 queue](https://colab.research.google.com/github/hackerlearnone-netizen/OpenAerialAI/blob/main/notebooks/atlas_queue.ipynb) · [Evaluation policy](NEXT_IMPROVEMENT_SETS.md)
 
 Use the original private Drive. No public upload or registry promotion is part of

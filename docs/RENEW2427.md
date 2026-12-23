@@ -1,5 +1,7 @@
 # Renew24–27 | private dual T4 queue
 
+[Completed results and decisions](ROUND_ATLAS_V17.md) | [Next experiments](ROUTER_V18.md)
+
 [Reported Renew18–19 results](ROUND_1819_5562.md) · [CPU preparation](../notebooks/kaggle_renew2427_prepare.ipynb) · [GPU queue](../notebooks/kaggle_renew2427_queue.ipynb)
 
 Keep both notebooks, attached inputs, saved versions and all outputs private.
