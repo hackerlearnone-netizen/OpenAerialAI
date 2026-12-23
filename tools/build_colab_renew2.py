@@ -8,7 +8,7 @@ import textwrap
 from build_studies import ROOT, notebook
 
 
-def build(train):
+def build(train, frontier=False):
     import io
     import zipfile
 
@@ -30,6 +30,7 @@ def build(train):
             "sensorsnext",
             "renew",
             "renew2",
+            *(("frontier",) if frontier else ()),
         ),
     )
     buf = io.BytesIO()
@@ -56,6 +57,8 @@ TASKS = ["air", "sim"]
 MINUTES = 90
 CU_PER_HOUR = None  # GPU only. Enter the current rate from Resources.
 """
+    if frontier:
+        settings = settings.replace('["air", "sim"]', str(list(range(28, 37))))
     code = (
         budget
         + "\nTRAIN="
@@ -71,7 +74,28 @@ CU_PER_HOUR = None  # GPU only. Enter the current rate from Resources.
         )
         + ")\n"
     )
-    code += (ROOT / "tools/colab_renew2.py").read_text()
+    runner = (ROOT / "tools/colab_renew2.py").read_text()
+    if frontier:
+        runner = (
+            runner.replace(
+                "from renew2 import prepare", "from frontier.data import prepare"
+            )
+            .replace("from renew2 import trial", "from frontier.sensors import trial")
+            .replace('{"air", "sim"}', "set(range(28,37))")
+            .replace("renew2-v1", "sensors2836-v1")
+        )
+        runner = runner.replace(
+            "        drive.mount(",
+            '        if 36 in TASKS and (TASKS[-1]!=36 or len(TASKS)<2):\n            raise ValueError("Router must follow one or more training tasks")\n        if not TRAIN:\n            subprocess.check_call([sys.executable,"-m","pip","install","-q","rasterio>=1.4,<2","laspy>=2.5,<3"])\n        drive.mount(',
+        )
+        return notebook(
+            "# Sensors28–36 | Private "
+            + ("L4/A100 queue" if train else "CPU preparation")
+            + " | [Run guide](https://github.com/hackerlearnone-netizen/OpenAerialAI/blob/main/docs/FRONTIER.md)",
+            settings,
+            code + runner,
+        )
+    code += runner
     return notebook(
         "# Vehicle tracking and Re-ID | Private "
         + ("L4/A100 queue" if train else "CPU preparation")

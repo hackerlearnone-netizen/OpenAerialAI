@@ -9,7 +9,8 @@ from build_studies import ROOT, notebook, snapshot
 
 
 def build(train, version="renew2"):
-    e2e = version == "vehicle_e2e"
+    frontier = version == "renew36"
+    e2e = version == "vehicle_e2e" or frontier
     raw = snapshot(
         [ROOT / "src", ROOT / "experiments"],
         extra=(
@@ -27,6 +28,7 @@ def build(train, version="renew2"):
             "renew",
             "renew2",
             *(("vehicle_e2e",) if e2e else ()),
+            *(("frontier",) if frontier else ()),
         ),
     )
 
@@ -46,6 +48,8 @@ def build(train, version="renew2"):
     runner = (ROOT / "tools/kaggle_renew2.py").read_text(encoding="utf8")
     if e2e:
         runner = "import sys\nfrom vehicle_e2e.run import run\n_,_,mode,source,minutes,resume=sys.argv\nrun(source,mode,int(minutes),resume=='True')\n"
+    if frontier:
+        runner = runner.replace("vehicle_e2e.run", "frontier.detection")
     sha = hashlib.sha256(raw + runner.encode() + version.encode()).hexdigest()
     mode = "queue" if train else "prepare"
     title = "# TUFSeg and UEIKAP | Independent initialization | " + (
@@ -120,6 +124,12 @@ with tempfile.TemporaryDirectory() as tmp:
             .replace(
                 'OMP_NUM_THREADS="2"', 'OMP_NUM_THREADS="2",OPENBLAS_NUM_THREADS="1"'
             )
+        )
+    if frontier:
+        title = (
+            "# Renew3–6 and Vehicle E2E V2 | Private "
+            + ("T4 x2 queue" if train else "CPU audit")
+            + " | [Run guide](https://github.com/hackerlearnone-netizen/OpenAerialAI/blob/main/docs/FRONTIER.md)"
         )
     return notebook(title, settings, code)
 

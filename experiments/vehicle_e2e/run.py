@@ -137,11 +137,19 @@ def restore(folder, task, device):
     return net.eval().to(device)
 
 
-def infer(bank, out, folder, air_dir, task, part, device, deadline):
+def infer(
+    bank, out, folder, air_dir, task, part, device, deadline, detector_factory=None
+):
     cache = out / "predictions" / task / part
     cache.mkdir(parents=True, exist_ok=True)
     frames = {}
-    detector = restore(folder, task, device)
+    if detector_factory is None:
+        detector = restore(folder, task, device)
+    else:
+        validate(folder, task)
+        detector = detector_factory(task)
+        detector.load_state_dict(load_file(str(folder / "best.safetensors")))
+        detector = detector.eval().to(device)
     encoder = restore(air_dir, "air", device)
     with ZipFile(bank / "frames.zip") as z:
         for f in SPLITS[part]:
@@ -157,7 +165,9 @@ def infer(bank, out, folder, air_dir, task, part, device, deadline):
     return frames
 
 
-def evaluate(bank, out, folders, air_dir, deadline):
+def evaluate(bank, out, folders, air_dir, deadline, detector_factory=None):
+    options = {} if detector_factory is None else {"detector_factory": detector_factory}
+
     def truth(part):
         return {int(k): v for k, v in load(bank / (part + ".json")).items()}
 
@@ -175,6 +185,7 @@ def evaluate(bank, out, folders, air_dir, deadline):
                     "validation",
                     torch.device("cuda", i % torch.cuda.device_count()),
                     deadline,
+                    **options,
                 )
                 for i, (task, folder) in enumerate(folders.items())
             }
@@ -193,6 +204,7 @@ def evaluate(bank, out, folders, air_dir, deadline):
         "test",
         torch.device("cuda", 0),
         deadline,
+        **options,
     )
     labels = truth("test")
     report = {}
@@ -207,7 +219,7 @@ def evaluate(bank, out, folders, air_dir, deadline):
             "selection": best,
             "frames": len(frames),
             "center_radius_px": RADIUS,
-            "labels": LABELS[task],
+            "labels": LABELS[task] if detector_factory is None else LABELS["songdo"],
             "test": report,
             "IDF1_delta": report["appearance_motion"]["IDF1"]
             - report["motion"]["IDF1"],

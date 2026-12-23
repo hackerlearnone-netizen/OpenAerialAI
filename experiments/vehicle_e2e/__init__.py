@@ -38,7 +38,8 @@ def predict(image, detector, encoder, device):
             scores.append(d["scores"].cpu())
             labels.append(d["labels"].cpu())
     b, s, c = map(torch.cat, (boxes, scores, labels))
-    keep = torch.where(s >= min(THRESHOLDS))[0]
+    valid = torch.isfinite(b).all(1) & torch.isfinite(s) & (b[:, 2:] > b[:, :2]).all(1)
+    keep = torch.where(valid & (s >= min(THRESHOLDS)))[0]
     keep = keep[nms(b[keep], s[keep], 0.45)[:300]]
     if not len(keep):
         return []
