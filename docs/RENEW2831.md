@@ -1,5 +1,7 @@
 # Renew28-31 and Retrieval C/D
 
+[Results and decisions](ROUND_FSP_RENEW28_31_HE.md) | [Aggregate metrics](../results/renew28_31_summary.json) | [Next detection and tracking experiments](RENEW3235.md)
+
 [Private CPU notebook](../notebooks/kaggle_renew2831_prepare.ipynb) | [Private dual T4 notebook](../notebooks/kaggle_renew2831_queue.ipynb) | [Previous measurements](RENEW2023.md#completed-run)
 
 ## Run on Kaggle
