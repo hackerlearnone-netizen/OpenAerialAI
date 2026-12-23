@@ -1,39 +1,58 @@
-# Report round goals after scoring, without changing training identities.
+# Final paired report. Preserve the training archive for resume.
 
-from decimal import Decimal
-
-
-def next_goal(score):
-    prior = Decimal(str(score))
-    if not 0 <= prior <= 1:
-        raise ValueError("Scores must be fractions between zero and one")
-    if prior < Decimal("0.5"):
-        return 0.5
-    return float(min(Decimal(1), prior * Decimal("1.10")))
+from math import isfinite
 
 
-def round_goals(reports, baseline):
-    tests = {}
-    for key, panel in reports.items():
-        previous = baseline.get(key)
-        current = panel["scores"]["V16"]["score"]
-        goal = next_goal(previous) if previous is not None else 0.5
-        result = {
-            "previous": previous,
-            "score": current,
-            "required": goal,
-            "met": current >= goal,
-            "shortfall_pp": 100 * max(0, goal - current),
-            "ceiling_limited": previous is not None and previous * 11 > 10,
-            "next_required": next_goal(current),
-        }
-        tests[key] = result
-        panel["target"]["round_goal"] = result
-    missed = [key for key, result in tests.items() if not result["met"]]
+def compare_panel(scores, metric):
+    old, new = scores["V15"], scores["V16"]
+    if (
+        not sum(old["support"])
+        or old["support"] != new["support"]
+        or old["domain_support"] != new["domain_support"]
+        or not old["domains"]
+        or set(old["domains"]) != set(new["domains"])
+        or set(old["domains"]) != set(old["domain_support"])
+    ):
+        raise ValueError("Unmatched evaluation coverage")
+    deltas = {}
+
+    def compare(key, a, b):
+        if not all(isfinite(x) and 0 <= x <= 1 for x in (a, b)):
+            raise ValueError("Invalid score")
+        deltas[key] = 100 * (b - a)
+
+    compare("overall", old["score"], new["score"])
+    for name, value in old["domains"].items():
+        compare("domain/" + name, value, new["domains"][name])
+    missing = []
+    for i, (n, a, b) in enumerate(
+        zip(old["support"], old["per_class"], new["per_class"], strict=True)
+    ):
+        if n:
+            compare(f"class/{i}", a, b)
+        else:
+            missing.append(i)
     return {
+        "metric": metric,
+        "delta_pp": deltas,
+        "regressions": [k for k, d in deltas.items() if d < 0],
+        "unsupported_classes": missing,
+        "world_rank": None,
+        "rank_status": "private_protocol",
+        "image_retention": "unmeasured",
+    }
+
+
+def round_goals(panels):
+    tests = {}
+    for key, panel in panels.items():
+        tests[key] = panel["target"] = compare_panel(
+            panel["scores"], panel["target"]["metric"]
+        )
+    return {
+        "objective": "lead matched public benchmarks and continue improving",
         "tests": tests,
-        "passed": len(tests) - len(missed),
-        "total": len(tests),
-        "missed": missed,
-        "all_met": len(tests) == 13 and not missed,
+        "regressions": [k for k, t in tests.items() if t["regressions"]],
+        "incomplete": [k for k, t in tests.items() if t["unsupported_classes"]],
+        "promotion": "hold_pending_independent_image_and_benchmark_checks",
     }

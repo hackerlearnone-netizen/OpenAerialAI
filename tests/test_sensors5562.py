@@ -227,24 +227,25 @@ def test_growth_worker():
         for n in cell.body
         if isinstance(n, ast.Assign) and getattr(n.targets[0], "id", None) == "WORKER"
     )
-    assert "round_goals(panels," in worker
+    assert "round_goals(panels)" in worker
     import runpy
 
     helper = runpy.run_path(str(ROOT / "tools/sensor_goals.py"))
     assert (ROOT / "tools/sensor_goals.py").read_text() in worker
-    goal = helper["next_goal"]
-    assert [goal(x) for x in (0, 0.49999, 0.5, 0.6, 0.95, 1)] == [
-        0.5,
-        0.5,
-        0.55,
-        0.66,
-        1,
-        1,
-    ]
-    panels = {
-        k: {"scores": {"V16": {"score": v}}, "target": {}}
-        for k, v in [("x", 0.55), ("y", 0.59), ("new", 0.5)]
+    old = {
+        "score": 0.4,
+        "support": [2, 1, 0],
+        "per_class": [0.2, 0.6, 0],
+        "domains": {"a": 0.4},
+        "domain_support": {"a": [2, 1, 0]},
     }
-    growth = helper["round_goals"](panels, {"x": 0.5, "y": 0.6})
-    assert growth["missed"] == ["y"]
-    assert panels["x"]["target"]["round_goal"]["next_required"] == 0.605
+    new = dict(old, score=0.5, per_class=[0.5, 0.5, 0], domains={"a": 0.3})
+    panels = {"x": {"scores": {"V15": old, "V16": new}, "target": {"metric": "mIoU"}}}
+    report = helper["round_goals"](panels)
+    assert report["regressions"] == ["x"]
+    assert report["tests"]["x"]["regressions"] == ["domain/a", "class/1"]
+    assert report["tests"]["x"]["world_rank"] is None
+    assert report["incomplete"] == ["x"]
+    new["support"] = [1, 1, 0]
+    with pytest.raises(ValueError):
+        helper["round_goals"](panels)
