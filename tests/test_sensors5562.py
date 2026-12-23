@@ -217,3 +217,34 @@ def test_crop():
     mask[0, -1, -1] = 3
     x, y = s.rare_crop(mask[:, None].float(), mask, torch.ones(10))
     assert y[0].max() == 3 and torch.equal(x[:, 0], y)
+
+
+def test_growth_worker():
+    nb = json.loads((ROOT / "notebooks/sensors55_62_queue.ipynb").read_bytes())
+    cell = ast.parse("".join(nb["cells"][-1]["source"]))
+    worker = next(
+        ast.literal_eval(n.value)
+        for n in cell.body
+        if isinstance(n, ast.Assign) and getattr(n.targets[0], "id", None) == "WORKER"
+    )
+    assert "round_goals(panels," in worker
+    import runpy
+
+    helper = runpy.run_path(str(ROOT / "tools/sensor_goals.py"))
+    assert (ROOT / "tools/sensor_goals.py").read_text() in worker
+    goal = helper["next_goal"]
+    assert [goal(x) for x in (0, 0.49999, 0.5, 0.6, 0.95, 1)] == [
+        0.5,
+        0.5,
+        0.55,
+        0.66,
+        1,
+        1,
+    ]
+    panels = {
+        k: {"scores": {"V16": {"score": v}}, "target": {}}
+        for k, v in [("x", 0.55), ("y", 0.59), ("new", 0.5)]
+    }
+    growth = helper["round_goals"](panels, {"x": 0.5, "y": 0.6})
+    assert growth["missed"] == ["y"]
+    assert panels["x"]["target"]["round_goal"]["next_required"] == 0.605

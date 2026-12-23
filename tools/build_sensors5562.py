@@ -33,6 +33,32 @@ def pair(train):
             ),
         ],
     )
+    if train:
+        # Only the worker's postprocessing changes. Preserve the training payload hash.
+        prior = json.loads((ROOT / "results/sensors46_54_summary.json").read_bytes())[
+            "54"
+        ]
+        scores = {k: v["scores"][v["selected"]]["score"] for k, v in prior.items()}
+        helper = (ROOT / "tools/sensor_goals.py").read_text(encoding="utf8")
+        update(
+            -1,
+            [
+                ("import sys,json,torch,os", helper + "\nimport sys,json,torch,os"),
+                (
+                    '        write(out/"summary.json",scores)',
+                    f"""        panels=scores["62"]
+        goals=load(out/"targets.json")
+        growth=round_goals(panels,{scores!r})
+        goals["round_goals"]=growth
+        goals["tests"]={{k:p["target"] for k,p in panels.items()}}
+        write(out/"targets.json",goals)
+        write(out/"benchmark.json",panels)
+        write(out/"progress.json",scores)
+        write(out/"summary.json",scores)
+        print("Round targets met",growth["passed"],"of",growth["total"],"missed",growth["missed"],flush=True)""",
+                ),
+            ],
+        )
     return nb
 
 

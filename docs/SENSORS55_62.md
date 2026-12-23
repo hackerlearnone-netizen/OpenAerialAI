@@ -10,7 +10,19 @@
 4. Interrupt once, wait for saving and Drive synchronization, then rerun the same GPU notebook with the same code, task order, PyTorch version and inputs. Update the rate if changing GPU. Portable checkpoints contain the optimizer, RNG, epoch and next batch. A hard disconnect may lose work since the latest save. Interrupted validation, policy fitting or a benchmark panel can repeat. Completed expert weights are verified before reuse.
 5. Retain the entire private `sensors5562-v1/55-56-57-58-59-60-61-62` folder. Nine fits retain 113 epoch snapshots and nine best snapshots. See `runs/weights.json`, `progress.json`, `router-v16.json`, `benchmark.json`, `targets.json` and final `summary.json`. Only a reviewed summary is needed for analysis. Do not publish weights or raw inputs.
 
-## Absolute target
+## Round goals
+
+For each panel, use the last completed router score on the same split and metric. Below 50%, aim for 50%. At or above 50%, aim for a **10% relative gain** over that score, capped at 100%. A new panel starts at 50%. Apply the rule again to the measured result each round. A regression remains visible even when a score clears the floor.
+
+| Panel | V15 | V16 goal |
+| --- | ---: | ---: |
+| Forest LOW | 64.17% | 70.59% |
+| Brussels | 58.46% | 64.31% |
+| WorldCover N48E016 and N50E014 | 51.28% | 56.41% |
+
+The other ten panels have a 50% goal. The GPU worker computes these goals after evaluation from the unrounded [previous results](../results/sensors46_54_summary.json). See `targets.json` under `round_goals` and individual `summary.json` panels under `62 → target → round_goal`. The field `next_required` gives the following round's goal. The training payload and checkpoint identity are unchanged. Existing CPU preparations work with the updated queue.
+
+## Absolute floor
 
 The goal is **at least 50% on each of 13 panels**. Decisions use unrounded scores. The panel metric is foreground mIoU for urban segmentation, mIoU for land cover, macro F1 for point and spectral classification, and positive-class IoU for change. No average across tasks can compensate for a failed panel.
 
