@@ -54,7 +54,7 @@ Test follows selection. No auto-promotion. Keep per-frame IDs private.
 | Set | Current reference (%) | Required checks |
 |---|---|---|
 | Renew20 | Songdo truck AP50 81.62 | Compare class-specific merging with fixed experts on all four classes and scales. |
-| Renew21 | HIT thermal car AP50 23.45 | Use a separate rights-reviewed training source. Keep all 579 HIT frames external. |
+| Renew21 | HIT thermal car AP50 23.45 | Adapt on grayscale KIOS. Keep all 579 HIT frames external. |
 | Renew22 | pNEUMA precision 37.31, recall 40.51 | Replay identical video with the tracker frozen. Count misses and duplicates. |
 | Renew23 | End-to-end IDF1 27.27 | Freeze detections. Compare association by motion and appearance, switches and MOTA. |
 | Retrieval A and B | Vehicle Re-ID mAP 16.07, visual search mAP 87.10 | Keep IDs separate across splits. Compare identical queries and report lost matches and latency. |
@@ -65,7 +65,7 @@ Test follows selection. No auto-promotion. Keep per-frame IDs private.
 | Fusion | Gated mIoU 88.36, optical 88.70 | Evaluate clear, obscured and missing inputs against single sensors. |
 | Spatial | MS6 accuracy 88.78 | Compare band normalization on a geographic holdout. Audit other Smart02 panels before retraining. |
 
-These later sets are proposals. Keep Kaggle and Colab budgets separate.
+[Renew20-23 and Retrieval A/B](RENEW2023.md) share one private dual-T4 queue. Maps, Champions, Fusion and Spatial remain proposals. Keep Kaggle and Colab budgets separate.
 Choose on validation and preserve all checkpoints. Confirm on fresh data
 before promotion. The repeated private tests are exploratory.
 
