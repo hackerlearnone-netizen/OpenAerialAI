@@ -186,3 +186,12 @@ def test_fit_private(tmp_path, monkeypatch, domain):
         folder, tmp_path, domain, torch.device("cpu"), float("inf")
     )
     assert len(weights) == 5 and len(metrics["panels"]) == 2
+
+
+@pytest.mark.parametrize("prefix", ["", "VisDrone2019-DET-test-dev/"])
+def test_archive_layout(prefix):
+    image = prefix + "images/abc.jpg"
+    label = prefix + "annotations/abc.txt"
+    assert list(v.test_pairs([image, label, "thumbs/abc.jpg"])) == [(image, label)]
+    with pytest.raises(ValueError, match="Missing annotation"):
+        list(v.test_pairs([image]))

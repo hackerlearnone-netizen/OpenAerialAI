@@ -8,7 +8,7 @@ import subprocess
 import sys
 import time
 from concurrent.futures import ThreadPoolExecutor
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 from zipfile import ZipFile
 
 import numpy as np
@@ -58,6 +58,18 @@ def jobs(plan):
     return (list(DOMAINS) if plan != "references" else []) + (
         list(REFS) if plan != "open" else []
     )
+
+
+def test_pairs(names):
+    entries = set(names)
+    for name in sorted(names):
+        path = PurePosixPath(name)
+        if path.parent.name != "images" or path.suffix.lower() != ".jpg":
+            continue
+        label = str(path.parent.parent / "annotations" / (path.stem + ".txt"))
+        if label not in entries:
+            raise ValueError("Missing annotation for " + name)
+        yield name, label
 
 
 def annotations(text, w, h):
@@ -138,18 +150,17 @@ def prepare(bank, source, plan, inputs, end):
     assets["test.zip"] = sha
     rows = []
     with ZipFile(bank / "test.zip") as z:
-        for name in sorted(
-            n for n in z.namelist() if n.endswith(".jpg") and "/images/" in n
-        ):
+        for name, label in test_pairs(z.namelist()):
             check(end)
             with Image.open(io.BytesIO(z.read(name))) as im:
                 w, h = im.size
-            label = name.replace("/images/", "/annotations/")[:-4] + ".txt"
             rows.append(
                 [name, w, h, annotations(z.read(label).decode("utf-8-sig"), w, h)]
             )
     if len(rows) != 1610 or len({x[0] for x in rows}) != 1610:
-        raise ValueError("Wrong split")
+        raise ValueError(
+            f"Expected 1610 distinct test-dev images, found {len(rows)} entries and {len({x[0] for x in rows})} unique names"
+        )
     write(bank / "frames.json", {"rows": rows})
     assets["frames.json"] = digest(bank / "frames.json")
     write(bank / "ready.json", {**identity, "assets": assets})
