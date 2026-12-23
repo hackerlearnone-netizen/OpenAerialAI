@@ -8,7 +8,7 @@ import textwrap
 from build_studies import ROOT, notebook
 
 
-def build(train, frontier=False, advanced=False, sequence=False):
+def build(train, frontier=False, advanced=False, sequence=False, routing=False):
     import io
     import zipfile
 
@@ -33,6 +33,7 @@ def build(train, frontier=False, advanced=False, sequence=False):
             *(("frontier",) if frontier else ()),
             *(("sensors3745",) if advanced else ()),
             *(("sensors4654",) if sequence else ()),
+            *(("sensors5562",) if routing else ()),
         ),
     )
     buf = io.BytesIO()
