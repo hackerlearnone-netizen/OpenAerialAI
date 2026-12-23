@@ -1,5 +1,7 @@
 # VisDrone transfer arena
 
+[Results and decisions](ROUND_VISARENA_3641_HE.md) | [Next queue](RENEW3641.md)
+
 Private research only. The two default queues can run concurrently. No
 VisDrone training, no pseudo-labeling, no distillation from the comparison
 models and no release. The model development branch uses the existing

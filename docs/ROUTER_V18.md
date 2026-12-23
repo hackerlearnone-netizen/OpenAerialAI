@@ -1,5 +1,7 @@
 # Router V18 and the post-VisArena audit
 
+[Results and decisions](ROUND_VISARENA_3641_HE.md) | [Next queue](RENEW3641.md)
+
 [Last round](ROUND_ATLAS_V17.md) | [V17 source requirements](SENSORS63_70.md) | [VisArena restrictions](VISDRONE_ARENA.md)
 
 ## Sensors71-72 on Colab

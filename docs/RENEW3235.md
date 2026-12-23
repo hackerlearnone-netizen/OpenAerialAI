@@ -1,5 +1,7 @@
 # Renew32-35 | Private Kaggle queue
 
+[Results and decisions](ROUND_VISARENA_3641_HE.md) | [Next queue](RENEW3641.md)
+
 [Results motivating the study](ROUND_FSP_RENEW28_31_HE.md) | [CPU preparation](../notebooks/kaggle_renew3235_prepare.ipynb) | [Two T4 queue](../notebooks/kaggle_renew3235_queue.ipynb)
 
 ## Inputs and order
