@@ -67,3 +67,59 @@ thermal adaptation still needs an independent eligible thermal source.
 Repeated private test sets cannot establish public rank.
 
 Rebuild with `python tools/build_renew2023.py`. Run `python -m pytest tests/test_renew2023.py`.
+
+## Completed run
+
+[Aggregate results](../results/renew20_23_summary.json) | [Next queue](RENEW2831.md)
+
+Both lanes reached three completed tasks. The private manifest lists eleven
+epoch checkpoints and three best checkpoints. The public summary replaces
+hit and clean frame lists with counts and omits individual tracking frame
+counts. All AP, rank, IDF1 and MOTA values below are percentages.
+
+### Renew20
+
+| Songdo test, 500 frames | Original AP50 | Half detail | Quarter detail |
+|---|---:|---:|---:|
+| Tiny13 | 77.45 | 50.04 | 12.86 |
+| Truck14 | 76.99 | 51.51 | 14.01 |
+| Tiny19 | 77.93 | 73.82 | 57.74 |
+| Tiny13 with Truck14 | 77.50 | 50.89 | 12.97 |
+| Tiny19 with Truck14 | 77.85 | 63.34 | 46.97 |
+
+Validation retained Tiny13. Tiny19 led test mean AP50 at all three scales,
+but triggered retention flags on original frames. Replacing its truck
+predictions with Truck14 reduced quarter-detail truck AP from 46.62 to 3.54.
+Keep both generations for comparison. Reduced detail is simulated.
+
+### Renew21
+
+On 579 HIT-UAV thermal test frames, car AP50 rose from 29.68 for Person18
+to 35.29 for Transfer21. True positives rose from 595 to 736 and false
+positives from 1,966 to 2,911. The candidate gained 40 hit frames, lost
+15 and lost all four previously clean frames. Parking RGB AP50 moved from
+64.43 to 64.53. Retain Transfer21 as a starting point for thermal training
+and check false alarms explicitly.
+
+### Renew22 and Renew23
+
+| pNEUMA test | TP | FP | FN | Switches | IDF1 | MOTA |
+|---|---:|---:|---:|---:|---:|---:|
+| Pyramid | 4407 | 7404 | 6472 | 220 | 27.27 | -29.57 |
+| Tiny19 | 5261 | 17930 | 5618 | 360 | 19.38 | -119.76 |
+
+Both use appearance weight 0.45. Keep Pyramid. Tiny19 gained matches but
+more than doubled false alarms. Appearance weight 0.70 reduced switches to
+210 while IDF1 fell to 27.12. Validation retained 0.45. Prioritize detection
+confidence calibration before changing association again.
+
+### Retrieval
+
+| Validation-selected variant evaluated on test | mAP before / after | Rank-1 before / after | Rank-5 before / after | Rank-1 gained / lost |
+|---|---:|---:|---:|---:|
+| A, VeRi direct, 200 queries | 16.07 / 16.83 | 22 / 21.5 | 44.5 / 45 | 12 / 13 |
+| B, AID expanded, 1000 queries | 87.10 / 90.56 | 90.9 / 92.8 | 95.2 / 94.9 | 35 / 16 |
+
+Keep both under review. AID measures scene retrieval. VeRi uses street
+cameras. Neither establishes aerial identity tracking. Test panels have
+been inspected repeatedly and do not support a public ranking.
