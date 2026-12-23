@@ -9,7 +9,8 @@ from build_studies import ROOT, notebook, snapshot
 
 
 def build(train, version="renew2"):
-    frontier = version == "renew36"
+    latest = version == "renew711"
+    frontier = version == "renew36" or latest
     e2e = version == "vehicle_e2e" or frontier
     raw = snapshot(
         [ROOT / "src", ROOT / "experiments"],
@@ -29,6 +30,7 @@ def build(train, version="renew2"):
             "renew2",
             *(("vehicle_e2e",) if e2e else ()),
             *(("frontier",) if frontier else ()),
+            *(("renew711",) if latest else ()),
         ),
     )
 
@@ -50,6 +52,8 @@ def build(train, version="renew2"):
         runner = "import sys\nfrom vehicle_e2e.run import run\n_,_,mode,source,minutes,resume=sys.argv\nrun(source,mode,int(minutes),resume=='True')\n"
     if frontier:
         runner = runner.replace("vehicle_e2e.run", "frontier.detection")
+    if latest:
+        runner = runner.replace("frontier.detection", "renew711.run")
     sha = hashlib.sha256(raw + runner.encode() + version.encode()).hexdigest()
     mode = "queue" if train else "prepare"
     title = "# TUFSeg and UEIKAP | Independent initialization | " + (
@@ -130,6 +134,12 @@ with tempfile.TemporaryDirectory() as tmp:
             "# Renew3–6 and Vehicle E2E V2 | Private "
             + ("T4 x2 queue" if train else "CPU audit")
             + " | [Run guide](https://github.com/hackerlearnone-netizen/OpenAerialAI/blob/main/docs/FRONTIER.md)"
+        )
+    if latest:
+        title = (
+            "# Renew7–11 | Vehicle E2E V3 and Router V12 | Private "
+            + ("T4 x2" if train else "CPU preparation with Internet")
+            + " | [Inputs and run guide](https://github.com/hackerlearnone-netizen/OpenAerialAI/blob/main/docs/RENEW711.md)"
         )
     return notebook(title, settings, code)
 
