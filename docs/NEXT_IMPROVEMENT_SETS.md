@@ -8,6 +8,8 @@ Keep the incumbent available. Require independent real low-resolution scenes
 and new sites before claiming generalization. Keep models private pending
 explicit owner approval.
 
+[Renew18–19 and Sensors55–62 results](ROUND_1819_5562.md) · [Renew24–27](RENEW2427.md) · [Sensors63–70 and Router V17](SENSORS63_70.md)
+
 ## Public benchmarks
 
 Start with [VisDrone DET](https://github.com/VisDrone/VisDrone2018-DET-toolkit)
