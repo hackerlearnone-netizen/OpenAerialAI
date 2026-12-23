@@ -65,7 +65,7 @@ Test follows selection. No auto-promotion. Keep per-frame IDs private.
 | Fusion | Gated mIoU 88.36, optical 88.70 | Evaluate clear, obscured and missing inputs against single sensors. |
 | Spatial | MS6 accuracy 88.78 | Compare band normalization on a geographic holdout. Audit other Smart02 panels before retraining. |
 
-[Renew20-23 and Retrieval A/B](RENEW2023.md) share one private dual-T4 queue. [Maps05-07 and Champions02-03](ATLAS.md) share one private Colab queue. Fusion and Spatial remain proposals. Keep Kaggle and Colab budgets separate.
+[Renew20-23 and Retrieval A/B](RENEW2023.md) share one private dual-T4 queue. [Maps05-07 and Champions02-03](ATLAS.md) share one private Colab queue. [Fusion and Spatial](FSP.md) run in a separate private Colab queue. Keep Kaggle and Colab budgets separate.
 Choose on validation and preserve all checkpoints. Confirm on fresh data
 before promotion. The repeated private tests are exploratory.
 
