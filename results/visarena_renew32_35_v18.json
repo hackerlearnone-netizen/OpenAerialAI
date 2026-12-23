@@ -1707,5 +1707,89 @@
         "43-transformer": 343
       }
     }
+  },
+  "reference_retention": {
+    "vehicles": {
+      "yolo11/full vs yolo11/tiles": {
+        "frames": 1610,
+        "small": 24360,
+        "small_before": 16555,
+        "small_after": 17556,
+        "small_gained": 1819,
+        "small_lost": 818,
+        "frames_gaining_small": 578,
+        "frames_losing_small": 423,
+        "frames_with_fewer_matches": 408,
+        "fp_before": 6154,
+        "fp_after": 9585
+      },
+      "yolo26/full vs yolo26/tiles": {
+        "frames": 1610,
+        "small": 24360,
+        "small_before": 16417,
+        "small_after": 17369,
+        "small_gained": 1714,
+        "small_lost": 762,
+        "frames_gaining_small": 589,
+        "frames_losing_small": 412,
+        "frames_with_fewer_matches": 361,
+        "fp_before": 6154,
+        "fp_after": 9843
+      },
+      "yolov8/full vs yolov8/tiles": {
+        "frames": 1610,
+        "small": 24360,
+        "small_before": 16134,
+        "small_after": 17338,
+        "small_gained": 2034,
+        "small_lost": 830,
+        "frames_gaining_small": 639,
+        "frames_losing_small": 451,
+        "frames_with_fewer_matches": 388,
+        "fp_before": 6336,
+        "fp_after": 9949
+      }
+    },
+    "people_car": {
+      "yolo11/full vs yolo11/tiles": {
+        "frames": 1610,
+        "small": 42906,
+        "small_before": 22995,
+        "small_after": 24799,
+        "small_gained": 3419,
+        "small_lost": 1615,
+        "frames_gaining_small": 904,
+        "frames_losing_small": 678,
+        "frames_with_fewer_matches": 373,
+        "fp_before": 6890,
+        "fp_after": 10096
+      },
+      "yolo26/full vs yolo26/tiles": {
+        "frames": 1610,
+        "small": 42906,
+        "small_before": 23257,
+        "small_after": 24861,
+        "small_gained": 3164,
+        "small_lost": 1560,
+        "frames_gaining_small": 895,
+        "frames_losing_small": 662,
+        "frames_with_fewer_matches": 360,
+        "fp_before": 6807,
+        "fp_after": 10191
+      },
+      "yolov8/full vs yolov8/tiles": {
+        "frames": 1610,
+        "small": 42906,
+        "small_before": 22316,
+        "small_after": 24595,
+        "small_gained": 3865,
+        "small_lost": 1586,
+        "frames_gaining_small": 947,
+        "frames_losing_small": 680,
+        "frames_with_fewer_matches": 338,
+        "fp_before": 7089,
+        "fp_after": 10602
+      }
+    }
   }
 }
