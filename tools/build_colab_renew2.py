@@ -8,7 +8,7 @@ import textwrap
 from build_studies import ROOT, notebook
 
 
-def build(train, frontier=False):
+def build(train, frontier=False, advanced=False):
     import io
     import zipfile
 
@@ -31,6 +31,7 @@ def build(train, frontier=False):
             "renew",
             "renew2",
             *(("frontier",) if frontier else ()),
+            *(("sensors3745",) if advanced else ()),
         ),
     )
     buf = io.BytesIO()
@@ -59,6 +60,8 @@ CU_PER_HOUR = None  # GPU only. Enter the current rate from Resources.
 """
     if frontier:
         settings = settings.replace('["air", "sim"]', str(list(range(28, 37))))
+    if advanced:
+        settings = settings.replace(str(list(range(28, 37))), str(list(range(37, 46))))
     code = (
         budget
         + "\nTRAIN="
@@ -88,6 +91,31 @@ CU_PER_HOUR = None  # GPU only. Enter the current rate from Resources.
             "        drive.mount(",
             '        if 36 in TASKS and (TASKS[-1]!=36 or len(TASKS)<2):\n            raise ValueError("Router must follow one or more training tasks")\n        if not TRAIN:\n            subprocess.check_call([sys.executable,"-m","pip","install","-q","rasterio>=1.4,<2","laspy>=2.5,<3"])\n        drive.mount(',
         )
+        if advanced:
+            runner = (
+                runner.replace(
+                    "frontier.data import prepare", "sensors3745 import prepare"
+                )
+                .replace("frontier.sensors import trial", "sensors3745 import trial")
+                .replace("sensors2836-v1", "sensors3745-v1")
+                .replace("range(28,37)", "range(37,46)")
+                .replace(
+                    "if 36 in TASKS and (TASKS[-1]!=36 or len(TASKS)<2):",
+                    "if TASKS!=sorted(TASKS) or TASKS[0]>=44 or (45 in TASKS and 44 not in TASKS):",
+                )
+                .replace(
+                    "Router must follow one or more training tasks",
+                    "Sort task IDs, select a training task and include 44 before 45",
+                )
+            )
+            runner = runner.replace("digest(bank/name)", "digest(bank.parents[2]/name)")
+            return notebook(
+                "# Sensors37–45 | Private "
+                + ("L4/A100 queue" if train else "CPU preparation")
+                + " | [Run guide](https://github.com/hackerlearnone-netizen/OpenAerialAI/blob/main/docs/SENSORS37_45.md)",
+                settings,
+                code + runner,
+            )
         return notebook(
             "# Sensors28–36 | Private "
             + ("L4/A100 queue" if train else "CPU preparation")
