@@ -23,3 +23,5 @@ In `MyDrive/OpenAerialAI/adaptation-v1/champions-v1/runs/champions01/`:
 - `weights.json` indexes each new best checkpoint, seed, labels, expert and SHA-256. Keep the per-expert `best.safetensors`, `fit.json` and `result.json` with the original base checkpoints. LoRA files contain the trained parameters including the head. Recreate the same architecture and adapters before restoring. Full tuning stores the trained backbone and head. The earlier Smart02 run discarded its trained weights. Only its measurements and saved predictions are reused.
 
 Regenerate both notebooks with `python tools/build_champions.py`.
+
+[Smart RGB01](SMART_RGB_HE.md) replays the archived EuroSAT decisions and evaluates the six retained Champions01 LoRA checkpoints with frozen routing policies on TorchGeo RGB.
