@@ -1,5 +1,7 @@
 # OpenAerialAI
 
+[Flagship RGB01 results and RGB02 Colab](docs/FLAGSHIP_RGB02_HE.md) · [EuroSAT RGB comparison](results/flagship_rgb_comparison.csv) — 98.09% on 5,400 test images, eighth in a local comparison with 103 published models.
+
 Founded and led by **Yehuda Rubin (יהודה רובין)** ([public attribution](AUTHORS.md)).
 
 **[מצב הפרויקט והוראות הרצה בעברית](docs/STATUS_HE.md)** · [Benchmark comparisons](docs/WORLD_BENCHMARKS_HE.md) · [MoE V31–36 results](docs/ROUND_MOE3136_HE.md) · [Kaggle V37–42 and detectors](docs/MOE_V37_42.md) · [Flagship Colab](docs/FLAGSHIP_RUN_HE.md)
