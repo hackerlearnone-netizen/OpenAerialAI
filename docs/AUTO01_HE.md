@@ -1,5 +1,7 @@
 # Auto01 · בדיקת המערכת מקצה לקצה
 
+**לבדיקת המודל המלא בלבד על קבוצות המבחן של הבנצ׳מרקים השתמשו ב[מסלול החיזוי הישיר](AUTO_PUBLIC_HE.md).** המחברת המעורבת להלן מיועדת לאבחון פנימי.
+
 [הכנה ב־CPU](https://colab.research.google.com/github/hackerlearnone-netizen/OpenAerialAI/blob/main/notebooks/auto01_prepare.ipynb) · [תור L4 או A100](https://colab.research.google.com/github/hackerlearnone-netizen/OpenAerialAI/blob/main/notebooks/auto01_queue.ipynb) · [ממשק החיזוי](../experiments/auto_e2e/predictor.py) · [מעריך](../experiments/auto_e2e/__init__.py)
 
 ## מה נמדד

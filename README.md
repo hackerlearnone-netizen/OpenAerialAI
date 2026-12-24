@@ -1,5 +1,7 @@
 # OpenAerialAI
 
+[Run the full frozen Auto01 on public test splits](docs/AUTO_PUBLIC_HE.md) · Separate results for each benchmark, no expert training or leaderboard submission.
+
 [Auto01 end-to-end evaluation](docs/AUTO01_HE.md) compares single experts, fixed family routing and automatic inference on the same mixed inputs. Private research candidate, results pending.
 
 [Flagship RGB01 results and RGB02 Colab](docs/FLAGSHIP_RGB02_HE.md) · [EuroSAT RGB comparison](results/flagship_rgb_comparison.csv) — 98.09% on 5,400 test images, eighth in a local comparison with 103 published models.
