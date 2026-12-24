@@ -23,6 +23,20 @@ probs={k:torch.full((2,2,32,32),i) for i,k in enumerate(['optical','gated','sar'
 for i,k in enumerate(['paired','obscured','no_optical','no_sar']):
  assert c.route(c.condition(x,k),probs,.15).unique().item()==[0,1,2,0][i]
 assert c.arena.views(100,100,True)[-1]==(40,40,100,100)
+from unittest.mock import patch
+from types import SimpleNamespace
+from PIL import Image
+class Detector(torch.nn.Module):
+    transform=SimpleNamespace()
+    def forward(self, images):
+        assert not torch.is_grad_enabled()
+        return [dict(boxes=torch.tensor([[336.,192.,1008.,576.]]),scores=torch.tensor([.9]),labels=torch.tensor([3]))]
+with patch.object(torch.Tensor,"cuda",lambda x:x):
+    forward=c.infer(Detector())
+    image=Image.new("RGB",(1344,768))
+    row,=c.arena.frame(image,forward,False)
+    assert row[0]==2 and row[2:]==[336.,192.,672.,384.]
+    assert len(c.arena.frame(image,forward,True))==4
 from pathlib import Path
 root=Path('test')
 for view in ['full','tiles']:
@@ -31,6 +45,19 @@ for view in ['full','tiles']:
 c.write(root/'frames.json',{'rows':[['a',64,64,[[2,0,0,10,10]]]]})
 for _ in range(2):
  assert c.retention(root,root,['vehicles'],float('inf'))['vehicles']['small_gained']==1
+bank=root/"visarena-transfer"
+out=bank/"runs"
+out.mkdir(parents=True)
+c.write(bank/"ready.json",{"plan":"transfer","source":"d9a6cbebe93c5434c45fcff9d24ae36b8f0713457cd6e1c545b349f7036c2a93","assets":{}})
+c.write(out/"summary.json",{})
+with patch.object(torch.cuda,"get_device_name",return_value="NVIDIA L4"):
+    c.execute(root,"queue","transfer","current",float("inf"))
+    c.execute(root,"queue","transfer","current",float("inf"))
+    c.write(bank/"ready.json",{"plan":"transfer","source":"unrelated","assets":{}})
+    try:c.execute(root,"queue","transfer","current",float("inf"))
+    except ValueError as exc:assert str(exc)=="Wrong CPU output"
+    else:raise AssertionError("Unexpected CPU version accepted")
+root=Path("combined")
 calls=[]
 def worker(root,stage,item,source,end):
     calls.append(item)
