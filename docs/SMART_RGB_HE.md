@@ -1,6 +1,6 @@
 # Smart RGB01 · בדיקת EuroSAT RGB ללא אימון מומחים
 
-[הכנה ב־CPU](https://colab.research.google.com/github/hackerlearnone-netizen/OpenAerialAI/blob/main/notebooks/smart_rgb_prepare.ipynb) · [הרצה ב־L4 או A100](https://colab.research.google.com/github/hackerlearnone-netizen/OpenAerialAI/blob/main/notebooks/smart_rgb_queue.ipynb) · [קוד הבדיקה](../experiments/smart_rgb/)
+[הכנה ב־CPU](https://colab.research.google.com/github/yehuda-rubin/OpenAerialAI/blob/main/notebooks/smart_rgb_prepare.ipynb) · [הרצה ב־L4 או A100](https://colab.research.google.com/github/yehuda-rubin/OpenAerialAI/blob/main/notebooks/smart_rgb_queue.ipynb) · [קוד הבדיקה](../experiments/smart_rgb/)
 
 ## מה נבדק
 
@@ -8,7 +8,7 @@
 
 | פלט | משקלים וקלט | משמעות |
 |---|---|---|
-| archived_jpeg_seed42 | שחזור מתחזיות Smart02 על JPEG | אימות הדוח ההיסטורי של הראוטר (98.65%) ושל Router V2. [גרסת Smart02](https://github.com/hackerlearnone-netizen/OpenAerialAI/blob/ab741cc/experiments/arena/__init__.py#L171) הסירה את המשקלים לאחר החיזוי |
+| archived_jpeg_seed42 | שחזור מתחזיות Smart02 על JPEG | אימות הדוח ההיסטורי של הראוטר (98.65%) ושל Router V2. [גרסת Smart02](https://github.com/yehuda-rubin/OpenAerialAI/blob/ab741cc/experiments/arena/__init__.py#L171) הסירה את המשקלים לאחר החיזוי |
 | original_heads | [Champions01](CHAMPIONS.md), זרעים 137 ו־2026, שישה קובצי משקלים | חיזוי מהייצוג הקפוא באמצעות כל ראש שמור. הקלט הוא ערוצי RGB מ־EuroSAT של TorchGeo אחרי נרמול לפי ערוץ. ההבדל מול JPEG עשוי לשנות ביצועים |
 | linear_probes | אותם שישה מקודדים קפואים וקלט TorchGeo | לכל מומחה מותאם רק מסווג ליניארי חדש דרך geo-eval-harness 0.5.0. חישוב הראוטרים על הסתברויות המסווגים הוא בדיקה נוספת שלנו |
 

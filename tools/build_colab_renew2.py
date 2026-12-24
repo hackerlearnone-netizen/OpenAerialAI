@@ -114,14 +114,14 @@ CU_PER_HOUR = None  # GPU only. Enter the current rate from Resources.
             return notebook(
                 "# Sensors37–45 | Private "
                 + ("L4/A100 queue" if train else "CPU preparation")
-                + " | [Run guide](https://github.com/hackerlearnone-netizen/OpenAerialAI/blob/main/docs/SENSORS37_45.md)",
+                + " | [Run guide](https://github.com/yehuda-rubin/OpenAerialAI/blob/main/docs/SENSORS37_45.md)",
                 settings,
                 code + runner,
             )
         return notebook(
             "# Sensors28–36 | Private "
             + ("L4/A100 queue" if train else "CPU preparation")
-            + " | [Run guide](https://github.com/hackerlearnone-netizen/OpenAerialAI/blob/main/docs/FRONTIER.md)",
+            + " | [Run guide](https://github.com/yehuda-rubin/OpenAerialAI/blob/main/docs/FRONTIER.md)",
             settings,
             code + runner,
         )
@@ -129,7 +129,7 @@ CU_PER_HOUR = None  # GPU only. Enter the current rate from Resources.
     return notebook(
         "# Vehicle tracking and Re-ID | Private "
         + ("L4/A100 queue" if train else "CPU preparation")
-        + " | [Guide](https://github.com/hackerlearnone-netizen/OpenAerialAI/blob/main/docs/RETRAIN2.md)",
+        + " | [Guide](https://github.com/yehuda-rubin/OpenAerialAI/blob/main/docs/RETRAIN2.md)",
         settings,
         code,
     )

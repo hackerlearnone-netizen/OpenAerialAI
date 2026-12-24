@@ -98,7 +98,7 @@ COLUMNS = {
 }
 INFO = {
     "Paper Link": "N/A",
-    "Code Repository Link ": "https://github.com/hackerlearnone-netizen/OpenAerialAI",
+    "Code Repository Link ": "https://github.com/yehuda-rubin/OpenAerialAI",
     "License": "",
     "Number of HPO trials": "",
     "Additional information about submission": "",

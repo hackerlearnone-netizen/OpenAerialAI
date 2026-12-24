@@ -62,7 +62,7 @@ def build(train, version="renew2"):
         else "CPU. Enable Internet. Save the output privately."
     )
 
-    title += " [Run guide](https://github.com/hackerlearnone-netizen/OpenAerialAI/blob/main/docs/RETRAIN2.md)"
+    title += " [Run guide](https://github.com/yehuda-rubin/OpenAerialAI/blob/main/docs/RETRAIN2.md)"
     settings = "REVIEWED = False\n" + (
         "MINUTES = 90\nRESUME_FROM_PRIVATE_OUTPUT = False\n"
         if train
@@ -120,7 +120,7 @@ with tempfile.TemporaryDirectory() as tmp:
                 if train
                 else "CPU preparation. Enable Internet."
             )
-            + " [Guide](https://github.com/hackerlearnone-netizen/OpenAerialAI/blob/main/docs/VEHICLE_E2E.md)"
+            + " [Guide](https://github.com/yehuda-rubin/OpenAerialAI/blob/main/docs/VEHICLE_E2E.md)"
         )
         code = (
             code.replace("TUFSeg and UEIKAP", "Vehicle evaluation")
@@ -133,13 +133,13 @@ with tempfile.TemporaryDirectory() as tmp:
         title = (
             "# Renew3–6 and Vehicle E2E V2 | Private "
             + ("T4 x2 queue" if train else "CPU audit")
-            + " | [Run guide](https://github.com/hackerlearnone-netizen/OpenAerialAI/blob/main/docs/FRONTIER.md)"
+            + " | [Run guide](https://github.com/yehuda-rubin/OpenAerialAI/blob/main/docs/FRONTIER.md)"
         )
     if latest:
         title = (
             "# Renew7–11 | Vehicle E2E V3 and Router V12 | Private "
             + ("T4 x2" if train else "CPU preparation with Internet")
-            + " | [Inputs and run guide](https://github.com/hackerlearnone-netizen/OpenAerialAI/blob/main/docs/RENEW711.md)"
+            + " | [Inputs and run guide](https://github.com/yehuda-rubin/OpenAerialAI/blob/main/docs/RENEW711.md)"
         )
     return notebook(title, settings, code)
 

@@ -12,7 +12,7 @@ Six models start from random initialization. No data, weights, predictions or ch
 
 ## Colab • independent and optional
 
-[Prepare on CPU](https://colab.research.google.com/github/hackerlearnone-netizen/OpenAerialAI/blob/main/notebooks/renew2_prepare.ipynb) · [Train on L4 or A100](https://colab.research.google.com/github/hackerlearnone-netizen/OpenAerialAI/blob/main/notebooks/renew2_queue.ipynb)
+[Prepare on CPU](https://colab.research.google.com/github/yehuda-rubin/OpenAerialAI/blob/main/notebooks/renew2_prepare.ipynb) · [Train on L4 or A100](https://colab.research.google.com/github/yehuda-rubin/OpenAerialAI/blob/main/notebooks/renew2_queue.ipynb)
 
 1. Use private Drive storage. Review the sources and set `REVIEWED = True` in each notebook. Keep the same ordered `TASKS = ["air", "sim"]` in both. To limit the experiment to real aerial imagery, select `["air"]` in both before starting. Run CPU first. Downloads total about 8 GB with both tasks. Allow extra space for tensors and checkpoints.
 2. After CPU preparation finishes, enter the current Resources rate in `CU_PER_HOUR` on GPU and run all. The queue trains one expert at a time with a default 90-minute window. It shares the estimated 60 CU budget in `MyDrive/OpenAerialAI/sensors-next/budget.json` with earlier runs. Existing reservations count. Run only one Colab writer on this ledger. Kaggle is independent. Provider billing can differ from the estimate.

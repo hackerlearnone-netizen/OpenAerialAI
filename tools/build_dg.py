@@ -51,7 +51,7 @@ def build(train, *, hl=False, arena=False, maps=False, maps23=False, maps04=Fals
     job = series if train else "prepare"
     action = series if train else "prepare-" + series
     intro = f"""# OpenAerialAI · {"D → E → F → G on one L4" if train else "CPU preparation for D through G"}
-[Run guide and data terms](https://github.com/hackerlearnone-netizen/OpenAerialAI/blob/main/docs/DG.md).
+[Run guide and data terms](https://github.com/yehuda-rubin/OpenAerialAI/blob/main/docs/DG.md).
 Use a fresh private session and review the sources. Enter `{action}` in APPROVED_ACTION.
 """
     settings = "# @title 1. Private settings\n"

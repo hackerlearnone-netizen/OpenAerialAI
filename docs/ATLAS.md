@@ -2,7 +2,7 @@
 
 [Completed results and decisions](ROUND_ATLAS_V17.md) | [Next experiments](ROUTER_V18.md)
 
-[CPU preparation](https://colab.research.google.com/github/hackerlearnone-netizen/OpenAerialAI/blob/main/notebooks/atlas_prepare.ipynb) · [L4/A100 queue](https://colab.research.google.com/github/hackerlearnone-netizen/OpenAerialAI/blob/main/notebooks/atlas_queue.ipynb) · [Evaluation policy](NEXT_IMPROVEMENT_SETS.md)
+[CPU preparation](https://colab.research.google.com/github/yehuda-rubin/OpenAerialAI/blob/main/notebooks/atlas_prepare.ipynb) · [L4/A100 queue](https://colab.research.google.com/github/yehuda-rubin/OpenAerialAI/blob/main/notebooks/atlas_queue.ipynb) · [Evaluation policy](NEXT_IMPROVEMENT_SETS.md)
 
 Use the original private Drive. No public upload or registry promotion is part of
 this experiment. Review the [Maps](MAPS.md), [Maps04](MAPS04.md),

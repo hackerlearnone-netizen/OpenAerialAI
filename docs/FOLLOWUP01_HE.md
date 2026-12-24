@@ -1,10 +1,10 @@
 # Followup01 • בדיקות פרטיות של RESISC45 ושל EuroSAT MS
 
-[הכנה ב־CPU](https://colab.research.google.com/github/hackerlearnone-netizen/OpenAerialAI/blob/main/notebooks/followup01_prepare.ipynb) · [תור L4 או A100](https://colab.research.google.com/github/hackerlearnone-netizen/OpenAerialAI/blob/main/notebooks/followup01_queue.ipynb) · [תנאי כניסה למודל הראשי](STABLE_HE.md)
+[הכנה ב־CPU](https://colab.research.google.com/github/yehuda-rubin/OpenAerialAI/blob/main/notebooks/followup01_prepare.ipynb) · [תור L4 או A100](https://colab.research.google.com/github/yehuda-rubin/OpenAerialAI/blob/main/notebooks/followup01_queue.ipynb) · [תנאי כניסה למודל הראשי](STABLE_HE.md)
 
 ## סדר ההרצה
 
-אם כבר הוכנו קבצים או שקיבלתם שגיאת plan.json, התחילו ב[בדיקת מצב ב־CPU](https://colab.research.google.com/github/hackerlearnone-netizen/OpenAerialAI/blob/main/notebooks/auto01_status.ipynb). המחברת קוראת קבצים בלבד, בודקת את הנתיב שהוגדר ומחפשת תוכניות נוספות תחת OpenAerialAI ובעומק תיקייה אחת. היא אינה בודקת סשנים פעילים או את תוכן כל המשקלים. אין להתחיל שוב משימה שרצה כעת.
+אם כבר הוכנו קבצים או שקיבלתם שגיאת plan.json, התחילו ב[בדיקת מצב ב־CPU](https://colab.research.google.com/github/yehuda-rubin/OpenAerialAI/blob/main/notebooks/auto01_status.ipynb). המחברת קוראת קבצים בלבד, בודקת את הנתיב שהוגדר ומחפשת תוכניות נוספות תחת OpenAerialAI ובעומק תיקייה אחת. היא אינה בודקת סשנים פעילים או את תוכן כל המשקלים. אין להתחיל שוב משימה שרצה כעת.
 
 1. הכנת Followup01 ב־CPU עצמאית. אפשר להפעיל אותה לפני [Auto01](AUTO_PUBLIC_HE.md) או במקביל אליו. היא קוראת את Champions01 ואת dg-v1 ואינה יוצרת או משנה את תוכנית Auto01. אין צורך ב־Smart או באימון. בדקו את מקורות הדאטה והמשקלים, ובשתי המחברות הגדירו `SOURCE_AND_WEIGHT_REVIEW = True` אחרי הבדיקה. בחרו Run all.
 2. ברירת המחדל `LANE = "both"` מריצה ms ואז resisc45. אפשר לבחור בנפרד `"ms"` או `"resisc45"` בשתי המחברות ולהריץ על משאבים נפרדים. אין להפעיל שני כותבים לאותו מסלול. לכל מסלול חפשו CPU verified. במסלול RESISC45 ההכנה מורידה שלושה קובצי Parquet מאומתים בסדר גודל של 0.43GB ל־Drive. במסלול MS נעשה שימוש חוזר בקובצי dg-v1.

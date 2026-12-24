@@ -7,12 +7,12 @@
 ## Sensors71-72 on Colab
 
 1. Keep the original Sensors tree in MyDrive/OpenAerialAI/sensors-next.
-   [Prepare on CPU](https://colab.research.google.com/github/hackerlearnone-netizen/OpenAerialAI/blob/main/notebooks/sensors71_72_prepare.ipynb).
+   [Prepare on CPU](https://colab.research.google.com/github/yehuda-rubin/OpenAerialAI/blob/main/notebooks/sensors71_72_prepare.ipynb).
    Check inherited source notices and set REVIEWED=True. Leave TASKS=[71,72].
    Preparation checks hashes for the existing V17 fallback run, validation
    partitions, expert files and their dependencies. Wait for Ready and Drive sync.
 2. After the VisArena Colab GPU run finishes, open the
-   [L4/A100 queue](https://colab.research.google.com/github/hackerlearnone-netizen/OpenAerialAI/blob/main/notebooks/sensors71_72_queue.ipynb).
+   [L4/A100 queue](https://colab.research.google.com/github/yehuda-rubin/OpenAerialAI/blob/main/notebooks/sensors71_72_queue.ipynb).
    Set REVIEWED=True and CU_PER_HOUR from Resources. The shared Sensors
    60 CU estimate includes VisArena and prior sessions. Use one writer.
    Default window 90 minutes. Interrupt once and wait for synchronization.
@@ -46,7 +46,7 @@ No changes to current GPU or preparation notebooks are required.
 * [Private Kaggle CPU notebook](../notebooks/kaggle_visarena_audit.ipynb).
   Attach the open CPU output and complete open GPU output. Run all.
   Internet and GPU are unnecessary.
-* [Colab CPU notebook](https://colab.research.google.com/github/hackerlearnone-netizen/OpenAerialAI/blob/main/notebooks/visarena_audit.ipynb).
+* [Colab CPU notebook](https://colab.research.google.com/github/yehuda-rubin/OpenAerialAI/blob/main/notebooks/visarena_audit.ipynb).
   Use the same Drive as the references queue. Reads the saved reference
   predictions and writes visarena-references/retention.json.
 * Each branch produces retention.json. Keep both files separately.

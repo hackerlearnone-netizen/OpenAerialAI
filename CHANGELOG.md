@@ -17,6 +17,6 @@ This is a retrospective record constructed from the public commit history, not a
 ## 2026-12-19
 - Initial commit and v0.1.0 research scaffold.
 - Subsequent experimental notebooks and v0.14/v0.15 study preparation and measured reports.
-- History starts at [9e773a28](https://github.com/hackerlearnone-netizen/OpenAerialAI/commit/9e773a28bf73f4a75c15c68f29bfcba1cd176318).
+- History starts at [9e773a28](https://github.com/yehuda-rubin/OpenAerialAI/commit/9e773a28bf73f4a75c15c68f29bfcba1cd176318).
 
 For a full source-linked timeline, use the [baseline commit manifest](manifests/baseline-commits.json). No existing history is rewritten.

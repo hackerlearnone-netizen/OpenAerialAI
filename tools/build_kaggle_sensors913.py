@@ -37,7 +37,7 @@ def build(train):
     )
     if not train:
         title += " Attach Sensors03 CPU plus Sensors06-08 CPU and training outputs. Enable INCLUDE_FLIR only after checking training rights."
-    title += " [Run guide](https://github.com/hackerlearnone-netizen/OpenAerialAI/blob/main/docs/SENSORS913.md)"
+    title += " [Run guide](https://github.com/yehuda-rubin/OpenAerialAI/blob/main/docs/SENSORS913.md)"
     settings = "REVIEWED = False\n" + (
         "MINUTES = 90\nRESUME_FROM_PRIVATE_OUTPUT = False\n"
         if train

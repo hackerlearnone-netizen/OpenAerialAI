@@ -4,7 +4,7 @@ See the [Sensors05-08 results](KAGGLE_RESULTS_SENSORS05_08.md), [source terms](T
 
 ## Kaggle instructions
 
-1. Import [CPU preparation](https://raw.githubusercontent.com/hackerlearnone-netizen/OpenAerialAI/main/notebooks/kaggle_sensors09_13_prepare.ipynb) privately. Select CPU with Internet. Attach exactly one full private output of each of the three prior notebooks below. The summary files alone are insufficient.
+1. Import [CPU preparation](https://raw.githubusercontent.com/yehuda-rubin/OpenAerialAI/main/notebooks/kaggle_sensors09_13_prepare.ipynb) privately. Select CPU with Internet. Attach exactly one full private output of each of the three prior notebooks below. The summary files alone are insufficient.
 
 | Prior notebook | Directory | Inputs |
 |---|---|---|
@@ -13,7 +13,7 @@ See the [Sensors05-08 results](KAGGLE_RESULTS_SENSORS05_08.md), [source terms](T
 | Sensors06-08 dual T4 | sensors68-kaggle | Weight index and per-seed training weights |
 
 2. Set REVIEWED = True after review. For all 48 fits set INCLUDE_FLIR = True if permitted. Otherwise the queue contains 45 fits. Leave RESUME_FROM_PRIVATE_OUTPUT = False on first launch. Run all. The CPU installs laspy and lazrs, checks parent files and downloads new inputs. Wait for sensors913-data/ready.json. For thermal, inspect diagnostics.json and six private training previews. Numbers 1 through 4 mean Person, Car, Bicycle and OtherVehicle. Save the whole private CPU output.
-3. Import the [dual T4 queue](https://raw.githubusercontent.com/hackerlearnone-netizen/OpenAerialAI/main/notebooks/kaggle_sensors09_13_queue.ipynb). Attach only the new CPU output on first use. Select T4 x2, review storage and GPU quota, set REVIEWED = True and run all. Two independent workers progress through ordered queues. Router V3 runs when both lanes finish. Allow several GB for full snapshots.
+3. Import the [dual T4 queue](https://raw.githubusercontent.com/yehuda-rubin/OpenAerialAI/main/notebooks/kaggle_sensors09_13_queue.ipynb). Attach only the new CPU output on first use. Select T4 x2, review storage and GPU quota, set REVIEWED = True and run all. Two independent workers progress through ordered queues. Router V3 runs when both lanes finish. Allow several GB for full snapshots.
 4. MINUTES defaults to 180 on CPU and 90 on GPU, adjustable from 5 to 360 per session. These are soft limits. Stop once and wait for saving. Rerun in place to continue. Save the actual working files privately before leaving. For another session attach that stage's usual inputs plus its latest trusted partial output and set RESUME_FROM_PRIVATE_OUTPUT = True. Keep the same notebook revision, thermal choice, data and training package versions.
 5. CPU retries reuse completed datasets. Downloads or the active conversion can repeat. GPU training checkpoints trainable parameters, optimizer, RNGs, permutation, offset and selected parameters during controlled pauses and about every three minutes between updates. A forced shutdown can lose unsaved progress. Validation or inference may repeat. Completed FLIR inference blocks are cached.
 6. Keep both sensors913-data and sensors913-kaggle. Every fit archives full state dictionaries for each completed epoch, best.safetensors, fit.json, predictions and result.json. The temporary optimizer checkpoint is discarded once the fit is finalized. Wait for both lane files, weights.json and summary.json. The top-level summary is sufficient for analysis.

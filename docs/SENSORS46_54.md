@@ -1,6 +1,6 @@
 # Sensors46–54 and Router V15 • private Colab queue
 
-[Previous results](SENSORS37_45_RESULTS.md) · [CPU notebook](https://colab.research.google.com/github/hackerlearnone-netizen/OpenAerialAI/blob/main/notebooks/sensors46_54_prepare.ipynb) · [L4 or A100 notebook](https://colab.research.google.com/github/hackerlearnone-netizen/OpenAerialAI/blob/main/notebooks/sensors46_54_queue.ipynb)
+[Previous results](SENSORS37_45_RESULTS.md) · [CPU notebook](https://colab.research.google.com/github/yehuda-rubin/OpenAerialAI/blob/main/notebooks/sensors46_54_prepare.ipynb) · [L4 or A100 notebook](https://colab.research.google.com/github/yehuda-rubin/OpenAerialAI/blob/main/notebooks/sensors46_54_queue.ipynb)
 
 1. Use the same Drive as the two previous full runs. Keep the complete data and runs (including 29/fusion and 32/als) under `MyDrive/OpenAerialAI/sensors-next/sensors2836-v1/28-29-30-31-32-33-34-35-36` and the data and runs under `sensors3745-v1/37-38-39-40-41-42-43-44-45` in that same parent. A summary alone cannot resume training. Only use your own trusted files.
 2. Review the credits and terms below. Set `REVIEWED = True` in each notebook. Run all on CPU first. Wait for Ready. The CPU checks the older inputs and winner digests, retrieves an ImageNet encoder, reconstructs laser neighborhoods and prepares additional evaluation areas. Completed preparation groups are reused. An unfinished group can repeat.

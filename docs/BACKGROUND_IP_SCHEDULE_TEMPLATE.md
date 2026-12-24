@@ -7,7 +7,7 @@
 | Individual and institution (verified identity/authority) | |
 | Public project founder / research lead (self-confirmed attribution; not identity verification) | Yehuda Rubin (יהודה רובין); accounts `yehuda-rubin` and `hackerlearnone-netizen` (see [AUTHORS.md](../AUTHORS.md)) |
 | Relevant relationship and start date | |
-| Prior project and public URL | OpenAerialAI — https://github.com/hackerlearnone-netizen/OpenAerialAI |
+| Prior project and public URL | OpenAerialAI — https://github.com/yehuda-rubin/OpenAerialAI |
 | Historical source baseline | `1f734be8ac8fc981f84c6beb9c5f981d4dfec553` (observed 2026-12-22; replace/add later pre-relationship snapshot) |
 | Independent archive date, hash and timestamp evidence | |
 | List of pre-existing original contributions, dates and evidence | |

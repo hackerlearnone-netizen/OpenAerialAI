@@ -1,6 +1,6 @@
 # Sensors05 on Kaggle
 
-[Download the notebook](https://raw.githubusercontent.com/hackerlearnone-netizen/OpenAerialAI/main/notebooks/kaggle_sensors05.ipynb) and import it privately. Sensors04 is independent and can keep running.
+[Download the notebook](https://raw.githubusercontent.com/yehuda-rubin/OpenAerialAI/main/notebooks/kaggle_sensors05.ipynb) and import it privately. Sensors04 is independent and can keep running.
 
 1. Attach **both** original private Sensors03 outputs via Add Input. The CPU output must contain the original sensors03-data/ready.json and tensors. The training output must contain sensors03-kaggle/weights.json and the 42 subdirectories including fit.json and best.safetensors. Attach each only once. No new CPU preparation is needed.
 2. Select T4 x2. Enable Internet for the first run to download the [ImageNet ResNet18 weights](https://download.pytorch.org/models/resnet18-f37072fd.pth) (about 47 MB, SHA-256 checked). Review the [data terms](SENSORS34.md) and model terms. Set REVIEWED = True and run all. MINUTES defaults to 90 per session, adjustable from 5 to 360. This is a soft time limit.

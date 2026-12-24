@@ -8,7 +8,7 @@
 
 ## מה להריץ
 
-פתח את [מחברת ההכנה ב־Colab](https://colab.research.google.com/github/hackerlearnone-netizen/OpenAerialAI/blob/main/notebooks/flagship_prepare.ipynb) ואת [מחברת ה־GPU ב־Colab](https://colab.research.google.com/github/hackerlearnone-netizen/OpenAerialAI/blob/main/notebooks/flagship_queue.ipynb). אחרי סקירת המקורות שלהלן, הגדר `SOURCE_AND_WEIGHT_REVIEW = True` בכל הרצה.
+פתח את [מחברת ההכנה ב־Colab](https://colab.research.google.com/github/yehuda-rubin/OpenAerialAI/blob/main/notebooks/flagship_prepare.ipynb) ואת [מחברת ה־GPU ב־Colab](https://colab.research.google.com/github/yehuda-rubin/OpenAerialAI/blob/main/notebooks/flagship_queue.ipynb). אחרי סקירת המקורות שלהלן, הגדר `SOURCE_AND_WEIGHT_REVIEW = True` בכל הרצה.
 
 **המשך אחרי תקלה** — המתן לסיום הכנה פעילה ולסנכרון. אל תמחק את `identity.json` או תוצאות קיימות. פתח מחדש את מחברת ה־GPU המעודכנת עם אותו מזהה, מסלול, נתיב וגרסת PyTorch. קובץ `torchgeo-eurosat-ready.json` לבדו אינו מאשר שהסתיימה הכנת UC Merced. המחברת בודקת גם את המניפסט, המחיצות, משקלי הבסיס וטבלת הייחוס. אם חסר קובץ, בדוק תחילה נתיב וסנכרון ורק אחר כך השלם את הכנת ה־CPU המתאימה. במקרה של אי־התאמת זהות שמור את כל הפלט ובדוק את הגרסאות לפני ניסיון נוסף.
 

@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "Please cite this research-stage software and its independently licensed sources."
 title: "OpenAerialAI"
-repository-code: "https://github.com/hackerlearnone-netizen/OpenAerialAI"
+repository-code: "https://github.com/yehuda-rubin/OpenAerialAI"
 type: software
 version: 0.15.0
 license: Apache-2.0

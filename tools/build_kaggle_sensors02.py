@@ -14,7 +14,7 @@ def build():
     runner = (ROOT / "tools/kaggle_sensors02.py").read_text(encoding="utf8")
     sha = hashlib.sha256(raw + runner.encode() + record.encode()).hexdigest()
     title = """# Sensors02 on Kaggle T4 x2
-Attach private Sensors01 CPU output and private Sensors01 training output. Review [instructions and data terms](https://github.com/hackerlearnone-netizen/OpenAerialAI/blob/main/docs/SENSORS02.md). Enable Internet for the optional pretrained SAR model. Save outputs privately. To resume in a new session, also attach the latest trusted Sensors02 training output and enable RESUME_FROM_PRIVATE_OUTPUT."""
+Attach private Sensors01 CPU output and private Sensors01 training output. Review [instructions and data terms](https://github.com/yehuda-rubin/OpenAerialAI/blob/main/docs/SENSORS02.md). Enable Internet for the optional pretrained SAR model. Save outputs privately. To resume in a new session, also attach the latest trusted Sensors02 training output and enable RESUME_FROM_PRIVATE_OUTPUT."""
     settings = """REVIEWED = False
 MINUTES = 90
 PRETRAINED_SAR = True

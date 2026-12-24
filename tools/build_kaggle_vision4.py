@@ -37,7 +37,7 @@ def build(train):
     )
 
     title += (
-        " [Run guide](https://github.com/hackerlearnone-netizen/OpenAerialAI/blob/main/docs/VISION4.md)"
+        " [Run guide](https://github.com/yehuda-rubin/OpenAerialAI/blob/main/docs/VISION4.md)"
     )
     settings = "REVIEWED = False\n" + (
         "MINUTES = 90\nRESUME_FROM_PRIVATE_OUTPUT = False\n"

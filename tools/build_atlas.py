@@ -15,7 +15,7 @@ def pair(train):
     action = "atlas" if train else "prepare-atlas"
     cells[0]["source"] = [
         f"# Maps05-07 and Champions02-03 | {title}\n",
-        "[Run guide and sources](https://github.com/hackerlearnone-netizen/OpenAerialAI/blob/main/docs/ATLAS.md)\n",
+        "[Run guide and sources](https://github.com/yehuda-rubin/OpenAerialAI/blob/main/docs/ATLAS.md)\n",
         f"Use the original private Drive. Review the inputs and enter `{action}` in APPROVED_ACTION. Keep all outputs private.\n",
         "Resume with the same RUN_ID. Run one session at a time."
         if train

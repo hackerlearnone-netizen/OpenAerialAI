@@ -1,5 +1,5 @@
 # OpenAerialAI — ביקורת רישיונות ראשונית מקיפה (Third-party license review)
-22.12.2026 | snapshot: [1f734be8](https://github.com/hackerlearnone-netizen/OpenAerialAI/commit/1f734be8ac8fc981f84c6beb9c5f981d4dfec553)
+22.12.2026 | snapshot: [1f734be8](https://github.com/yehuda-rubin/OpenAerialAI/commit/1f734be8ac8fc981f84c6beb9c5f981d4dfec553)
 
 ## מסקנה
 אין אישור מסחרי גורף. הקוד המקורי Apache-2.0; חלק ניכר מהמודלים והנתונים מתירניים, אבל יש להחזיק ניסויים מוגבלים/לא ידועים מחוץ לגרסת מוצר. בביקורת המקור לא בוצעו אימונים ולא שונה הקוד. מסמך זה הועתק לתיעוד הפרויקט ב-22.12.2026. זהו מיפוי מקורות ציבוריים ולא חוות דעת משפטית או אישור סופי. לא נבדקו הקבצים הפרטיים או ה-runtime lock המלא; מקור שלא ניתן היה לאמת מסומן כלא מאושר. ציון ירוק מציין התאמה עקרונית בכפוף לתנאים, לא clearance.
@@ -58,7 +58,7 @@ Apache-2.0/MIT מאפשרים שימוש מסחרי, פרטי, מחקרי והפ
 MAE לא היה ב-shortlist Smart02 אך נכלל ב-registry של Arena ועשוי להיטען בשלב CPU. לא הוכח אימון שלו. חלופה DINOv2 או מודל מתירני. כרטיסים נוכחיים אינם תחליף לארכיון התנאים המדויקים.
 
 ## תוכנה ותלויות
-Direct imports + optional pins from [pyproject.toml](https://github.com/hackerlearnone-netizen/OpenAerialAI/blob/main/pyproject.toml), notebook builders וכל קבצי Python של הפרויקט מלבד tests. רישיונות משפחה/מטא-דאטה; אין pip freeze של הסביבות הפרטיות.
+Direct imports + optional pins from [pyproject.toml](https://github.com/yehuda-rubin/OpenAerialAI/blob/main/pyproject.toml), notebook builders וכל קבצי Python של הפרויקט מלבד tests. רישיונות משפחה/מטא-דאטה; אין pip freeze של הסביבות הפרטיות.
 - Apache-2.0: timm 1.0.15, transformers 5.24.1, safetensors 0.8.0, lightning 2.6.0, pyarrow >=18, requests, modal 1.7.0 (אופציונלי; אינו הרשאה לשירות הענן).
 - TerraTorch 1.2.5: Apache-2.0 בעיקר, רכיבי MIT לפי upstream; TorchGeo 0.8.1 MIT. [TerraTorch LICENSE](https://github.com/torchgeo/terratorch/blob/main/LICENSE); [TorchGeo](https://github.com/torchgeo/torchgeo/blob/main/LICENSE).
 - MIT: open_clip_torch 2.32.0, segmentation-models-pytorch 0.5.0, lazrs 0.9.0.

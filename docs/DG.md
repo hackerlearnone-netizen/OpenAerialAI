@@ -6,7 +6,7 @@ B200 runtime are needed. This is an experiment plan, with results pending.
 
 ## 1. Stage on CPU
 
-Open [dg_prepare in Colab](https://colab.research.google.com/github/hackerlearnone-netizen/OpenAerialAI/blob/main/notebooks/dg_prepare.ipynb).
+Open [dg_prepare in Colab](https://colab.research.google.com/github/yehuda-rubin/OpenAerialAI/blob/main/notebooks/dg_prepare.ipynb).
 Use CPU, preferably High-RAM. Allow at least 10 GB of free Drive space.
 Keep the same Drive as [the V2 runs](COLAB_RESULTS_STUDIES_V2_2026-12-20.md).
 Under `MyDrive/OpenAerialAI/adaptation-v1/` the notebooks expect `cache/`,
@@ -34,7 +34,7 @@ and reused. Keep the prepared data unchanged during the L4 run.
 
 ## 2. Start one L4 session
 
-Open [dg_queue in Colab](https://colab.research.google.com/github/hackerlearnone-netizen/OpenAerialAI/blob/main/notebooks/dg_queue.ipynb).
+Open [dg_queue in Colab](https://colab.research.google.com/github/yehuda-rubin/OpenAerialAI/blob/main/notebooks/dg_queue.ipynb).
 Choose L4 and set
 
 ```python

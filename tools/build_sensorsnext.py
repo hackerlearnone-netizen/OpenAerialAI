@@ -73,7 +73,7 @@ CU_PER_HOUR = None  # GPU only. Enter the current rate from Resources.
     return notebook(
         "# Sensors23–27 | Private "
         + ("L4/A100 queue" if train else "CPU preparation")
-        + " | [Guide](https://github.com/hackerlearnone-netizen/OpenAerialAI/blob/main/docs/NEXT.md)",
+        + " | [Guide](https://github.com/yehuda-rubin/OpenAerialAI/blob/main/docs/NEXT.md)",
         settings,
         code,
     )

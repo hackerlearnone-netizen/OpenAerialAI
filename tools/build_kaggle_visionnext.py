@@ -51,7 +51,7 @@ def build(train):
         else "CPU. Attach Vision131617 CPU and completed Vision1012 + Vision131617 GPU outputs and save the output privately."
     )
 
-    title += " [Run guide](https://github.com/hackerlearnone-netizen/OpenAerialAI/blob/main/docs/VISIONNEXT.md)"
+    title += " [Run guide](https://github.com/yehuda-rubin/OpenAerialAI/blob/main/docs/VISIONNEXT.md)"
     settings = "REVIEWED = False\n" + (
         "MINUTES = 90\nRESUME_FROM_PRIVATE_OUTPUT = False\n"
         if train

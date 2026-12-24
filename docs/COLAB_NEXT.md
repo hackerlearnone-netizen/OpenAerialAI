@@ -8,7 +8,7 @@ After Transfer completes, use `PLAN = "foundation"` directly, even if you origin
 
 If the original queue stopped at `Starting mobile` with an in-place inference tensor error, reopen the updated GPU notebook and rerun with the same plan, Drive and library versions. The corrected queue accepts the original CPU manifest and preserves completed prediction chunks. Keep the existing preparation and budget ledger.
 
-[CPU preparation](https://colab.research.google.com/github/hackerlearnone-netizen/OpenAerialAI/blob/main/notebooks/colab_next_prepare.ipynb) · [GPU queue](https://colab.research.google.com/github/hackerlearnone-netizen/OpenAerialAI/blob/main/notebooks/colab_next_queue.ipynb)
+[CPU preparation](https://colab.research.google.com/github/yehuda-rubin/OpenAerialAI/blob/main/notebooks/colab_next_prepare.ipynb) · [GPU queue](https://colab.research.google.com/github/yehuda-rubin/OpenAerialAI/blob/main/notebooks/colab_next_queue.ipynb)
 
 Use the same Drive as VisArena and the original Renew Colab run. Select a plan in both notebooks. Review the terms below, set `REVIEWED = True` and run all on CPU. Wait for setup and Drive synchronization. On L4 or A100 enter the current Resources rate in `CU_PER_HOUR`, set the same plan and review flag, then run all.
 
@@ -36,7 +36,7 @@ Reuse the [FSP](FSP.md) optical, SAR and continued gated models. Estimate missin
 
 ## Sensors73–75 and Router V19
 
-[CPU preparation](https://colab.research.google.com/github/hackerlearnone-netizen/OpenAerialAI/blob/main/notebooks/sensors73_75_prepare.ipynb) · [L4/A100 queue](https://colab.research.google.com/github/hackerlearnone-netizen/OpenAerialAI/blob/main/notebooks/sensors73_75_queue.ipynb)
+[CPU preparation](https://colab.research.google.com/github/yehuda-rubin/OpenAerialAI/blob/main/notebooks/sensors73_75_prepare.ipynb) · [L4/A100 queue](https://colab.research.google.com/github/yehuda-rubin/OpenAerialAI/blob/main/notebooks/sensors73_75_queue.ipynb)
 
 Keep the full [V17 source tree](ROUTER_V18.md) on the original Drive. Leave TASKS at [73, 74, 75]. Review and set REVIEWED, run CPU first, then GPU with the current CU rate. The inherited CPU validation also prints the V18 readiness message before V19. Wait for V19. Outputs are in sensors-next/sensors7375-v1/73-74-75/runs.
 

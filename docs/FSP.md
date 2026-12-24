@@ -2,7 +2,7 @@
 
 [Results and decisions](ROUND_FSP_RENEW28_31_HE.md) | [Aggregate metrics](../results/fsp_summary.json) | [Next detection and tracking experiments](RENEW3235.md)
 
-[CPU preparation](https://colab.research.google.com/github/hackerlearnone-netizen/OpenAerialAI/blob/main/notebooks/fsp_prepare.ipynb) · [L4/A100 queue](https://colab.research.google.com/github/hackerlearnone-netizen/OpenAerialAI/blob/main/notebooks/fsp_queue.ipynb) · [Evaluation policy](NEXT_IMPROVEMENT_SETS.md)
+[CPU preparation](https://colab.research.google.com/github/yehuda-rubin/OpenAerialAI/blob/main/notebooks/fsp_prepare.ipynb) · [L4/A100 queue](https://colab.research.google.com/github/yehuda-rubin/OpenAerialAI/blob/main/notebooks/fsp_queue.ipynb) · [Evaluation policy](NEXT_IMPROVEMENT_SETS.md)
 
 ## Inputs and CPU
 

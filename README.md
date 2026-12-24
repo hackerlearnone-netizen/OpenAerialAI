@@ -26,7 +26,7 @@ The v2 ZIP includes all 42 v1 files plus 58 additions across radar, crop time se
 
 ## OpenAerialAI Open Weights v1
 
-[Download 42 classifiers](https://github.com/hackerlearnone-netizen/OpenAerialAI/releases/tag/open-weights-v1) · [CPU quick start and model card](releases/open-weights-v1/README.md) · [Model manifest](releases/open-weights-v1/manifest.json) · [Attribution](releases/open-weights-v1/NOTICE)
+[Download 42 classifiers](https://github.com/yehuda-rubin/OpenAerialAI/releases/tag/open-weights-v1) · [CPU quick start and model card](releases/open-weights-v1/README.md) · [Model manifest](releases/open-weights-v1/manifest.json) · [Attribution](releases/open-weights-v1/NOTICE)
 
 The named ZIP includes 12 radar land-cover models, 15 thermal presence models and 15 Crop time-series models. Original v1 weights and inference code are licensed under Apache-2.0. Use the release asset for inference. Source archives contain the packaging code and metadata.
 
@@ -70,14 +70,14 @@ attach the prepared bank to the [dual-T4 queue](notebooks/kaggle_sensors06_08_qu
 
 The [Maps23 report](docs/COLAB_RESULTS_MAPS23.md) compares detection and
 segmentation with Maps01. [Maps04](docs/MAPS04.md) continues the detector
-and land model using the existing Drive cache. Run [CPU preparation](https://colab.research.google.com/github/hackerlearnone-netizen/OpenAerialAI/blob/main/notebooks/maps04_prepare.ipynb)
-before the [L4 or A100 queue](https://colab.research.google.com/github/hackerlearnone-netizen/OpenAerialAI/blob/main/notebooks/maps04_queue.ipynb).
+and land model using the existing Drive cache. Run [CPU preparation](https://colab.research.google.com/github/yehuda-rubin/OpenAerialAI/blob/main/notebooks/maps04_prepare.ipynb)
+before the [L4 or A100 queue](https://colab.research.google.com/github/yehuda-rubin/OpenAerialAI/blob/main/notebooks/maps04_queue.ipynb).
 
 ## Maps01 results and Maps02 through Maps03
 
 Read the [Maps01 measurements](docs/COLAB_RESULTS_MAPS01.md) and the
-[continuation guide](docs/MAPS23.md). Run [CPU preparation](https://colab.research.google.com/github/hackerlearnone-netizen/OpenAerialAI/blob/main/notebooks/maps23_prepare.ipynb)
-before the [L4 or A100 queue](https://colab.research.google.com/github/hackerlearnone-netizen/OpenAerialAI/blob/main/notebooks/maps23_queue.ipynb).
+[continuation guide](docs/MAPS23.md). Run [CPU preparation](https://colab.research.google.com/github/yehuda-rubin/OpenAerialAI/blob/main/notebooks/maps23_prepare.ipynb)
+before the [L4 or A100 queue](https://colab.research.google.com/github/yehuda-rubin/OpenAerialAI/blob/main/notebooks/maps23_queue.ipynb).
 
 ## Sensors03 results and Sensors05
 

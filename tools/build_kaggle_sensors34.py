@@ -28,7 +28,7 @@ def build(version, train):
     )
     if not train and version == "04":
         title += " Attach both Sensors01 CPU output and Sensors02 training output."
-    title += " [Run guide](https://github.com/hackerlearnone-netizen/OpenAerialAI/blob/main/docs/SENSORS34.md)"
+    title += " [Run guide](https://github.com/yehuda-rubin/OpenAerialAI/blob/main/docs/SENSORS34.md)"
     settings = "REVIEWED = False\n" + (
         "MINUTES = 90\nRESUME_FROM_PRIVATE_OUTPUT = False\n" if train else ""
     )

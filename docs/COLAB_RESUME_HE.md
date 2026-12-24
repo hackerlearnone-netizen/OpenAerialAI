@@ -19,7 +19,7 @@
 
 ## 1. Foundation
 
-[תור GPU](https://colab.research.google.com/github/hackerlearnone-netizen/OpenAerialAI/blob/b1e98c3c348211e2b491af87dfd044c9eb586c78/notebooks/colab_next_queue.ipynb) · [הכנת CPU במקרה הצורך](https://colab.research.google.com/github/hackerlearnone-netizen/OpenAerialAI/blob/b1e98c3c348211e2b491af87dfd044c9eb586c78/notebooks/colab_next_prepare.ipynb)
+[תור GPU](https://colab.research.google.com/github/yehuda-rubin/OpenAerialAI/blob/b1e98c3c348211e2b491af87dfd044c9eb586c78/notebooks/colab_next_queue.ipynb) · [הכנת CPU במקרה הצורך](https://colab.research.google.com/github/yehuda-rubin/OpenAerialAI/blob/b1e98c3c348211e2b491af87dfd044c9eb586c78/notebooks/colab_next_prepare.ipynb)
 
 בשתי המחברות בחר רק `PLAN = "foundation"`. גם אם בפעם הקודמת בחרת detection, שלב Foundation נשמר באותה תיקייה. ההרצה הישירה עוקפת את Transfer. השורה `queue foundation` מאשרת את הבחירה. השאר את תוצאות Transfer ב־Drive.
 
@@ -27,13 +27,13 @@
 
 ## 2. Fusion02
 
-[הכנת CPU](https://colab.research.google.com/github/hackerlearnone-netizen/OpenAerialAI/blob/b1e98c3c348211e2b491af87dfd044c9eb586c78/notebooks/colab_next_prepare.ipynb) · [תור GPU](https://colab.research.google.com/github/hackerlearnone-netizen/OpenAerialAI/blob/b1e98c3c348211e2b491af87dfd044c9eb586c78/notebooks/colab_next_queue.ipynb)
+[הכנת CPU](https://colab.research.google.com/github/yehuda-rubin/OpenAerialAI/blob/b1e98c3c348211e2b491af87dfd044c9eb586c78/notebooks/colab_next_prepare.ipynb) · [תור GPU](https://colab.research.google.com/github/yehuda-rubin/OpenAerialAI/blob/b1e98c3c348211e2b491af87dfd044c9eb586c78/notebooks/colab_next_queue.ipynb)
 
 באותן מחברות החלף בתא הראשון של כל מחברת את ההגדרה ל־`PLAN = "fusion"`. המתן ל־`Ready fusion` אם הכנת כעת. השאר את תיקיות `adaptation-v1/fsp-v1/data` ו־`adaptation-v1/fsp-v1/runs/fsp/fusion` כולל הסיכום והמשקלים המקוריים. השלב משתמש במודלים קיימים ובוחר מדיניות להיעדר חיישן. אין צורך לאמן שוב את FSP.
 
 ## 3. Router V19
 
-[הכנת CPU](https://colab.research.google.com/github/hackerlearnone-netizen/OpenAerialAI/blob/b1e98c3c348211e2b491af87dfd044c9eb586c78/notebooks/sensors73_75_prepare.ipynb) · [תור GPU](https://colab.research.google.com/github/hackerlearnone-netizen/OpenAerialAI/blob/b1e98c3c348211e2b491af87dfd044c9eb586c78/notebooks/sensors73_75_queue.ipynb)
+[הכנת CPU](https://colab.research.google.com/github/yehuda-rubin/OpenAerialAI/blob/b1e98c3c348211e2b491af87dfd044c9eb586c78/notebooks/sensors73_75_prepare.ipynb) · [תור GPU](https://colab.research.google.com/github/yehuda-rubin/OpenAerialAI/blob/b1e98c3c348211e2b491af87dfd044c9eb586c78/notebooks/sensors73_75_queue.ipynb)
 
 השאר `TASKS = [73, 74, 75]` באותו סדר בשתי המחברות. שמור את נתוני V17 ואת הפלט המקורי של Sensors63–70 ב־Drive. ההכנה משתמשת בבדיקות של V18 ועשויה להדפיס תחילה הודעת V18. המתן ל־`Ready for V19`. אין צורך להריץ את V18 מחדש. שלב 73 מחפש שלישיות, 74 מאמת ובוחר ו־75 בודק את הבחירה על 13 פאנלים. `runs/router-v19.json` לבדו מציין בחירה, לא את השלמת שלב 75.
 

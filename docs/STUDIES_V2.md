@@ -8,7 +8,7 @@ Keep all datasets, checkpoints and Drive access private.
 
 ## 1. Prepare once on CPU
 
-Open [study_prepare](https://colab.research.google.com/github/hackerlearnone-netizen/OpenAerialAI/blob/main/notebooks/study_prepare.ipynb).
+Open [study_prepare](https://colab.research.google.com/github/yehuda-rubin/OpenAerialAI/blob/main/notebooks/study_prepare.ipynb).
 Use `SCOPE="three+public"` and `APPROVED_ACTION="prepare-three+public"` to stage everything.
 For the three studies alone, leave `SCOPE="three"` and type `prepare-three`.
 The CPU job verifies the A/B inputs, stages up to 2.85 GB of larger weights
@@ -22,9 +22,9 @@ To stage just the benchmark later, use `public` and `prepare-public`.
 
 | Colab notebook | APPROVED_ACTION | Default cap | Main question |
 |---|---|---:|---|
-| [Stability](https://colab.research.google.com/github/hackerlearnone-netizen/OpenAerialAI/blob/main/notebooks/study_stability.ipynb) | `stability` | 95 min | Does rank 16 consistently win? |
-| [Fusion](https://colab.research.google.com/github/hackerlearnone-netizen/OpenAerialAI/blob/main/notebooks/study_fusion.ipynb) | `fusion` | 85 min | Does S2 correct more errors than it introduces? |
-| [Screen](https://colab.research.google.com/github/hackerlearnone-netizen/OpenAerialAI/blob/main/notebooks/study_screen.ipynb) | `screen` | 95 min | Which larger spectral encoder warrants more training? |
+| [Stability](https://colab.research.google.com/github/yehuda-rubin/OpenAerialAI/blob/main/notebooks/study_stability.ipynb) | `stability` | 95 min | Does rank 16 consistently win? |
+| [Fusion](https://colab.research.google.com/github/yehuda-rubin/OpenAerialAI/blob/main/notebooks/study_fusion.ipynb) | `fusion` | 85 min | Does S2 correct more errors than it introduces? |
+| [Screen](https://colab.research.google.com/github/yehuda-rubin/OpenAerialAI/blob/main/notebooks/study_screen.ipynb) | `screen` | 95 min | Which larger spectral encoder warrants more training? |
 
 Use one L4 per notebook. Sequential execution also works if quota is limited.
 Set `UNITS_PER_HOUR` to the displayed rate, `AVAILABLE_UNITS` to the balance
@@ -56,7 +56,7 @@ completed fits. Interrupted fits restart. Share the summaries for analysis.
 
 ## 3. Run the optional public benchmark
 
-Use [study_benchmark](https://colab.research.google.com/github/hackerlearnone-netizen/OpenAerialAI/blob/main/notebooks/study_benchmark.ipynb)
+Use [study_benchmark](https://colab.research.google.com/github/yehuda-rubin/OpenAerialAI/blob/main/notebooks/study_benchmark.ipynb)
 once per task on L4, with a 100-minute default cap per task. Outputs use
 `studies-v2/benchmark/<task>-<RUN_ID>/`. Both tasks start from the original
 pretrained encoders. Previous EuroSAT adapters could have seen public test images.

@@ -146,7 +146,7 @@ def build():
                         "metadata": {},
                         "source": [
                             "# Private VisDrone transfer study | " + name + "\n",
-                            "Read [inputs, credits and restrictions](https://github.com/hackerlearnone-netizen/OpenAerialAI/blob/main/docs/VISDRONE_ARENA.md). Private academic comparison only. No uploads.",
+                            "Read [inputs, credits and restrictions](https://github.com/yehuda-rubin/OpenAerialAI/blob/main/docs/VISDRONE_ARENA.md). Private academic comparison only. No uploads.",
                         ],
                     }
                 ],

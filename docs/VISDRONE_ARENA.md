@@ -14,7 +14,7 @@ imagery. The reference detectors were already trained on VisDrone.
 | Platform | First run with CPU | Then run with GPU | Default PLAN |
 |---|---|---|---|
 | Kaggle | [prepare](../notebooks/kaggle_visarena_prepare.ipynb) | [dual T4](../notebooks/kaggle_visarena_queue.ipynb) | open |
-| Colab | [prepare](https://colab.research.google.com/github/hackerlearnone-netizen/OpenAerialAI/blob/main/notebooks/visarena_prepare.ipynb) | [L4 or A100](https://colab.research.google.com/github/hackerlearnone-netizen/OpenAerialAI/blob/main/notebooks/visarena_queue.ipynb) | references |
+| Colab | [prepare](https://colab.research.google.com/github/yehuda-rubin/OpenAerialAI/blob/main/notebooks/visarena_prepare.ipynb) | [L4 or A100](https://colab.research.google.com/github/yehuda-rubin/OpenAerialAI/blob/main/notebooks/visarena_queue.ipynb) | references |
 
 1. Use private notebooks and private outputs. Review the terms below before
    setting REVIEWED=True. Use internet on both stages for dependencies.

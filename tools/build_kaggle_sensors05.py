@@ -17,7 +17,7 @@ def build():
     record = (ROOT / "results/sensors03_summary.json").read_text(encoding="utf8")
     runner = (ROOT / "tools/kaggle_sensors05.py").read_text(encoding="utf8")
     sha = hashlib.sha256(raw + runner.encode() + record.encode() + version.encode()).hexdigest()
-    title = "# Sensors05 | T4 x2. Attach private Sensors03 CPU and training outputs. Enable Internet for ResNet18. Save all outputs privately. [Guide](https://github.com/hackerlearnone-netizen/OpenAerialAI/blob/main/docs/SENSORS05.md)"
+    title = "# Sensors05 | T4 x2. Attach private Sensors03 CPU and training outputs. Enable Internet for ResNet18. Save all outputs privately. [Guide](https://github.com/yehuda-rubin/OpenAerialAI/blob/main/docs/SENSORS05.md)"
     settings = "REVIEWED = False\nMINUTES = 90\nRESUME_FROM_PRIVATE_OUTPUT = False\n"
     code = "VERSION='05'\nMODE='queue'\n"
     code += """import base64,hashlib,os,sys,tempfile,subprocess,signal

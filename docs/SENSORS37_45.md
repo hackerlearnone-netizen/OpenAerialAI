@@ -1,6 +1,6 @@
 # Sensors37–45 and Router V13
 
-[Previous results](SENSORS28_36_RESULTS.md) · [CPU preparation](https://colab.research.google.com/github/hackerlearnone-netizen/OpenAerialAI/blob/main/notebooks/sensors37_45_prepare.ipynb) · [GPU queue](https://colab.research.google.com/github/hackerlearnone-netizen/OpenAerialAI/blob/main/notebooks/sensors37_45_queue.ipynb)
+[Previous results](SENSORS28_36_RESULTS.md) · [CPU preparation](https://colab.research.google.com/github/yehuda-rubin/OpenAerialAI/blob/main/notebooks/sensors37_45_prepare.ipynb) · [GPU queue](https://colab.research.google.com/github/yehuda-rubin/OpenAerialAI/blob/main/notebooks/sensors37_45_queue.ipynb)
 
 ## Running in Colab
 

@@ -32,8 +32,8 @@
 ## הרצה פרטית ב־Colab
 
 1. שמרו את כל תיקיית `MyDrive/OpenAerialAI/flagship-v1` כולל נתוני EuroSAT, ‏UC Merced, משקלי הבסיס ו־`runs/flagship-official01/torchgeo/rgb-adaptation/best.safetensors`. [מקורות ותנאי השימוש](FLAGSHIP_RUN_HE.md). אין צורך להריץ שוב את RGB01.
-2. פתחו [הכנה ב־CPU](https://colab.research.google.com/github/hackerlearnone-netizen/OpenAerialAI/blob/main/notebooks/flagship_rgb02_prepare.ipynb). אחרי בדיקת המקורות סמנו `SOURCE_AND_WEIGHT_REVIEW = True` בשתי המחברות. השאירו `TRACK = "torchgeo"` ואת נתיב Drive הקיים. הפעילו Run all. ההכנה מאמתת את משקלי המקור ושומרת רק אימון ואימות במקטעים. חכו להודעת `Ready for Flagship RGB02` ולסנכרון `rgb02-data/<SOURCE>/ready.json`.
-3. כשה־GPU פנוי פתחו [תור GPU](https://colab.research.google.com/github/hackerlearnone-netizen/OpenAerialAI/blob/main/notebooks/flagship_rgb02_queue.ipynb) על L4 או A100. השאירו `RUN_ID = "flagship-rgb02"` ולחצו Run all. רק כותב אחד לאותו ניסוי. המחברת מריצה את השלבים ברצף.
+2. פתחו [הכנה ב־CPU](https://colab.research.google.com/github/yehuda-rubin/OpenAerialAI/blob/main/notebooks/flagship_rgb02_prepare.ipynb). אחרי בדיקת המקורות סמנו `SOURCE_AND_WEIGHT_REVIEW = True` בשתי המחברות. השאירו `TRACK = "torchgeo"` ואת נתיב Drive הקיים. הפעילו Run all. ההכנה מאמתת את משקלי המקור ושומרת רק אימון ואימות במקטעים. חכו להודעת `Ready for Flagship RGB02` ולסנכרון `rgb02-data/<SOURCE>/ready.json`.
+3. כשה־GPU פנוי פתחו [תור GPU](https://colab.research.google.com/github/yehuda-rubin/OpenAerialAI/blob/main/notebooks/flagship_rgb02_queue.ipynb) על L4 או A100. השאירו `RUN_ID = "flagship-rgb02"` ולחצו Run all. רק כותב אחד לאותו ניסוי. המחברת מריצה את השלבים ברצף.
 4. לעצירה לחצו Stop פעם אחת והמתינו ל־Paused ולסנכרון Drive. חלון העבודה הוא 180 דקות בהכנה ו־90 בתור כברירת מחדל, ללא זמן התקנה. הבדיקה בין יחידות עבודה ולכן תיתכן חריגה. **נתקו ידנית** לאחר הסיום או ההשהיה. אין תקרת CU אוטומטית.
 5. להמשך הפעילו שוב את אותה מחברת מאותה גרסת קוד ובאותן הגדרות. אפשר להחליף בין L4 ל־A100 עם גרסאות תוכנה תואמות. באימון נשמרים גם מצב האופטימייזר והאקראיות. בפיתוח ממוחזרים מקטעים ומסווגים שהושלמו. בהערכה הסופית ממוחזרות חלוקות שהושלמו. חלוקה חלקית או סריקת C שנקטעה עשויות לרוץ שוב.
 

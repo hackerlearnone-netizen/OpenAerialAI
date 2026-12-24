@@ -16,7 +16,7 @@ def pair(train):
     action = "fsp" if train else "prepare-fsp"
     cells[0]["source"] = [
         f"# Fusion and Spatial | {title}\n",
-        "[Run guide and sources](https://github.com/hackerlearnone-netizen/OpenAerialAI/blob/main/docs/FSP.md)\n",
+        "[Run guide and sources](https://github.com/yehuda-rubin/OpenAerialAI/blob/main/docs/FSP.md)\n",
         f"Use the original private Drive. Review the inputs and enter `{action}` in APPROVED_ACTION. Keep all outputs private.\n",
         "Resume with the same RUN_ID. Run one session at a time."
         if train

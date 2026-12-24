@@ -9,13 +9,13 @@ before retries. The largest is a 9.1 GB GEO-Bench-2 archive.
 
 ## Run
 
-1. Open [hl_prepare on CPU High-RAM](https://colab.research.google.com/github/hackerlearnone-netizen/OpenAerialAI/blob/main/notebooks/hl_prepare.ipynb).
+1. Open [hl_prepare on CPU High-RAM](https://colab.research.google.com/github/yehuda-rubin/OpenAerialAI/blob/main/notebooks/hl_prepare.ipynb).
    Review sources and terms below. Set `SOURCE_AND_WEIGHT_REVIEW=True` and
    `APPROVED_ACTION="prepare-H-L"`. Run both code cells in order. Wait for
    `Ready for H through L` and Drive sync. Preparation checks the dg-v1 tensors,
    verifies hashes and tests new encoders on CPU. A restart verifies and reuses
    published weights and completed dataset manifests. Unfinished downloads restart.
-2. Open [hl_queue on L4 or A100](https://colab.research.google.com/github/hackerlearnone-netizen/OpenAerialAI/blob/main/notebooks/hl_queue.ipynb)
+2. Open [hl_queue on L4 or A100](https://colab.research.google.com/github/yehuda-rubin/OpenAerialAI/blob/main/notebooks/hl_queue.ipynb)
    in a fresh session. Set `RUN_ID="hl01"`, `APPROVED_ACTION="H-L"`,
    `SOURCE_AND_WEIGHT_REVIEW=True` and fill in live `UNITS_PER_HOUR`,
    `AVAILABLE_UNITS` and `APPROVED_UNITS`. The allowance must cover the rate

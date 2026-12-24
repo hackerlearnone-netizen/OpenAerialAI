@@ -1,6 +1,6 @@
 # Sensors55–62 · Router V16 · private Colab run
 
-[Previous results](SENSORS46_54_RESULTS.md) · [CPU preparation](https://colab.research.google.com/github/hackerlearnone-netizen/OpenAerialAI/blob/main/notebooks/sensors55_62_prepare.ipynb) · [GPU queue](https://colab.research.google.com/github/hackerlearnone-netizen/OpenAerialAI/blob/main/notebooks/sensors55_62_queue.ipynb)
+[Previous results](SENSORS46_54_RESULTS.md) · [CPU preparation](https://colab.research.google.com/github/yehuda-rubin/OpenAerialAI/blob/main/notebooks/sensors55_62_prepare.ipynb) · [GPU queue](https://colab.research.google.com/github/yehuda-rubin/OpenAerialAI/blob/main/notebooks/sensors55_62_queue.ipynb)
 
 ## Run and resume
 
