@@ -24,7 +24,7 @@ def build(train):
         + (
             "L4/A100 after Auto01 Public Test and followup01_prepare. Stop once, wait for Paused, disconnect manually."
             if train
-            else "CPU after auto01_prepare. Verify source and weight terms first."
+            else "CPU with Champions01 and dg-v1. Auto01 preparation can run separately. Verify source and weight terms first."
         ),
     ]
     cells[1]["source"] = [s for s in cells[1]["source"] if "CU_PER_HOUR" not in s] + [
@@ -36,20 +36,36 @@ def build(train):
         .replace('TRACK = "auto01"', 'TRACK = "followup01"')
         .replace('RUN_ID = "auto01"', 'RUN_ID = "followup01"')
     )
-    code = code.replace("if TRAIN and not (root/", "if not (root/").replace(
-        "PINS = [", 'PINS = ["pyarrow>=18", ', 1
+    code = code.replace("PINS = [", 'PINS = ["pyarrow>=18", ', 1)
+    first = code.index("if TRAIN and not (root/")
+    last = code.index(
+        '    raise FileNotFoundError("Complete auto01_prepare on CPU first")', first
+    )
+    code = (
+        code[:first]
+        + """print("Private Drive root:", root)
+if LANE not in ("both","ms","resisc45"):
+    raise ValueError("Invalid lane")
+if TRAIN:
+    for name, step in [("plan.json","auto01_prepare on CPU"),("locked.json","auto01_public_test on GPU")]:
+        required = root/"auto-v1/runs/auto01"/name
+        if not required.is_file():
+            raise FileNotFoundError(f"Missing {required}. Check Google account, DRIVE_ROOT and Drive sync before running {step}.")
+    for lane in (("ms","resisc45") if LANE=="both" else [LANE]):
+        if not (root/"auto-v1/runs/followup01"/lane/"ready.json").is_file():
+            raise ValueError("Complete followup01_prepare for "+lane)
+else:
+    for required in (root/"champions-v1/data/ready.json",root/"champions-v1/runs/champions01/identity.json",root/"dg-v1/data"):
+        if not required.exists():
+            raise FileNotFoundError(f"Missing {required}. Check Google account, DRIVE_ROOT and Drive sync.")
+    print("Independent CPU preparation. Auto01 plan and lock are only required for the GPU queue.")
+"""
+        + code[code.index("\n", last) :]
     )
     start = code.index("        command = [")
     code = (
         code[:start]
-        + f"""        if LANE not in ("both","ms","resisc45"):
-            raise ValueError("Invalid lane")
-        if TRAIN:
-            if not (root/"auto-v1/runs/auto01/locked.json").exists():
-                raise ValueError("Finish Auto01 Public Test first")
-            for lane in (("ms","resisc45") if LANE=="both" else [LANE]):
-                if not (root/"auto-v1/runs/followup01"/lane/"ready.json").exists():
-                    raise ValueError("Complete followup01_prepare for "+lane)
+        + f"""        if TRAIN:
             subprocess.run([str(python),"-m","pip","install","-q","--no-deps","geo-eval-harness==0.5.0"],check=True)
         driver=scratch/"auto_followup.py"
         driver.write_text({driver!r},encoding="utf8")

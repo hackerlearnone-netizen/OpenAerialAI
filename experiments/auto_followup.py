@@ -160,13 +160,7 @@ def prepare(root, out, key, identity, end):
     if key == "ms":
         plan["spectral"] = spectral(root, ready, end)
     else:
-        panel = load(root / "auto-v1/runs/auto01/plan.json")["panels"][key]
-        if (panel["train"], panel["test"], panel["labels"]) != (
-            info["files"]["train"],
-            plan["test"],
-            plan["labels"],
-        ):
-            raise ValueError("Different Auto01 data")
+        plan["train"] = info["files"]["train"]
     freeze_json(out / "ready.json", plan)
     print("CPU verified", key, report, flush=True)
 
@@ -268,6 +262,20 @@ def panel(model, key, x, y, labels, out, end, lock):
     }
 
 
+def verify_candidate(root, key, ready):
+    base = root / "auto-v1/runs/auto01"
+    path = base / "plan.json"
+    plan = load(path)
+    if plan["source"] != ready["identity"]["source"] or load(base / "locked.json")[
+        "plan"
+    ] != digest(path):
+        raise ValueError("Use the matching locked Auto01 candidate")
+    if key == "resisc45" and any(
+        plan["panels"][key][k] != ready[k] for k in ("train", "test", "labels")
+    ):
+        raise ValueError("Different Auto01 data")
+
+
 def evaluate(root, out, key, identity, end):
     if (
         not any(s in torch.cuda.get_device_name() for s in ("L4", "A100"))
@@ -277,6 +285,7 @@ def evaluate(root, out, key, identity, end):
     ready = load(out / "ready.json")
     if ready["identity"] != identity:
         raise ValueError("Repeat CPU checks with matching version")
+    verify_candidate(root, key, ready)
     freeze_json(
         out / "run.json",
         {
@@ -336,10 +345,7 @@ def main(stage, folder, source, minutes, driver, lane):
         raise ValueError("Invalid settings")
     torch.set_num_threads(2)
     end = monotonic() + 60 * int(minutes)
-    plan = root / "auto-v1/runs/auto01/plan.json"
-    if load(plan)["source"] != source:
-        raise ValueError("Use frozen Auto01 CPU preparation")
-    identity = {"source": source, "plan": digest(plan), "driver": driver}
+    identity = {"source": source, "driver": driver}
     for key in LANES if lane == "both" else [lane]:
         out = root / "auto-v1/runs/followup01" / key
         out.mkdir(parents=True, exist_ok=True)

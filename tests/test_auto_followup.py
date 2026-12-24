@@ -120,6 +120,50 @@ def test_cpu_gpu_share_frozen_payload_and_driver():
     assert len(set(payloads)) == 1
 
 
+def test_independent_cpu_and_locked_gpu(tmp_path, monkeypatch):
+    champs = tmp_path / "champions-v1"
+    (champs / "data").mkdir(parents=True)
+    folder = champs / "runs/champions01"
+    folder.mkdir(parents=True)
+    path = champs / "data/ready.json"
+    info = {"labels": ["a"], "files": {"train": "train", "test": "test"}}
+    a.write(path, {"inputs": dict.fromkeys(a.LANES, info)})
+    a.write(folder / "identity.json", {"manifest": a.digest(path)})
+    (tmp_path / "dg-v1/data").mkdir(parents=True)
+    root = Path(__file__).resolve().parents[1]
+    for stage in ("prepare", "queue"):
+        nb = json.loads(
+            (root / f"notebooks/followup01_{stage}.ipynb").read_text(encoding="utf8")
+        )
+        code = "".join(nb["cells"][-1]["source"])
+        pre = code[
+            code.index('print("Private Drive root:') : code.index("def run_logged")
+        ]
+        scope = {"root": tmp_path, "TRAIN": stage == "queue", "LANE": "both"}
+        if stage == "queue":
+            with pytest.raises(FileNotFoundError, match="plan.json"):
+                exec(pre, scope)  # noqa: S102 - local generated notebook preflight only
+        else:
+            exec(pre, scope)  # noqa: S102 - local generated notebook preflight only
+    monkeypatch.setattr(a, "audit", lambda *args: {})
+    monkeypatch.setattr(a, "spectral", lambda *args: {})
+    a.main("prepare", tmp_path, "source", "90", "driver", "both")
+    base = tmp_path / "auto-v1/runs/auto01"
+    assert not base.exists()
+    base.mkdir()
+    panel = {"labels": ["a"], **info["files"]}
+    a.write(base / "plan.json", {"source": "source", "panels": {"resisc45": panel}})
+    a.write(base / "locked.json", {"plan": a.digest(base / "plan.json")})
+    for lane in a.LANES:
+        ready = a.load(base.parent / "followup01" / lane / "ready.json")
+        a.verify_candidate(tmp_path, lane, ready)
+    with pytest.raises(ValueError, match="Different Auto01 data"):
+        a.verify_candidate(tmp_path, "resisc45", dict(ready, train="changed"))
+    a.write(base / "locked.json", {"plan": "bad"})
+    with pytest.raises(ValueError, match="matching locked"):
+        a.verify_candidate(tmp_path, "resisc45", ready)
+
+
 def test_release_gate():
     assert list(blockers({}))
     assert not reviewed({"matched_rank": True})
