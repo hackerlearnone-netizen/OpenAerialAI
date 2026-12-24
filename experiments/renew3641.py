@@ -277,17 +277,18 @@ def collected(folder, bank, d, device, end):
 
 
 def fuse(full, tiles, gate, cut):
-    boxes = torch.tensor(full["boxes"]).reshape(-1, 4)
-    labels = torch.tensor(full["labels"])
+    boxes = torch.tensor(full["boxes"], dtype=torch.float32).reshape(-1, 4)
+    labels = torch.tensor(full["labels"], dtype=torch.long)
     scores = torch.tensor(full["scores"])
     keep = scores >= cut
     boxes, labels, scores = boxes[keep], labels[keep], scores[keep]
     extra = [v for v in tiles if v[2] >= gate]
     if extra:
         b, c, s = map(torch.tensor, zip(*extra, strict=True))
+        b, s = b.float(), s.float()
         ok = ~((box_iou(b, boxes) > 0.35) & (c[:, None] == labels)).any(1)
         b, c, s = b[ok], c[ok], s[ok]
-        ids = torchvision.ops.batched_nms(b, s, c, 0.45)[: max(0, 300 - len(scores))]
+        ids = torchvision.ops.batched_nms(b, s, c, 0.45)
         boxes, labels, scores = [
             torch.cat((a, t[ids])) for a, t in ((boxes, b), (labels, c), (scores, s))
         ]
@@ -298,8 +299,8 @@ def fuse(full, tiles, gate, cut):
     }
 
 
-def policies(folder, bank, d, end):
-    root = folder.parent / ("39-" + d)
+def policies(folder, bank, d, end, cache_root=None):
+    root = cache_root or folder.parent / ("39-" + d)
     results = {}
     options = {
         "full": (2, 0),
@@ -332,6 +333,10 @@ def policies(folder, bank, d, end):
                         ]
                     )
                     m = measure(rows, preds, renew.LABELS[d])
+                    m["over_300"] = sum(len(p["scores"]) > 300 for p in preds)
+                    m["beyond_old_cap"] = sum(
+                        max(0, len(p["scores"]) - 300) for p in preds
+                    )
                     write(dst, m)
                 m = load(dst)
                 base = panel.get("full", m)

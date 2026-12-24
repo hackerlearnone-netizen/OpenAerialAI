@@ -1,5 +1,7 @@
 # Renew36–41 | Private Kaggle transfer and tracking
 
+[Completed results before the fusion fix](ROUND_RENEW3641_HE.md) | [Replay cached Renew39 with the new queue](MOE_V20_24.md). For an unfinished original session use the matching d3d425d notebooks. The revised notebooks have a new source identity and require fresh output folders.
+
 [Previous measurements](ROUND_VISARENA_3641_HE.md) · [Prepare](../notebooks/kaggle_renew3641_prepare.ipynb) · [Run](../notebooks/kaggle_renew3641_queue.ipynb)
 
 ## Run order
