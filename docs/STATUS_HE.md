@@ -1,5 +1,7 @@
 # OpenAerialAI · איפה אנחנו עומדים
 
+[Auto01 Public Test הסתיים](AUTO_PUBLIC_HE.md). [Auto02, הכללה, אריזת מועמד פרטי ו־Sensors76–78](NEXT_RELEASE_HE.md) מוכנים להרצות מחקר. אין עדיין תוצאות לריצות החדשות.
+
 [מדיניות הקבלה המעודכנת](STABLE_HE.md) · [הכנה ותור ל־RESISC45 ולרב־ספקטרלי](FOLLOWUP01_HE.md). קדימות ל־Auto01 Public Test ולשני מסלולי המחקר. אימוני זיהוי ומעקב יקרים בהשהיה. אף משפחה עדיין לא אושרה לשחרור.
 
 עדכון 24 בדצמבר 2026 · [חזרה לעמוד הראשי](../README.md) · [השוואה מול בנצ׳מרקים](WORLD_BENCHMARKS_HE.md) · [תוכנית מודל הדגל](FLAGSHIP_RELEASE_PLAN_HE.md)

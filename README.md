@@ -1,5 +1,7 @@
 # OpenAerialAI
 
+[Auto02, generalization tests, private packaging and Kaggle Sensors76–78](docs/NEXT_RELEASE_HE.md) · [Measured Auto01 public-split results](docs/AUTO_PUBLIC_HE.md). No leaderboard submission or public model release.
+
 [Benchmark submission preparation](docs/BENCHMARK_SUBMISSIONS_HE.md) · Offline templates and validation for TorchGeo and GEO-Bench-2. Full-system eligibility is unconfirmed.
 
 [Stable admission and release policy](docs/STABLE_HE.md) · [RESISC45 and multispectral research queues](docs/FOLLOWUP01_HE.md). No family has cleared release review. Every release requires testing the exact distribution on the applicable public benchmarks under their original rules.
