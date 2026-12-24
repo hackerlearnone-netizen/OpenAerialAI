@@ -57,6 +57,38 @@ with patch.object(torch.cuda,"get_device_name",return_value="NVIDIA L4"):
     try:c.execute(root,"queue","transfer","current",float("inf"))
     except ValueError as exc:assert str(exc)=="Wrong CPU output"
     else:raise AssertionError("Unexpected CPU version accepted")
+from hl import checkpoint
+class Tiny(torch.nn.Module):
+    def __init__(self):
+        super().__init__()
+        self.weight=torch.nn.Parameter(torch.tensor(1.))
+    def forward(self,x,targets=None):
+        if targets is not None:
+            return {"loss":self.weight.square()}
+        return [dict(boxes=torch.tensor([[1.,1.,5.,5.],[6.,6.,9.,9.]]),scores=torch.tensor([.9,.8]),labels=torch.tensor([1,3])) for _ in x]
+def samples(*args):
+    return torch.zeros(4,3,12,12,dtype=torch.uint8),[{"boxes":[[1,1,1,5,5],[2,6,6,9,9]]}]*4
+stage=root/"visarena-foundation"
+folder=stage/"runs"/"resnet"
+folder.mkdir(parents=True)
+c.write(folder.parent/"summary.json",{})
+c.write(stage/"ready.json",{"plan":"foundation","source":"287e094dab32b73287006025ee98aad2a38b2a0a68f1889c9d2062a35f4d93e2","assets":{}})
+with patch.object(torch.cuda,"get_device_name",return_value="NVIDIA L4"), patch.object(c,"MODELS",{}):
+    c.execute(root,"queue","foundation","current",float("inf"))
+with patch.object(c,"build",lambda key:Tiny()),patch.object(c.renew,"read",samples),patch.object(checkpoint,"INTERVAL",-1):
+    batch=c.renew.batch
+    def interrupt(data,ids,device):
+        assert device.type=="cpu"
+        if (folder/"resume.pt").exists():raise c.Pause()
+        return batch(data,ids,device)
+    with patch.object(c.renew,"batch",interrupt):
+        try:c.adapt("resnet",root,folder,float("inf"),"cpu")
+        except c.Pause:pass
+        else:raise AssertionError("Timed checkpoint missing")
+    state=torch.load(folder/"resume.pt",map_location="cpu",weights_only=True)
+    assert state["offset"]==2 and state["optimizer"]["state"] and state["cuda_rng"] is None
+    _,files=c.adapt("resnet",root,folder,float("inf"),"cpu")
+    assert len(files)==4 and not (folder/"resume.pt").exists()
 root=Path("combined")
 calls=[]
 def worker(root,stage,item,source,end):

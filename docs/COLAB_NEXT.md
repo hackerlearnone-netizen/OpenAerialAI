@@ -4,6 +4,8 @@
 
 ## Detection and Fusion02
 
+For the checkpoint failure at `device.type` during foundation training, leave active sessions alone. Once preparation has finished syncing and the GPU and shared ledger are free, open the updated GPU notebook, restore the original PLAN and runtime versions and run all. Both previous CPU manifest versions are accepted. Keep the existing runs and budget files. Completed stages and valid checkpoints are reused. The failed save did not write a new resume.pt, so an interrupted fit can restart from its beginning if no earlier checkpoint exists.
+
 If the original queue stopped at `Starting mobile` with an in-place inference tensor error, reopen the updated GPU notebook and rerun with the same plan, Drive and library versions. The corrected queue accepts the original CPU manifest and preserves completed prediction chunks. Keep the existing preparation and budget ledger.
 
 [CPU preparation](https://colab.research.google.com/github/hackerlearnone-netizen/OpenAerialAI/blob/main/notebooks/colab_next_prepare.ipynb) · [GPU queue](https://colab.research.google.com/github/hackerlearnone-netizen/OpenAerialAI/blob/main/notebooks/colab_next_queue.ipynb)

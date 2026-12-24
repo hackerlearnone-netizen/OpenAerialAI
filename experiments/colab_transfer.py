@@ -136,11 +136,13 @@ def infer(net):
     return forward
 
 
-def adapt(key, data, out, end):
+def adapt(key, data, out, end, device="cuda"):
+    # The checkpoint writer and RNG restore path both inspect device.type.
+    device = torch.device(device)
     x, rows = renew.read(data, "parking", "train")
 
     def loss(net, ids):
-        x1, labels = renew.batch((x, rows), ids, "cuda")
+        x1, labels = renew.batch((x, rows), ids, device)
         for target in labels:
             target["labels"] = 1 + target["labels"] * 2
         return sum(net(x1, labels).values())
@@ -150,7 +152,7 @@ def adapt(key, data, out, end):
         pred = []
         for b in images.split(2):
             check(end)
-            for item in net(b.cuda().float() / 255):
+            for item in net(b.to(device).float() / 255):
                 boxes, s, c = mapped(item, True)
                 pred.append(
                     {
@@ -166,9 +168,9 @@ def adapt(key, data, out, end):
     before = out / "before.json"
     if not before.exists():
         with torch.no_grad():
-            write(before, evaluate(build(key).cuda().eval(), "test"))
+            write(before, evaluate(build(key).to(device).eval(), "test"))
     test, files = fit(
-        out, cfg, lambda: build(key), "cuda", end, len(rows), loss, evaluate
+        out, cfg, lambda: build(key), device, end, len(rows), loss, evaluate
     )
     base = load(before)
     return {"before": base, "after": test, **paired(base, test)}, files
@@ -314,7 +316,8 @@ def retention(vis, folder, groups, end):
     return totals
 
 
-# The forward-mode fix changes neither CPU assets nor the evaluation protocol.
+# Both runtime fixes preserve the CPU assets and training protocol.
+PRE_DEVICE_FIX = "287e094dab32b73287006025ee98aad2a38b2a0a68f1889c9d2062a35f4d93e2"
 PRE_FIX_SOURCE = "d9a6cbebe93c5434c45fcff9d24ae36b8f0713457cd6e1c545b349f7036c2a93"
 
 
@@ -326,7 +329,10 @@ def execute(root, stage, plan, source, end):
     if not any(k in torch.cuda.get_device_name() for k in ("L4", "A100")):
         raise ValueError("Use L4 or A100")
     ready = load(bank / "ready.json")
-    if ready["source"] not in (source, PRE_FIX_SOURCE) or ready["plan"] != plan:
+    if (
+        ready["source"] not in (source, PRE_FIX_SOURCE, PRE_DEVICE_FIX)
+        or ready["plan"] != plan
+    ):
         raise ValueError("Wrong CPU output")
     out = bank / "runs"
     out.mkdir(exist_ok=True)
