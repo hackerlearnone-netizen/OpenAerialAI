@@ -15,6 +15,7 @@ from hl.checkpoint import Pause, check
 from hl.data import fetch, load, write
 from safetensors import safe_open
 
+from openaerialai.adaptation import gpu_matches
 from openaerialai.landcover_data import LABELS
 from openaerialai.tracks.prepare import digest, read
 from openaerialai_studies.public import PUBLIC, SPLITS, validate
@@ -276,12 +277,19 @@ def verify_candidate(root, key, ready):
         raise ValueError("Different Auto01 data")
 
 
+PREVIOUS_DRIVER = "5466c4af7f26c334f36cf28c95dfc4b093015d6f79f1d2b06ada8b90a3278cfb"
+
+
+def preflight(device, evaluator):
+    print(f"GPU={device!r}, geo-eval-harness={evaluator!r}", flush=True)
+    if not any(gpu_matches(k, device) for k in ("L4", "A100", "G4", "H100", "B200")):
+        raise ValueError(f"Unsupported GPU {device!r}. Select L4 or A100.")
+    if evaluator != "0.5.0":
+        raise ValueError(f"Expected geo-eval-harness 0.5.0, got {evaluator!r}")
+
+
 def evaluate(root, out, key, identity, end):
-    if (
-        not any(s in torch.cuda.get_device_name() for s in ("L4", "A100"))
-        or version("geo-eval-harness") != "0.5.0"
-    ):
-        raise ValueError("Check device and evaluator")
+    preflight(torch.cuda.get_device_name(), version("geo-eval-harness"))
     ready = load(out / "ready.json")
     if ready["identity"] != identity:
         raise ValueError("Repeat CPU checks with matching version")
@@ -350,7 +358,15 @@ def main(stage, folder, source, minutes, driver, lane):
         out = root / "auto-v1/runs/followup01" / key
         out.mkdir(parents=True, exist_ok=True)
         check(end)
-        (prepare if stage == "prepare" else evaluate)(root, out, key, identity, end)
+        # The previous driver differs only in device preflight. Preserve its existing run lock.
+        previous = dict(identity, driver=PREVIOUS_DRIVER)
+        existing = out / "ready.json"
+        compatible = (
+            previous
+            if existing.exists() and load(existing)["identity"] == previous
+            else identity
+        )
+        (prepare if stage == "prepare" else evaluate)(root, out, key, compatible, end)
 
 
 if __name__ == "__main__":

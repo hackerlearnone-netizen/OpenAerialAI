@@ -164,6 +164,31 @@ def test_independent_cpu_and_locked_gpu(tmp_path, monkeypatch):
         a.verify_candidate(tmp_path, "resisc45", ready)
 
 
+def test_device_and_legacy_ready(tmp_path, monkeypatch):
+    for device in (
+        "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+        "NVIDIA L4",
+        "NVIDIA A100-SXM4-40GB",
+        "NVIDIA H100",
+    ):
+        a.preflight(device, "0.5.0")
+    with pytest.raises(ValueError, match="got '0.4.0'"):
+        a.preflight("NVIDIA L4", "0.4.0")
+    with pytest.raises(ValueError, match="T4"):
+        a.preflight("Tesla T4", "0.5.0")
+    out = tmp_path / "auto-v1/runs/followup01/ms"
+    out.mkdir(parents=True)
+    old = {"source": "same", "driver": a.PREVIOUS_DRIVER}
+    a.write(out / "ready.json", {"identity": old})
+    ids = []
+    monkeypatch.setattr(
+        a, "evaluate", lambda root, out, key, ident, end: ids.append(ident)
+    )
+    for source in ["same", "different"]:
+        a.main("evaluate", tmp_path, source, 10, "new", "ms")
+    assert ids == [old, {"source": "different", "driver": "new"}]
+
+
 def test_release_gate():
     assert list(blockers({}))
     assert not reviewed({"matched_rank": True})

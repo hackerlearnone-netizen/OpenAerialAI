@@ -22,7 +22,7 @@ def build(train):
         "# Followup01 • Private research only\n",
         "See docs/FOLLOWUP01_HE.md. "
         + (
-            "L4/A100 after Auto01 Public Test and followup01_prepare. Stop once, wait for Paused, disconnect manually."
+            "L4/A100/G4 after Auto01 Public Test and followup01_prepare. Stop once, wait for Paused, disconnect manually."
             if train
             else "CPU with Champions01 and dg-v1. Auto01 preparation can run separately. Verify source and weight terms first."
         ),
@@ -66,7 +66,7 @@ else:
     code = (
         code[:start]
         + f"""        if TRAIN:
-            subprocess.run([str(python),"-m","pip","install","-q","--no-deps","geo-eval-harness==0.5.0"],check=True)
+            subprocess.run([str(python),"-m","pip","install","-q","--ignore-installed","--no-deps","geo-eval-harness==0.5.0"],check=True)
         driver=scratch/"auto_followup.py"
         driver.write_text({driver!r},encoding="utf8")
         command=[str(python),str(driver),stage,str(root),SOURCE,str(MINUTES),"{hashlib.sha256(driver.encode()).hexdigest()}",LANE]
