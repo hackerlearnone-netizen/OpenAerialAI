@@ -27,7 +27,11 @@ def fit(bank):
     weights = torch.linalg.solve(
         scatter + 0.1 * torch.eye(x.shape[1], dtype=x.dtype), x.T @ y
     )
-    return {"center": center.float(), "weights": weights.float()}
+    # torch.linalg.solve can return column-major storage. Safetensors needs row-major.
+    return {
+        "center": center.float().contiguous(),
+        "weights": weights.float().contiguous(),
+    }
 
 
 def route(z, params):

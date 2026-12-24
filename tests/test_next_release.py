@@ -19,6 +19,40 @@ from openaerialai.tracks.prepare import _save, digest
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def test_auto02_real_shape_save_and_resume(tmp_path):
+    from types import SimpleNamespace
+
+    from auto02.__main__ import LEGACY_CPU, calibrate, verify_preparation
+    from auto_e2e.predictor import Gate
+    from safetensors.torch import load_file
+
+    bank = torch.randn(4, 256, 1024, generator=torch.Generator().manual_seed(137))
+    system = SimpleNamespace(
+        gate=Gate(lambda x: bank[0, : len(x)], bank), device=torch.device("cpu")
+    )
+    ready = {"locked": "original", "runtime": LEGACY_CPU, "validation": {}}
+    verify_preparation(ready, "patched", "original")
+    with pytest.raises(ValueError):
+        verify_preparation(ready, "patched", "changed")
+    with pytest.raises(ValueError):
+        verify_preparation(dict(ready, runtime="other"), "patched", "original")
+    for key in RGB:
+        ready["validation"][key] = _save(
+            tmp_path,
+            "validation-" + key,
+            torch.zeros(2, 3, 64, 64, dtype=torch.uint8),
+            torch.arange(2),
+        )
+    calibrate(system, tmp_path, ready, float("inf"))
+    saved = load_file(str(tmp_path / "ridge.safetensors"))
+    expected = fit(system.gate.bank)
+    for key, value in expected.items():
+        assert value.is_contiguous() and torch.equal(saved[key], value)
+    before = digest(tmp_path / "policy.json")
+    calibrate(system, tmp_path, ready, float("inf"))
+    assert digest(tmp_path / "policy.json") == before
+
+
 def test_gate_and_containment():
     bank = torch.eye(4).unsqueeze(1).expand(-1, 8, -1)
     assert route(torch.eye(4), fit(bank)) == list(RGB)

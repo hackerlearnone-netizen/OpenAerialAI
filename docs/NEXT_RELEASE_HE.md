@@ -4,6 +4,8 @@
 
 ## Colab · Auto02
 
+אם קיבלתם `non contiguous tensor: weights` בהרצה של 49eaace, פתחו את [מחברת התור המעודכנת](https://colab.research.google.com/github/yehuda-rubin/OpenAerialAI/blob/main/notebooks/auto02_queue.ipynb) עם אותו Drive ואותה גרסת סביבת ריצה. הריצו רק את התור. תיקון סדר האחסון של הטנזור שומר על ערכי הנתב ומקבל את הכנת ה־CPU המקורית עם אותו מודל נעול. אין למחוק קובצי זהות.
+
 1. [הכנה ב־CPU](https://colab.research.google.com/github/yehuda-rubin/OpenAerialAI/blob/main/notebooks/auto02_prepare.ipynb). השתמשו ב־DRIVE_ROOT המקורי של Auto01 לאחר יצירת locked.json. בדקו את תנאי המקורות ואז סמנו `SOURCE_AND_WEIGHT_REVIEW = True`. הפעילו Run all. ההכנה קוראת את מטמוני Champions01, דוגמת עד 256 דוגמאות ולידציה לכל משפחת RGB בזרע 137 ומורידה שתי רשימות חלוקה ציבוריות של EuroSAT. אין צורך להכין שוב את Auto01 או Followup01.
 2. [תור GPU](https://colab.research.google.com/github/yehuda-rubin/OpenAerialAI/blob/main/notebooks/auto02_queue.ipynb). אחרי Auto02 CPU ready הפעילו על L4, A100 או G4 באותן הגדרות. אפשר להכין ב־CPU בזמן ש־Followup01 רץ. מומלץ לסיים את Followup01 לפני הקצאת GPU נוסף. Auto02 אינו משנה את תיקיית Auto01. השתמשו בגרסת סביבת הריצה המקורית כדי לאפשר טעינת הנעילה.
 3. ברירת המחדל 90 דקות עבודה אחרי התקנה. אפשר ללחוץ Stop פעם אחת, לחכות ל־Paused ולסנכרון ולנתק ידנית. בדיקות הוולידציה נשמרות לפי מאגר ורזולוציה, המבחן לפי בלוקים של 256 דוגמאות והאריזה לפי קובץ. אחרי ניתוק פתאומי חלק שלא נשמר עשוי להתבצע שוב. ממשיכים מאותה גרסה עם אותו Drive. אין להפעיל שני כותבים לאותה תיקייה.

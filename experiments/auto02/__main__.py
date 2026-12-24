@@ -20,6 +20,14 @@ from openaerialai_studies.public import PUBLIC
 from . import BASE, RUN, SOURCE, Ridge, fit, install
 from .bundle import export, smoke
 
+# 49eaace used identical CPU data and inference math, but failed serializing the ridge.
+LEGACY_CPU = "23b25bed0fdc904def45351a0b766c0ae7eb47ee9e0b360ecbd6297f913bc89f"
+
+
+def verify_preparation(ready, runtime, locked):
+    if ready["runtime"] not in (runtime, LEGACY_CPU) or ready["locked"] != locked:
+        raise ValueError("Different runtime or candidate")
+
 
 def cohort(test, geo):
     if len(set(test)) != len(test) or len(set(geo)) != len(geo):
@@ -203,10 +211,8 @@ def transfer(system, key, x, y, out, policy, end):
 @torch.inference_mode()
 def evaluate(root, out, archive, end):
     ready = load(out / "ready.json")
-    if ready["runtime"] != digest(archive) or ready["locked"] != digest(
-        root / BASE / "locked.json"
-    ):
-        raise ValueError("Different runtime or candidate")
+    runtime = digest(archive)
+    verify_preparation(ready, runtime, digest(root / BASE / "locked.json"))
     freeze_json(
         out / "identity.json",
         {"data": digest(out / "ready.json"), "torch": str(torch.__version__)},
@@ -295,7 +301,8 @@ def evaluate(root, out, archive, end):
             "fixed_head_transfer_only": diagnostics,
             "choice": load(out / "policy.json")["choice"],
             "policy": policy,
-            "runtime": ready["runtime"],
+            "runtime": runtime,
+            "preparation_runtime": ready["runtime"],
             "release_eligible": False,
             "regional_scope": "EuroSAT test intersection only, not unseen territory",
         },
