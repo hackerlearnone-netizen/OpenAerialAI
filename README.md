@@ -1,5 +1,7 @@
 # OpenAerialAI
 
+[Auto01 end-to-end evaluation](docs/AUTO01_HE.md) compares single experts, fixed family routing and automatic inference on the same mixed inputs. Private research candidate, results pending.
+
 [Flagship RGB01 results and RGB02 Colab](docs/FLAGSHIP_RGB02_HE.md) · [EuroSAT RGB comparison](results/flagship_rgb_comparison.csv) — 98.09% on 5,400 test images, eighth in a local comparison with 103 published models.
 
 Founded and led by **Yehuda Rubin (יהודה רובין)** ([public attribution](AUTHORS.md)).
