@@ -1,0 +1,157 @@
+{
+  "plan": "transfer",
+  "source_summary_sha256": "86179fe0095b88fa9424d43f98c908de7d235fb396cd701164e2dcc154a3c908",
+  "frames_manifest_sha256": "5f4f027f2175e518cf375a1f484ab1f2224ad2dda594fbecf591e52a4547f60b",
+  "scores": {
+    "mobile": {
+      "full": {
+        "vehicles": {
+          "frames": 1610,
+          "AP": 0.03192810854339526,
+          "AP50": 0.0672628668954375,
+          "AP75": 0.026315944110191242,
+          "APsmall": 0.0029504507203793845,
+          "APmedium": 0.04642842255318059,
+          "APlarge": 0.14631897787155004,
+          "ARsmall": 0.012214772045867829
+        },
+        "people_car": {
+          "frames": 1610,
+          "AP": 0.04748330660299232,
+          "AP50": 0.10595283328865861,
+          "AP75": 0.03467005836372979,
+          "APsmall": 0.009200221324793685,
+          "APmedium": 0.1328709482101213,
+          "APlarge": 0.4015420124625736,
+          "ARsmall": 0.025112814153962354
+        }
+      },
+      "tiles": {
+        "vehicles": {
+          "frames": 1610,
+          "AP": 0.05767334121242863,
+          "AP50": 0.11394558138190132,
+          "AP75": 0.0511095022279535,
+          "APsmall": 0.016567997075917232,
+          "APmedium": 0.08175124632551077,
+          "APlarge": 0.13641189380518043,
+          "ARsmall": 0.04960179906094818
+        },
+        "people_car": {
+          "frames": 1610,
+          "AP": 0.08715772751135499,
+          "AP50": 0.18871303751600274,
+          "AP75": 0.06856280892694219,
+          "APsmall": 0.035394296713485054,
+          "APmedium": 0.22504780354200976,
+          "APlarge": 0.4573821602323237,
+          "ARsmall": 0.08530218621226342
+        }
+      }
+    },
+    "resnet": {
+      "full": {
+        "vehicles": {
+          "frames": 1610,
+          "AP": 0.06328015770579154,
+          "AP50": 0.11777815200017794,
+          "AP75": 0.06142371080170103,
+          "APsmall": 0.023602632830560282,
+          "APmedium": 0.08558914839575953,
+          "APlarge": 0.14611140024028577,
+          "ARsmall": 0.0649427008079125
+        },
+        "people_car": {
+          "frames": 1610,
+          "AP": 0.11125346893877146,
+          "AP50": 0.22429787015051206,
+          "AP75": 0.09687164847244252,
+          "APsmall": 0.058438330539295084,
+          "APmedium": 0.2684461940403487,
+          "APlarge": 0.48971380657677005,
+          "ARsmall": 0.11314070052476129
+        }
+      },
+      "tiles": {
+        "vehicles": {
+          "frames": 1610,
+          "AP": 0.08227887263133794,
+          "AP50": 0.14944406414056138,
+          "AP75": 0.08115135206395305,
+          "APsmall": 0.037433686333590496,
+          "APmedium": 0.11300610346515583,
+          "APlarge": 0.14153808422028338,
+          "ARsmall": 0.09648879860602991
+        },
+        "people_car": {
+          "frames": 1610,
+          "AP": 0.14967918422474555,
+          "AP50": 0.2963571979618853,
+          "AP75": 0.13283916156353123,
+          "APsmall": 0.09226488650105574,
+          "APmedium": 0.3210779855821511,
+          "APlarge": 0.4777619270237637,
+          "ARsmall": 0.1732879668208761
+        }
+      }
+    }
+  },
+  "retention": {
+    "mobile": {
+      "vehicles": {
+        "frames": 1610,
+        "small": 24360,
+        "small_before": 722,
+        "small_after": 3810,
+        "small_lost": 92,
+        "small_gained": 3180,
+        "frames_losing_small": 75,
+        "frames_gaining_small": 840,
+        "frames_with_fewer_matches": 85,
+        "fp_before": 16391,
+        "fp_after": 30772
+      },
+      "people_car": {
+        "frames": 1610,
+        "small": 42906,
+        "small_before": 1449,
+        "small_after": 6239,
+        "small_lost": 202,
+        "small_gained": 4992,
+        "frames_losing_small": 154,
+        "frames_gaining_small": 1039,
+        "frames_with_fewer_matches": 65,
+        "fp_before": 19554,
+        "fp_after": 39168
+      }
+    },
+    "resnet": {
+      "vehicles": {
+        "frames": 1610,
+        "small": 24360,
+        "small_before": 4144,
+        "small_after": 6140,
+        "small_lost": 631,
+        "small_gained": 2627,
+        "frames_losing_small": 340,
+        "frames_gaining_small": 762,
+        "frames_with_fewer_matches": 157,
+        "fp_before": 14877,
+        "fp_after": 21634
+      },
+      "people_car": {
+        "frames": 1610,
+        "small": 42906,
+        "small_before": 6916,
+        "small_after": 11092,
+        "small_lost": 941,
+        "small_gained": 5117,
+        "frames_losing_small": 492,
+        "frames_gaining_small": 1058,
+        "frames_with_fewer_matches": 118,
+        "fp_before": 16592,
+        "fp_after": 24709
+      }
+    }
+  }
+}

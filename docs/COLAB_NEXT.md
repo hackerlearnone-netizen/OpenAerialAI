@@ -1,10 +1,10 @@
 # Private Colab experiments after VisArena
 
-[Results and retention](ROUND_VISARENA_3641_HE.md) · [Comparison](WORLD_BENCHMARKS_HE.md)
+[Transfer results](ROUND_TRANSFER_HE.md) · [המשך בלי לחזור על Transfer](COLAB_RESUME_HE.md) · [VisArena results](ROUND_VISARENA_3641_HE.md) · [Comparison](WORLD_BENCHMARKS_HE.md)
 
 ## Detection and Fusion02
 
-For the checkpoint failure at `device.type` during foundation training, leave active sessions alone. Once preparation has finished syncing and the GPU and shared ledger are free, open the updated GPU notebook, restore the original PLAN and runtime versions and run all. Both previous CPU manifest versions are accepted. Keep the existing runs and budget files. Completed stages and valid checkpoints are reused. The failed save did not write a new resume.pt, so an interrupted fit can restart from its beginning if no earlier checkpoint exists.
+After Transfer completes, use `PLAN = "foundation"` directly, even if you originally used `detection`. Both routes use the same Foundation folder. If `visarena-foundation/ready.json` is present, keep it and the existing outputs. Once preparation has synced and the GPU and shared ledger are free, use the updated GPU notebook with the original library versions. Both previous CPU manifest versions are accepted. Keep the budget file. The failed save at `device.type` did not write a new resume.pt, so an interrupted fit can restart from its beginning if no earlier checkpoint exists.
 
 If the original queue stopped at `Starting mobile` with an in-place inference tensor error, reopen the updated GPU notebook and rerun with the same plan, Drive and library versions. The corrected queue accepts the original CPU manifest and preserves completed prediction chunks. Keep the existing preparation and budget ledger.
 
