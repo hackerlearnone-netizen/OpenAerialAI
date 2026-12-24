@@ -1,5 +1,7 @@
 # Auto01 על קבוצות מבחן חיצוניות
 
+במקביל להרצה ניתן להכין את [Followup01](FOLLOWUP01_HE.md) על CPU נפרד. [תנאי השחרור](STABLE_HE.md) מחייבים בדיקה של חבילת ההפצה המדויקת בכל גרסה.
+
 [הכנת המודל ב־CPU](https://colab.research.google.com/github/hackerlearnone-netizen/OpenAerialAI/blob/main/notebooks/auto01_prepare.ipynb) · [הרצת המודל על קבוצות המבחן](https://colab.research.google.com/github/hackerlearnone-netizen/OpenAerialAI/blob/main/notebooks/auto01_public_test.ipynb)
 
 המחברת מריצה רק את `Auto.predict(images)` של [Auto01](AUTO01_HE.md). היא מקבלת את אותו קוד מודל בדיוק, עם כל המומחים, הראוטר הראשי והמדיניות הפנימית הקפואה. המודל אינו מקבל שם מאגר או משפחה. אין ערבוב בין המאגרים, אימון, חיפוש, בחירת מומחה מבחוץ או ציון משוקלל. אין צורך להריץ את auto01_queue או Smart RGB01.

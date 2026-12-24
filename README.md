@@ -1,5 +1,7 @@
 # OpenAerialAI
 
+[Stable admission and release policy](docs/STABLE_HE.md) · [RESISC45 and multispectral research queues](docs/FOLLOWUP01_HE.md). No family has cleared release review. Every release requires testing the exact distribution on the applicable public benchmarks under their original rules.
+
 [Run the full frozen Auto01 on public test splits](docs/AUTO_PUBLIC_HE.md) · Separate results for each benchmark, no expert training or leaderboard submission.
 
 [Auto01 end-to-end evaluation](docs/AUTO01_HE.md) compares single experts, fixed family routing and automatic inference on the same mixed inputs. Private research candidate, results pending.
