@@ -19,7 +19,7 @@
 
 ## Pilot definitions
 
-**Visual Search** measures same-class aerial scene retrieval on UC Merced. Use 60 training, 20 validation and 20 test images per class. Each evaluation split contains 210 queries and 210 gallery entries. The 21 classes are shared. This does not measure exact location matching.
+**Visual Search** measures same-class aerial scene retrieval on UC Merced. After resizing to 160 × 160 RGB, keep the first exact match within each class in seeded order and discard all copies of tiles shared by different classes. Reserve the last 40 distinct images per class for validation and test (20 each). The remainder, up to 60 per class, is used for training. Each evaluation split contains 210 queries and 210 gallery entries. The 21 classes are shared. This does not measure exact location matching.
 
 **Vehicle Re-ID** measures within-video retrieval on UAVDT. Each eligible labeled vehicle track yields a first observation as query and three crops from at least 20 original frames later as gallery positives. IDs are scoped to each sequence. Other gallery tracks provide distractors. Crops use labeled boxes. This tests a short time gap under the same camera. Similarity alone cannot verify a vehicle's identity across cameras.
 

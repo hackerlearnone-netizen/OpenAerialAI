@@ -21,6 +21,30 @@ from hl.data import load
 END = float("inf")
 
 
+def test_spatial_stages_have_distinct_caches(tmp_path, monkeypatch):
+    paths = []
+
+    def dataset(root, local, manifest, task, end):
+        path = local / task
+        path.mkdir(parents=True, exist_ok=False)
+        paths.append(path)
+        raise Pause()
+
+    monkeypatch.setattr(fsp, "dataset", dataset)
+    monkeypatch.setattr(fsp, "AutoBatch", lambda *args: None)
+    monkeypatch.setattr(fsp, "checkpoint", lambda *args: tmp_path)
+    monkeypatch.setattr(fsp, "digest", lambda path: "verified")
+    ready = {
+        "labels": [], "source": fsp.ORIGINAL_FSP_SOURCE, "inputs": {},
+        "parents": {str(s): "verified" for s in fsp.SEEDS},
+    }
+    for name in fsp.PLAN:
+        if name.startswith("spatial-"):
+            with pytest.raises(Pause):
+                fsp.stage(name, tmp_path, tmp_path, tmp_path, tmp_path, ready, END)
+    assert len(set(paths)) == 4
+
+
 def test_bundle():
     hashes = set()
     for name in ("prepare", "queue"):

@@ -25,6 +25,8 @@ Sensors18 reports nine-class macro F1 plus the mean F1 for the seven common labe
 
 Review the original sources, licenses, mirror terms and rights for private Kaggle processing and trained artifacts. Prior manifest and input files are checked against their recorded digests. New Salinas files are checked against revision-specific Git blob IDs. Redistribution permissions remain unverified.
 
+For Sensors22, remove every occurrence of a 204-band spectrum present in multiple splits after assigning the spatial blocks. Keep within-split repeats. The pinned run excluded 1,000 training, 698 validation and 573 test pixels. The remaining splits contain 31,250, 10,486 and 10,122 pixels respectively, each covering all 16 classes. The manifest records these exclusions under `tasks.hyper.diagnostics.excluded_cross_split`.
+
 ## Router V5
 
 Validation examples are shuffled deterministically and partitioned by example or SAR scene. Half select epoch checkpoints, one quarter selects an equal-weight subset of one to three experts and one quarter calibrates temperature, predicted-class confidence cutoffs and a shift threshold. The subset objective is macro F1 or water IoU minus 0.002 per additional expert. All experts run in the benchmark. Saved policies can run the selected subset alone.

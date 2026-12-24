@@ -6,7 +6,19 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "experiments"))
+sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "tools"))
+
+
+def test_change_labels():
+    pytest.importorskip("torch")
+    import numpy as np
+    from vision3.data import change_labels
+
+    mask = np.array([[0, 1, 156, 254, 255]], dtype=np.uint8)
+    assert change_labels(mask).tolist() == [[False, True, True, True, True]]
+    with pytest.raises(ValueError, match="Unexpected change labels"):
+        change_labels(np.array([[0, 127]], dtype=np.uint8))
 
 
 def test_pair():

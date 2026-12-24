@@ -27,7 +27,7 @@ Select on validation small-object AP50. The local 101-point metric uses one-to-o
 
 ### Building change
 
-Use LEVIR-CD split by original scene, 445 training pairs, 64 validation pairs and 128 test pairs. Resize to 512 pixels, using nearest neighbors for masks. Compare stacked dates, stacked dates plus absolute difference and a shared Siamese stem with absolute feature difference. The binary mask marks changed buildings without inferring the direction of change.
+Use LEVIR-CD split by original scene, 445 training pairs, 64 validation pairs and 128 test pairs. Resize to 512 pixels, using nearest neighbors for masks. The pinned PNGs include sparse values of 156 and 254 in 32 of 637 masks. Treat these as changes along with 1 and 255, keep 0 as background and reject other values. Compare stacked dates, stacked dates plus absolute difference and a shared Siamese stem with absolute feature difference. The binary mask marks changed buildings without inferring the direction of change.
 
 ### Sensor fusion
 

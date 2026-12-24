@@ -38,6 +38,21 @@ def v():
     return vision4
 
 
+def test_unique_scenes(v):
+    from collections import Counter
+    from vision4.data import unique_scenes
+
+    a = [(i, i, str(i)) for i in range(100)]
+    b = [(i, i, str(i)) for i in range(99, 199)]
+    rows = list(unique_scenes([a + [a[0]], b]))
+    assert len(rows) == len({r[0] for r in rows}) == 198
+    assert all(r[0] != 99 for r in rows)
+    for label in [0, 1]:
+        assert Counter(r[2] for r in rows if r[1] == label) == {0: 59, 1: 20, 2: 20}
+    with pytest.raises(ValueError, match="Too few"):
+        list(unique_scenes([a[:40]]))
+
+
 def test_ranking(v):
     import torch as t
     from vision4.retrieval import evaluate

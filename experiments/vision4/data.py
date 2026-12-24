@@ -1,6 +1,7 @@
 """Private, resumable scene and UAV vehicle benchmark staging."""
 
 import io
+from hashlib import sha256
 from collections import defaultdict
 from pathlib import PurePosixPath
 from zipfile import ZipFile
@@ -75,10 +76,31 @@ def rgb(im, side):
     )
 
 
+def unique_scenes(groups):
+    # Keep one per class in seeded order. Exclude conflicting labels entirely.
+    owners = defaultdict(set)
+    for label, rows in enumerate(groups):
+        for code, _, _ in rows:
+            owners[code].add(label)
+    for label, rows in enumerate(groups):
+        seen = set()
+        kept = []
+        for code, tile, name in rows:
+            if code not in seen and len(owners[code]) == 1:
+                seen.add(code)
+                kept.append((tile, name))
+        n = len(kept)
+        if n <= 40:
+            raise ValueError("Too few distinct scenes for training")
+        if n < len(rows):
+            print("Scene class", label, "removed", len(rows) - n, flush=True)
+        for i, (tile, name) in enumerate(kept):
+            yield tile, label, 0 if i < n - 40 else 1 if i < n - 20 else 2, name
+
+
 def scenes(path, deadline):
     rng = np.random.default_rng(404)
-    tiles, labels, parts, names = [], [], [], []
-    seen = set()
+    candidates = []
     with ZipFile(path) as z:
         groups = defaultdict(list)
         for name in z.namelist():
@@ -86,24 +108,19 @@ def scenes(path, deadline):
                 groups[PurePosixPath(name).parent.name].append(name)
         if len(groups) != 21:
             raise ValueError("Missing scene classes")
-        for label, key in enumerate(sorted(groups)):
+        for key in sorted(groups):
+            candidates.append([])
             if len(groups[key]) != 100:
                 raise ValueError(key)
-            for i, name in enumerate(rng.permutation(sorted(groups[key]))):
+            for name in rng.permutation(sorted(groups[key])):
                 check(deadline)
                 with Image.open(io.BytesIO(z.read(str(name)))) as im:
                     tile = rgb(im, 160)
-                code = tile.tobytes()
-                if code in seen:
-                    raise ValueError("Duplicate scene")
-                seen.add(code)
-                tiles.append(tile)
-                labels.append(label)
-                parts.append(0 if i < 60 else 1 if i < 80 else 2)
-                names.append(str(name))
+                candidates[-1].append((sha256(tile.tobytes()).digest(), tile, str(name)))
+    tiles, labels, parts, names = zip(*unique_scenes(candidates))
     return dict(
         x=torch.from_numpy(np.stack(tiles)), y=torch.tensor(labels), split=torch.tensor(parts)
-    ), names
+    ), list(names)
 
 
 def partition(seq, has_detector):

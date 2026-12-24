@@ -168,6 +168,17 @@ SALINAS = {
 }
 
 
+def unshared_spectra(spectra, ids):
+    """Exclude every occurrence of a spectrum shared by different folds."""
+    _, group = np.unique(spectra, axis=0, return_inverse=True)
+    group = group.reshape(-1)
+    lo = np.full(len(group), 3)
+    hi = np.full(len(group), -1)
+    np.minimum.at(lo, group, ids)
+    np.maximum.at(hi, group, ids)
+    return (lo == hi)[group]
+
+
 def hyper(cache, folder, deadline):
     from scipy.io import loadmat
 
@@ -191,15 +202,20 @@ def hyper(cache, folder, deadline):
         ids = rng.choice(3, size=int(blocks.max() + 1), p=[0.6, 0.2, 0.2])[blocks]
         if all(len(np.unique(labels[ids == k])) == 16 for k in range(3)):
             break
+    keep = unshared_spectra(x[i, j], ids)
+    removed = {part: int(((ids == k) & ~keep).sum()) for k, part in enumerate(PARTS)}
+    print("Salinas cross-split removals", removed, flush=True)
     parts = {}
     for k, part in enumerate(PARTS):
-        mask = ids == k
+        mask = (ids == k) & keep
         parts[part] = (
             x[i[mask], j[mask]].astype("float32")[:, :, None],
             labels[mask],
             ["Salinas"] * int(mask.sum()),
         )
-    return store(folder, [str(k) for k in range(1, 17)], parts)
+    info = store(folder, [str(k) for k in range(1, 17)], parts)
+    info["diagnostics"] = {"excluded_cross_split": removed}
+    return info
 
 
 def prepare(bank, prior, record, source, deadline):

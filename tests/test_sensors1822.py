@@ -48,6 +48,15 @@ def test_public():
     assert len(catalog()["models"]) == 190
 
 
+def test_unshared_spectra(engine):
+    import numpy as np
+    from sensors1822.data import unshared_spectra
+
+    rows = np.array([[0, 0], [1, 2], [1, 2], [0, 0], [2, 1], [0, 0]])
+    ids = np.array([0, 0, 0, 2, 1, 1])
+    assert unshared_spectra(rows, ids).tolist() == [False, True, True, False, True, False]
+
+
 def test_plan(engine):
     a, b = engine.jobs()
     assert [len(a), len(b)] == [23, 22]

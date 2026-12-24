@@ -24,7 +24,7 @@
 | Pavia University | צהוב | [upstream](https://www.ehu.eus/ccwintco/index.php/Hyperspectral_Remote_Sensing_Scenes), MIT של HybridSN אינו בהכרח רישיון התמונות | נתוני NASA AVIRIS/EMIT לאחר אימות מוצר ותוויות |
 | lidR Megaplot + MixedConifer | צהוב | [pinned files](https://github.com/r-lidar/lidR/tree/f40d4688ec926588e58f21db55d081525174159c/inst/extdata), רישיון נתוני המקור לא אומת | USGS 3DEP / NEON CC BY 4.0 |
 | PanBench WV3/WV4 | צהוב | [pinned mirror](https://huggingface.co/datasets/XavierJiezou/pansharpening-datasets/tree/de64fdad7fa8aa4606ad50795d628fa1cd6b5d0c); זכויות תמונות ספק מסחרי לא אומתו | Landsat 8/9 band 8 (15m, לא שקול ל-WorldView) |
-| FLIR (Sensors06, מתוכנן, test only) | צהוב | [mirror](https://huggingface.co/datasets/Francesco/flir-camera-objects), [provider agreement](https://www.flir.com/oem/adas/adas-dataset-agree/); נוסח חוזה מדויק לא אומת | נתוני הערכה עם רשות כתובה, לא להעביר נתוני צד שלישי |
+| FLIR (Sensors06 הערכה, Sensors09 אימון אופציונלי) | צהוב | [Roboflow 100](https://universe.roboflow.com/roboflow-100/flir-camera-objects) מציין CC BY 4.0. [פרטי הבדיקה והייחוס](FLIR_RIGHTS.md) | תנאי הספק לגבי תמונות המקור בעותק צד שלישי לא אומתו. ברירת המחדל נשארת ללא אימון תרמי |
 | BreizhCrops (Sensors08, מתוכנן) | צהוב | [mirror](https://huggingface.co/datasets/sokhymera/breizhcrops), [upstream](https://breizhcrops.org/), אין אימות רישיון הנתונים; רישיון קוד GPL-3.0 אינו רישיון נתונים | Sentinel-2 + USDA CDL/נתוני גידולים מורשים |
 
 ## משקלי מודלים

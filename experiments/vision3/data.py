@@ -85,6 +85,13 @@ def drone(cache, part, deadline):
     return dict(x=torch.from_numpy(data)), rows, [path]
 
 
+def change_labels(mask):
+    # The pinned LEVIR-CD PNGs include sparse positive values 156 and 254.
+    if not np.isin(mask, [0, 1, 156, 254, 255]).all():
+        raise ValueError("Unexpected change labels")
+    return mask > 0
+
+
 def change(cache, part, deadline):
     import pyarrow.parquet as pq
 
@@ -110,9 +117,7 @@ def change(cache, part, deadline):
                             mask = np.asarray(im.resize((512, 512), Image.Resampling.NEAREST))
                             if mask.ndim == 3:
                                 mask = mask[:, :, 0]
-                            if not np.isin(mask, [0, 1, 255]).all():
-                                raise ValueError("Unexpected change labels")
-                            y[idx] = mask > 0
+                            y[idx] = change_labels(mask)
                         else:
                             x[idx, j * 3 : j * 3 + 3] = np.asarray(
                                 im.convert("RGB").resize((512, 512), Image.Resampling.BILINEAR)

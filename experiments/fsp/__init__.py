@@ -24,6 +24,8 @@ from openaerialai.tracks.spectral import HLS
 from .data import PRIVATE, floods, unpack
 from .paired import Paired, dense_loss
 
+# The original CPU manifest remains valid. Only GPU scratch paths changed.
+ORIGINAL_FSP_SOURCE = "e71c5775b84504735d8264f08187f557ea1d424177ddc01ffdf8fdfe08b14837"
 SEEDS = (137, 2026)
 PLAN = {
     "fusion": (42, "gated"),
@@ -384,7 +386,7 @@ def stage(name, folder, root, local, bank, ready, end):
         if digest(checkpoint(root, seed)) != ready["parents"][str(seed)]:
             raise ValueError("Changed spatial weights")
         data, actual = dataset(
-            root, local / "spectral", ready["inputs"], "spatial_ms", end
+            root, local / name / "spectral", ready["inputs"], "spatial_ms", end
         )
         if list(actual) != labels:
             raise ValueError("Changed classes")
@@ -464,7 +466,7 @@ def run(job, root, local, deadline, source, run_id="fsp", rate=0.0):
     base = root / "fsp-v1"
     path = base / "data/ready.json"
     ready = load(path)
-    if ready["source"] != source:
+    if ready["source"] not in (source, ORIGINAL_FSP_SOURCE):
         raise ValueError("Use matching Fusion and Spatial CPU preparation")
     out = base / "runs" / run_id
     out.mkdir(exist_ok=True, parents=True)

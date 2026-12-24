@@ -63,6 +63,18 @@ def test_decode():
     assert boxes[0].tolist() == [336, 192, 1008, 576]
     with pytest.raises(ValueError):
         v.decode(raw[:, :10])
+    raw[0, 2, 1] = -0.1
+    raw[0, 3, 2] = 3.5
+    raw[0, 5, 3] = 1.2
+    boxes, s, c = v.decode(raw)
+    assert len(boxes) == 21165
+    assert c[0] == 6 and s[0] > 0.8
+    raw[0, 2, :] = 99
+    with pytest.raises(ValueError, match="normalized"):
+        v.decode(raw)
+    raw[0, 2, 1] = v.np.nan
+    with pytest.raises(ValueError, match="ONNX output"):
+        v.decode(raw)
 
 
 def test_frame_coordinates():

@@ -2,6 +2,8 @@
 
 Founded and led by **Yehuda Rubin (יהודה רובין)** ([public attribution](AUTHORS.md)).
 
+**[מצב הפרויקט והוראות הרצה בעברית](docs/STATUS_HE.md)** · [Benchmark comparisons](docs/WORLD_BENCHMARKS_HE.md) · [MoE V25–30 results](docs/ROUND_MOE2530_HE.md) · [Kaggle V31–36](docs/MOE_V31_36.md) · [Flagship Colab](docs/FLAGSHIP_RUN_HE.md)
+
 ## Multi-family routing
 
 [Router V6](docs/ROUTER_V6.md) runs compatible specialists on prepared inputs. [Router V7](docs/ROUTER_V7.md) learns when to consult a second representation for BreizhCrops. On 23,088 filtered FRH04 parcels, V6 adaptive ten-band inference led with 77.80% macro F1 versus 77.07% for V7 and 75.58% for fixed averaging. [V6 results](results/router_v6_pilot.json) · [V7 results](results/router_v7_pilot.json). Model files and the learned routing policy remain private.
